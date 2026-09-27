@@ -1,387 +1,526 @@
 <!DOCTYPE html>
-<html lang="zh-tw"><head>
-  <meta charset="utf-8">
-  <title>昱良的網站</title>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陳昱良 個人網站</title>
+<meta name="description" content="陳昱良，高科大資管系。用生成式 AI 開發實用專案，關注本地端 AI、AI Agent、RAG 與知識圖譜。">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== 顏色設定：想換主題色，改 --accent 就好 ===== */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eceff3;
+  --text: #16202c;
+  --muted: #586473;
+  --line: #dde2e8;
+  --accent: #1f5fbf;
+  --accent-soft: #e4ecf9;
+  --on-accent: #ffffff;
+  --font: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1419; --surface: #161c23; --surface-2: #1e252e; --text: #e6eaef;
+    --muted: #97a2b0; --line: #29313b; --accent: #7fa9ec; --accent-soft: #1a2638; --on-accent: #0c1522;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1419; --surface: #161c23; --surface-2: #1e252e; --text: #e6eaef;
+  --muted: #97a2b0; --line: #29313b; --accent: #7fa9ec; --accent-soft: #1a2638; --on-accent: #0c1522;
+}
 
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="昱良的個人網站">
-  <meta name="author" content="陳昱良">
-    
-  
-  <meta name="theme-name" content="liva-hugo" />
-  
-  <meta name="generator" content="Hugo 0.142.0">
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.75; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 
-  <!-- plugins -->
-  
-  <link rel="stylesheet" href="https://liang6018.github.io/plugins/bootstrap/bootstrap.min.css ">
-  
-  <link rel="stylesheet" href="https://liang6018.github.io/plugins/slick/slick.css ">
-  
-  <link rel="stylesheet" href="https://liang6018.github.io/plugins/themify-icons/themify-icons.css ">
-  
-  <link rel="stylesheet" href="https://liang6018.github.io/plugins/venobox/venobox.css ">
-  
+/* ===== 導覽列（7 個按鈕） ===== */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { font-weight: 900; font-size: 18px; color: var(--text); white-space: nowrap; letter-spacing: .04em; }
+.brand:hover { text-decoration: none; }
+.tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  white-space: nowrap; padding: 7px 14px; border-radius: 999px; font-size: 15px; color: var(--muted);
+}
+.tabs a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.tabs a.active { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 860px) {
+  .topbar .wrap { flex-direction: column; align-items: stretch; gap: 0; padding-block: 10px 8px; }
+  .tabs { margin-left: 0; margin-inline: -20px; padding-inline: 20px; padding-top: 6px; }
+}
 
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://liang6018.github.io/scss/style.min.css" media="screen">
+/* ===== 每一頁 ===== */
+.page { padding-block: 56px 80px; animation: fade .25s ease; }
+@keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.page h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+.page .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
+.todo { display: inline-block; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 8px; }
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="https://liang6018.github.io/images/favicon.png " type="image/x-icon">
-  <link rel="icon" href="https://liang6018.github.io/images/favicon.png " type="image/x-icon">
+/* 首頁 */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 900; line-height: 1.1; margin: 0 0 12px; letter-spacing: .02em; }
+.hero .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+.hero .lead { font-size: 19px; margin: 0 0 28px; max-width: 30em; }
+.photo {
+  width: 220px; aspect-ratio: 1; max-width: 100%; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-size: 88px; font-weight: 900;
+}
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; font-family: inherit; }
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { color: var(--on-accent); opacity: .9; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 64px; }
+.quick a { display: block; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.quick a:hover { border-color: var(--accent); text-decoration: none; }
+.quick strong { display: block; font-size: 17px; }
+.quick span { color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .hero .photo { order: -1; width: 120px; font-size: 48px; }
+  .quick { grid-template-columns: 1fr; margin-top: 40px; }
+}
 
-  <!-- google analitycs -->
-  <script>
-    (function (i, s, o, g, r, a, m) {
-      i['GoogleAnalyticsObject'] = r;
-      i[r] = i[r] || function () {
-        (i[r].q = i[r].q || []).push(arguments)
-      }, i[r].l = 1 * new Date();
-      a = s.createElement(o),
-        m = s.getElementsByTagName(o)[0];
-      a.async = 1;
-      a.src = g;
-      m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-    ga('create', 'Your ID', 'auto');
-    ga('send', 'pageview');
-  </script>
+/* 關於我 */
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+.about p { margin: 0 0 16px; }
+.about .quote { font-size: 22px; font-weight: 700; line-height: 1.5; margin-bottom: 24px; }
+.facts { margin: 0; display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 20px; align-self: start; }
+.facts div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: var(--muted); font-size: 14px; }
+.facts dd { margin: 0; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 24px; } }
 
+/* 技能與專長 */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.skill h3 { font-size: 18px; margin: 0 0 6px; }
+.skill p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tags li { font-size: 13px; padding: 2px 10px; border-radius: 6px; background: var(--surface-2); }
+@media (max-width: 700px) { .skills { grid-template-columns: 1fr; } }
+.certs-title { display: flex; align-items: baseline; gap: 12px; font-size: 22px; margin: 48px 0 16px; }
+.certs-title span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.cert-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.cert-group h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); font-weight: 500; }
+.cert-group ul { list-style: none; margin: 0; padding: 0; }
+.cert-group li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); }
+.cert-group li:first-child { border-top: 0; }
+.cert-group li span { margin-right: auto; }
+.cert-group em { font-style: normal; font-size: 13px; padding: 1px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .certs { grid-template-columns: 1fr; } }
+
+/* 專案作品 */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+.project .kind { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; }
+.project h3 { font-size: 20px; margin: 0 0 8px; }
+.project p { color: var(--muted); margin: 0 0 14px; }
+.project .tags { margin-top: auto; }
+.project .more { margin-top: 14px; font-size: 15px; }
+@media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+
+/* 競賽紀錄：照片為主 */
+.page h2 + .awards { margin-top: 28px; }
+.awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.award figure { margin: 0; }
+.award .pic {
+  aspect-ratio: 4 / 3; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--surface-2);
+  border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: 14px;
+}
+.award .pic img { width: 100%; height: 100%; object-fit: cover; }
+.award .pic:has(img) { border-style: solid; display: block; }
+.award .pic.doc img { object-fit: contain; padding: 8px; }
+.award figcaption { padding-top: 12px; }
+.award .year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.award h3 { font-size: 17px; margin: 2px 0 4px; line-height: 1.45; }
+.medal { display: inline-block; font-size: 13px; font-weight: 500; padding: 1px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 860px) { .awards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .awards { grid-template-columns: 1fr; } }
+
+/* 社團幹部經歷：時間軸 */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 32px 28px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.timeline h3 { font-size: 19px; margin: 2px 0 4px; }
+.timeline .title { color: var(--accent); font-weight: 500; font-size: 15px; }
+.timeline p { color: var(--muted); margin: 6px 0 0; max-width: 42em; }
+.timeline li.has-photo { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: start; max-width: 780px; }
+.shots { display: grid; gap: 8px; }
+.shot, .shots img {
+  width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover;
+  background: var(--surface-2); border: 1px dashed var(--line);
+  display: grid; place-items: center; color: var(--muted); font-size: 13px;
+}
+.shots img { border-style: solid; display: block; }
+@media (max-width: 640px) { .timeline li.has-photo { grid-template-columns: 1fr; gap: 12px; } .shots { max-width: 360px; } }
+
+/* 聯絡我 */
+.contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 720px; }
+.contact a, .contact div { display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.contact a:hover { border-color: var(--accent); text-decoration: none; }
+.contact span { font-size: 13px; color: var(--muted); font-family: var(--mono); letter-spacing: .06em; }
+.contact strong { font-weight: 500; word-break: break-all; }
+.copy { margin-top: 8px; align-self: flex-start; font-size: 13px; padding: 3px 12px; }
+@media (max-width: 560px) { .contact { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 14px; }
+</style>
 </head>
 <body>
-<!-- preloader start -->
-<div class="preloader">
-  
-</div>
-<!-- preloader end -->
-<!-- navigation -->
-<header class="navigation">
-  <div class="container">
-    
-    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
-      <a class="navbar-brand mobile-view" href="https://liang6018.github.io/"><img class="img-fluid"
-          src="https://liang6018.github.io/images/logo.png" alt="昱良的網站"></a>
-      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
-        <i class="ti-menu"></i>
-      </button>
 
-      <div class="collapse navbar-collapse text-center" id="navigation">
-        <div class="desktop-view">
-          <ul class="navbar-nav mr-auto">
-            
-            <li class="nav-item">
-              <a class="nav-link" href="https://www.facebook.com/profile.php?id=100033142431308"><i class="ti-facebook"></i></a>
-            </li>
-            
-            <li class="nav-item">
-              <a class="nav-link" href="https://www.instagram.com/chenyuliang4"><i class="ti-instagram"></i></a>
-            </li>
-            
-            <li class="nav-item">
-              <a class="nav-link" href="https://github.com/liang6018"><i class="ti-github"></i></a>
-            </li>
-            
-          </ul>
-        </div>
-
-        <a class="navbar-brand mx-auto desktop-view" href="https://liang6018.github.io/"><img class="img-fluid"
-            src="https://liang6018.github.io/images/logo.png" alt="昱良的網站"></a>
-
-        <ul class="navbar-nav">
-          
-          
-          <li class="nav-item">
-            <a class="nav-link" href="https://liang6018.github.io/">主頁</a>
-          </li>
-          
-          
-          
-          <li class="nav-item">
-            <a class="nav-link" href="https://liang6018.github.io/about/">關於</a>
-          </li>
-          
-          
-          
-          <li class="nav-item">
-            <a class="nav-link" href="https://liang6018.github.io/blog/">貼文</a>
-          </li>
-          
-          
-        </ul>
-
-        
-        <!-- search -->
-        <div class="search pl-lg-4">
-          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
-          <div class="search-wrapper">
-            <form action="https://liang6018.github.io//search" class="h-100">
-              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
-            </form>
-            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
-          </div>
-        </div>
-        
-
-        
-      </div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">陳昱良</a>
+    <nav class="tabs" aria-label="主選單">
+      <a href="#home">首頁</a>
+      <a href="#about">關於我</a>
+      <a href="#skills">技能與專長</a>
+      <a href="#projects">專案作品</a>
+      <a href="#awards">競賽紀錄</a>
+      <a href="#club">社團幹部經歷</a>
+      <a href="#contact">聯絡我</a>
     </nav>
   </div>
 </header>
-<!-- /navigation -->
 
+<main class="wrap">
 
-<section class="section-sm">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-10 featured-post-slider">
-        
-        
-        <article class="card featured-post">
-          <div class="row no-gutters align-items-center">
-            <div class="col-md-5">
-              
-              <img src="https://liang6018.github.io/images/ai.jpg" class="card-img" alt="AI對我們的影響">
-              
-            </div>
-            <div class="col-md-6 offset-md-1">
-              <div class="card-body">
-                <div class="mb-3 post-meta">
-                  <span>By 陳昱良</span>
-                  
-                  <span class="border-bottom border-primary px-2 mx-1"></span>
-                  <span>06 February 2025</span>
-                  
-                </div>
-                <a href="https://liang6018.github.io/blog/experience/"
-                  class="h1 font-weight-bold d-block text-dark mb-4 card-title">AI對我們的影響</a>
-                <p class="card-text"><blockquote>
-<p>「封面圖為 AI 生成圖標，非官方標誌」</p>
-</blockquote>
-<h4 id="在未來的世界裡-學會善用工具比你的能力還重要">在未來的世界裡 學會善用工具比你的能力還重要</h4>
-<!-- raw HTML omitted -->
-<p>編輯中&hellip;&hellip;</p>...</p>
-              </div>
-            </div>
-          </div>
-        </article>
-        
+<!-- ================= 首頁 ================= -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">NKUST · Information Management</p>
+      <h1>陳昱良</h1>
+      <p class="role">國立高雄科技大學 資訊管理系 · 資管系學會會長</p>
+      <p class="lead">用生成式 AI 把想法做成真正能用的系統。</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">看專案作品</a>
+        <a class="btn" href="#awards">競賽紀錄</a>
+        <a class="btn" href="#contact">聯絡我</a>
       </div>
     </div>
+    <!-- 換成自己的照片：把 <div class="photo">良</div> 改成 <img class="photo" src="images/me.jpg" alt="陳昱良"> -->
+    <div class="photo" aria-hidden="true">良</div>
+  </div>
+  <div class="quick">
+    <a href="#skills"><strong>本地端 AI</strong><span>Ollama、RAG、AI Agent</span></a>
+    <a href="#projects"><strong>資料 × 知識圖譜</strong><span>SQLite、Neo4j</span></a>
+    <a href="#club"><strong>活動企劃與主持</strong><span>迎新、解謎活動</span></a>
   </div>
 </section>
 
-
-
-<section>
-  <div class="container">
-    <div class="row">
-      
+<!-- ================= 關於我 ================= -->
+<section class="page" id="about" hidden>
+  <p class="eyebrow">About</p>
+  <h2>關於我</h2>
+  <div class="about">
+    <div>
+      <p class="quote">「AI 是資管人的助力。」</p>
+      <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，目前擔任資管系學會會長。</p>
+      <p>我的專長是用生成式 AI 開發工具做出實用的專案。比起停在概念展示，我更在意能不能落地、解決真實問題，也喜歡把 AI 接上真實的資料庫與既有系統。</p>
+      <p>課堂之外，我喜歡設計解謎遊戲、主持活動，也在《第五人格》裡自製逃脫地圖。</p>
     </div>
+    <dl class="facts">
+      <div><dt>學校</dt><dd>國立高雄科技大學</dd></div>
+      <div><dt>科系</dt><dd>資訊管理系</dd></div>
+      <div><dt>所在地</dt><dd>台灣 · 高雄</dd></div>
+      <div><dt>關注</dt><dd>本地端 AI、AI Agent、知識圖譜</dd></div>
+    </dl>
   </div>
 </section>
 
-
-
-<section class="section pb-0">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 mb-5 mb-lg-0">
-        <div class="row">
-          
-          
-        </div>
-      </div>
-      
-      <div class="col-lg-4">
-  <div class="widgets">
-    
-    <div class="widget">
-      
-      <h4 class="widget-title">About Me</h4>
-      
-      <p><h3 id="動機">動機</h3>
-<p>我從大學開始接觸程式語言，打算前端、後端都先學習基礎語法，再往後端深入，因此使用 <a href="https://gohugo.io">Hugo</a> + <a href="https://github.com">GitHub</a>來搭建自己的個人網站，並將日常寫的程式碼以及專案同步上傳，當作一個動態履歷。</p>
-<hr>
-<h3 id="技能">技能</h3>
-<ul>
-<li>Java</li>
-<li>github</li>
-<li>HTML + CSS + JavaScript</li>
-<li>Python ( NumPy , Pandas , Matplotlib )</li>
-</ul>
-<hr>
-<h3 id="近期學習管道">近期學習管道</h3>
-<p>youtube(彭彭的課程) :<br>
-<a href="https://reurl.cc/DKMLze">https://reurl.cc/DKMLze</a></p></p>
-      <a href="https://liang6018.github.io/about/" class="btn btn-outline-primary">Know More</a>
-      
+<!-- ================= 技能與專長 ================= -->
+<section class="page" id="skills" hidden>
+  <p class="eyebrow">Skills</p>
+  <h2>技能與專長</h2>
+  <p class="sub">以 AI 應用為核心，搭配資料處理、會計與活動企劃能力。</p>
+  <div class="skills">
+    <div class="skill">
+      <h3>AI 應用開發</h3>
+      <p>讓 AI 在本機或組織內部運作，資料不外流。</p>
+      <ul class="tags"><li>生成式 AI</li><li>AI Agent</li><li>本地端 LLM</li><li>Ollama</li><li>Qwen3</li><li>RAG / GraphRAG</li></ul>
     </div>
-    
-    <div class="widget">
-      <h4 class="widget-title">Category</h4>
+    <div class="skill">
+      <h3>資料處理與分析</h3>
+      <p>從資料清理、SQL 查詢到視覺化，把原始資料整理成能支援決策的資訊；也有會計與財務分析的底子。</p>
+      <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>SQL / SQLite</li><li>Neo4j</li><li>資料清理</li><li>資料視覺化</li><li>財務分析</li></ul>
     </div>
-    
-    <div class="widget">
-      <h4 class="widget-title">Tag</h4>
-      <ul class="list-inline">
-        <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
-            href="/tags/chatgpt/">Chatgpt</a></li>
-        <li class="list-inline-item"><a class="d-block p-2 bg-primary text-white"
-            href="/tags/%e5%af%a6%e5%a2%83%e8%a7%a3%e8%ac%8e/">實境解謎</a></li>
+    <div class="skill">
+      <h3>網頁與工具</h3>
+      <p>快速做出可以展示的 Demo。</p>
+      <ul class="tags"><li>HTML / CSS / JS</li><li>Java</li><li>Git / GitHub</li><li>Netlify</li><li>Bolt.new</li></ul>
+    </div>
+    <div class="skill">
+      <h3>活動企劃與主持</h3>
+      <p>大型迎新規劃、團隊競賽設計、活動主持。</p>
+      <ul class="tags"><li>活動企劃</li><li>主持</li><li>團隊領導</li></ul>
+    </div>
+  </div>
+
+  <h3 class="certs-title">證照<span>共 11 張</span></h3>
+  <div class="certs">
+    <div class="cert-group">
+      <h4>中華民國技術士證</h4>
+      <ul>
+        <li><span>電腦軟體應用</span><em>乙級</em><em>丙級</em></li>
+        <li><span>會計資訊</span><em>丙級</em></li>
+        <li><span>會計人工</span><em>丙級</em></li>
+        <li><span>門市服務</span><em>丙級</em></li>
       </ul>
     </div>
-    
-    <div class="widget">
-      <h4 class="widget-title">Social</h4>
-      <ul class="list-inline social-links">
-        
-        <li class="list-inline-item"><a href="https://www.facebook.com/profile.php?id=100033142431308"><i class="ti-facebook"></i></a></li>
-        
-        <li class="list-inline-item"><a href="https://www.instagram.com/chenyuliang4"><i class="ti-instagram"></i></a></li>
-        
-        <li class="list-inline-item"><a href="https://github.com/liang6018"><i class="ti-github"></i></a></li>
-        
+    <div class="cert-group">
+      <h4>中華商業教育學會</h4>
+      <ul>
+        <li><span>商業管理能力</span><em>二級</em><em>三級</em></li>
+        <li><span>會計能力測驗</span><em>一級</em><em>二級</em></li>
+        <li><span>英語能力測驗</span><em>四級</em></li>
       </ul>
     </div>
-    
-    
-  </div>
-</div>
-
-      
-
-      
-      <div class="col-12 mt-5">
-        
-      </div>
+    <div class="cert-group">
+      <h4>TQC</h4>
+      <ul>
+        <li><span>電腦會計 IFRS</span><em>專業級</em></li>
+      </ul>
     </div>
   </div>
 </section>
 
-
-
-
-<footer class="text-capitalize">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-12 text-center mb-5">
-        <a href="https://liang6018.github.io/"><img src="https://liang6018.github.io/images/logo.png" alt="昱良的網站"></a>
-      </div>
-               
-      <div class="col-lg-3 col-sm-6 mb-5">
-        <h6 class="mb-4">Contact Me</h6>
-        <ul class="list-unstyled">
-          
-                     
-          <li class="mb-3"><i class="ti-location-pin mr-3 text-primary"></i>Taiwan</li>
-          
-                     
-          <li class="mb-3"><a class="text-dark" href="mailto:Ianchen881152@email.com"><i
-                class="ti-email mr-3 text-primary"></i>Ianchen881152@email.com</a>
-          
-          </li>
-        </ul>
-      </div>
-      
-      <div class="col-lg-3 col-sm-6 mb-5">
-        <h6 class="mb-4">Social Contacts</h6>
-        <ul class="list-unstyled">
-          
-          <li class="mb-3"><a class="text-dark" href="https://www.facebook.com/profile.php?id=100033142431308">facebook</a></li>
-          
-          <li class="mb-3"><a class="text-dark" href="https://www.instagram.com/chenyuliang4">instagram</a></li>
-          
-          <li class="mb-3"><a class="text-dark" href="https://github.com/liang6018">github</a></li>
-          
-        </ul>
-      </div>
-      <div class="col-lg-3 col-sm-6 mb-5">
-        <h6 class="mb-4">Categories</h6>
-      </div>
-      <div class="col-lg-3 col-sm-6 mb-5">
-        <h6 class="mb-4">Quick Links</h6>
-        <ul class="list-unstyled">
-          
-          <li class="mb-3"><a class="text-dark" href="https://liang6018.github.io/about/">About</a></li>
-          
-          <li class="mb-3"><a class="text-dark" href="https://liang6018.github.io/blog/">Posts</a></li>
-          
-        </ul>
-      </div>
-      <div class="col-12 border-top py-4 text-center">
-        | copyright © 2025 <a href="https://themefisher.com/hugo-themes/">Themefisher</a> All Rights Reserved |
-      </div>
-    </div>
+<!-- ================= 專案作品 ================= -->
+<section class="page" id="projects" hidden>
+  <p class="eyebrow">Projects</p>
+  <h2>專案作品</h2>
+  <p class="sub">用 AI 與資料，把想法做成能用的東西。</p>
+  <div class="projects">
+    <article class="project">
+      <p class="kind">本地端 AI · 資料庫</p>
+      <h3>自然語言查詢資料庫</h3>
+      <p>用中文提問就能查資料庫：Ollama 產生 SQL、SQLite 執行，再用中文整理結果。只允許 SELECT，AI 不能修改資料。</p>
+      <ul class="tags"><li>Python</li><li>Ollama</li><li>Qwen3</li><li>SQLite</li></ul>
+    </article>
+    <article class="project">
+      <p class="kind">知識圖譜 · 資料分析</p>
+      <h3>鋼鐵訂單知識圖譜</h3>
+      <p>把訂單資料匯入 Neo4j，建立「客戶 → 訂單 → 產品」關係圖，分析客戶偏好、工廠產量與常一起購買的規格。</p>
+      <ul class="tags"><li>Neo4j</li><li>SQLite</li><li>Cypher</li></ul>
+    </article>
+    <article class="project">
+      <p class="kind">網頁應用 · Demo</p>
+      <h3>年度健康報告查詢系統</h3>
+      <p>整合 2020–2024 年度報告，提供報告查詢、健康預警、五年趨勢三個頁面，異常數值以紅色標示。</p>
+      <ul class="tags"><li>Web</li><li>資料視覺化</li><li>Netlify</li></ul>
+      <a class="more" href="https://beamish-kheer-ab2e20.netlify.app/" target="_blank" rel="noopener">查看 Demo →</a>
+    </article>
+    <article class="project">
+      <p class="kind">實境遊戲 · 設計</p>
+      <h3>YS 策略高手：實境解謎設計</h3>
+      <p>2023 年負責「公立機構服務鏈結」關卡，依遊戲文本設計劇情與兩道謎題。</p>
+      <ul class="tags"><li>關卡設計</li><li>劇情企劃</li></ul>
+      <a class="more" href="blog/game/">閱讀完整分享 →</a>
+    </article>
   </div>
-</footer>
+</section>
+
+<!-- ================= 競賽紀錄（照片為主） ================= -->
+<!-- 放照片：把照片存到 images/awards/，再把 <div class="pic">…</div> 換成
+     <div class="pic"><img src="images/awards/檔名.jpg" alt="比賽名稱"></div> -->
+<section class="page" id="awards" hidden>
+  <p class="eyebrow">Awards</p>
+  <h2>競賽紀錄</h2>
+  <!-- 依年份由舊到新排列；新增的比賽加在最後面 -->
+  <div class="awards">
+    <div class="award"><figure>
+      <div class="pic doc"><img src="images/awards/2022-tncvs-accounting.jpg" alt="111 學年度校內技藝競賽 會計資訊第三名獎狀" loading="lazy"></div>
+      <figcaption><span class="year">2022</span><h3>臺南高商 校內技藝競賽：會計資訊</h3><span class="medal">第三名</span></figcaption>
+    </figure></div>
+    <div class="award"><figure>
+      <div class="pic doc"><img src="images/awards/2023-infomonth-accounting.jpg" alt="112 資訊月資訊應用技能競賽 南區團體組第四名獎狀" loading="lazy"></div>
+      <figcaption><span class="year">2023</span><h3>資訊月 資訊應用技能競賽：會計資訊與財務分析</h3><span class="medal">南區團體組 第四名</span></figcaption>
+    </figure></div>
+    <div class="award"><figure>
+      <div class="pic"><img src="images/awards/2025-systex-graphrag.jpg" alt="2025 精誠資訊 GRAPH RAG 圖數據創意競賽 第二名合照" loading="lazy"></div>
+      <figcaption><span class="year">2025</span><h3>精誠資訊 GRAPH RAG 圖數據創意競賽</h3><span class="medal">第二名</span></figcaption>
+    </figure></div>
+    <div class="award"><figure>
+      <div class="pic"><img src="images/awards/2026-uni-president-logistics.jpg" alt="2026 第四屆統一超商關係企業商業競賽 智慧物流組冠軍合照" loading="lazy"></div>
+      <figcaption><span class="year">2026</span><h3>第四屆 統一超商關係企業商業競賽</h3><span class="medal">智慧物流組（捷盟行銷）冠軍</span></figcaption>
+    </figure></div>
+    <div class="award"><figure>
+      <div class="pic">得獎照片</div>
+      <figcaption><span class="year">2026</span><h3>鐵客松 HackRail</h3><span class="medal">決賽入圍</span></figcaption>
+    </figure></div>
+  </div>
+</section>
+
+<!-- ================= 社團幹部經歷 ================= -->
+<section class="page" id="club" hidden>
+  <p class="eyebrow">Leadership</p>
+  <h2>社團幹部經歷</h2>
+  <p class="sub">系學會會長任內參與、主辦與主持的活動，依時間由早到晚排列。</p>
+  <!-- 依時間由早到晚排列；新增的經歷加在最後面 -->
+  <ul class="timeline">
+    <li>
+      <div class="txt">
+        <span class="when">2025.09 – 2026.07</span>
+        <h3>高科大資管系學會</h3>
+        <span class="title">當選會長</span>
+      </div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2025.09</span>
+        <h3>資管系小型迎新</h3>
+        <span class="title">主持人</span>
+      </div>
+      <!-- 照片：存成 images/club/02-small-orientation.jpg 後，把下面這行換成 <img src="images/club/02-small-orientation.jpg" alt="資管系小型迎新"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2025.10</span>
+        <h3>三系聯合迎新「資是想要設設德」</h3>
+        <span class="title">主辦（資管 × 工設 × 應德）</span>
+      </div>
+      <!-- 照片：存成 images/club/03-sanxi-orientation.jpg 後，把下面這行換成 <img src="images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新「資是想要設設德」"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2025.12</span>
+        <h3>制服趴</h3>
+        <span class="title">12 個科系合辦 · 500 人活動</span>
+      </div>
+      <!-- 照片：存成 images/club/04-uniform-party.jpg 後，把下面這行換成 <img src="images/club/04-uniform-party.jpg" alt="制服趴"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2025.12</span>
+        <h3>聖誕節活動「白色約定」</h3>
+        <span class="title">資管 × 財管合辦</span>
+      </div>
+      <div class="shots"><img src="images/club/05-christmas.jpg" alt="聖誕節活動「白色約定」資管 × 財管大合照" loading="lazy"></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2026.02</span>
+        <h3>高雄市立圖書館「世界母語日」</h3>
+        <span class="title">猜謎區主持人</span>
+      </div>
+      <!-- 照片：存成 images/club/06-mother-language-day.jpg 後，把下面這行換成 <img src="images/club/06-mother-language-day.jpg" alt="高雄市立圖書館「世界母語日」"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2026.03</span>
+        <h3>聯合系烤「今天是烤肉的很日資」</h3>
+        <span class="title">主持人</span>
+      </div>
+      <!-- 照片：存成 images/club/07-bbq.jpg 後，把下面這行換成 <img src="images/club/07-bbq.jpg" alt="聯合系烤「今天是烤肉的很日資」"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2026.04</span>
+        <h3>高雄市立圖書館「世界閱讀日」</h3>
+        <span class="title">服務台 · 引導民眾</span>
+      </div>
+      <!-- 照片：存成 images/club/08-reading-day.jpg 後，把下面這行換成 <img src="images/club/08-reading-day.jpg" alt="高雄市立圖書館「世界閱讀日」"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2026.05</span>
+        <h3>資管週運動競賽「Coding暫停．遊戲開始」</h3>
+        <span class="title">副招</span>
+      </div>
+      <!-- 照片：存成 images/club/09-mis-week.jpg 後，把下面這行換成 <img src="images/club/09-mis-week.jpg" alt="資管週運動競賽「Coding暫停．遊戲開始」"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+    <li class="has-photo">
+      <div class="txt">
+        <span class="when">2026.06</span>
+        <h3>資管系畢業典禮</h3>
+        <span class="title">司儀</span>
+      </div>
+      <!-- 照片：存成 images/club/10-graduation.jpg 後，把下面這行換成 <img src="images/club/10-graduation.jpg" alt="資管系畢業典禮"> -->
+      <div class="shots"><div class="shot">照片待補</div></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= 聯絡我 ================= -->
+<section class="page" id="contact" hidden>
+  <p class="eyebrow">Contact</p>
+  <h2>聯絡我</h2>
+  <p class="sub">歡迎討論專案、競賽組隊或活動合作。</p>
+  <div class="contact">
+    <div>
+      <span>EMAIL</span>
+      <strong id="mail">ianchen881152@gmail.com</strong>
+      <button class="btn copy" id="copyMail" type="button">複製</button>
+    </div>
+    <a href="https://github.com/liang6018" target="_blank" rel="noopener"><span>GITHUB</span><strong>liang6018</strong></a>
+    <a href="https://www.instagram.com/chenyuliang4" target="_blank" rel="noopener"><span>INSTAGRAM</span><strong>chenyuliang4</strong></a>
+    <a href="https://www.facebook.com/profile.php?id=100033142431308" target="_blank" rel="noopener"><span>FACEBOOK</span><strong>陳昱良</strong></a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 陳昱良 · 台灣高雄</div></footer>
 
 <script>
-  var indexURL = "https://liang6018.github.io/index.json"
+// 按導覽列按鈕時，只顯示對應的那一頁
+(function () {
+  var pages = document.querySelectorAll('.page');
+  var links = document.querySelectorAll('.tabs a');
+  function show() {
+    var id = (location.hash || '#home').slice(1);
+    if (!document.getElementById(id) || !document.getElementById(id).classList.contains('page')) id = 'home';
+    pages.forEach(function (p) { p.hidden = p.id !== id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    var act = document.querySelector('.tabs a.active');
+    var bar = document.querySelector('.tabs'); if (act) bar.scrollLeft = act.offsetLeft - bar.offsetLeft - 20;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  var btn = document.getElementById('copyMail');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('mail').textContent;
+    var done = function () { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製'; }, 1500); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectMail(); });
+    } catch (e) { selectMail(); }
+  });
+  function selectMail() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
 </script>
-
-<!-- JS Plugins -->
-
-<script src="https://liang6018.github.io/plugins/jQuery/jquery.min.js"></script>
-
-<script src="https://liang6018.github.io/plugins/bootstrap/bootstrap.min.js"></script>
-
-<script src="https://liang6018.github.io/plugins/slick/slick.min.js"></script>
-
-<script src="https://liang6018.github.io/plugins/venobox/venobox.min.js"></script>
-
-<script src="https://liang6018.github.io/plugins/search/fuse.min.js"></script>
-
-<script src="https://liang6018.github.io/plugins/search/mark.js"></script>
-
-<script src="https://liang6018.github.io/plugins/search/search.js"></script>
-
-<!-- Main Script -->
-
-<script src="https://liang6018.github.io/js/script.min.js"></script>
-
-
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
-<div id="js-cookie-box" class="cookie-box cookie-box-hide">
-	This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button" class="btn btn-sm btn-primary ml-2">I Accept</span>
-</div>
-<script>
-	(function ($) {
-		const cookieBox = document.getElementById('js-cookie-box');
-		const cookieButton = document.getElementById('js-cookie-button');
-		if (!Cookies.get('cookie-box')) {
-			cookieBox.classList.remove('cookie-box-hide');
-			cookieButton.onclick = function () {
-				Cookies.set('cookie-box', true, {
-					expires:  2 
-				});
-				cookieBox.classList.add('cookie-box-hide');
-			};
-		}
-	})(jQuery);
-</script>
-
-
-<style>
-.cookie-box {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  text-align: center;
-  z-index: 9999;
-  padding: 1rem 2rem;
-  background: rgb(71, 71, 71);
-  transition: all .75s cubic-bezier(.19, 1, .22, 1);
-  color: #fdfdfd;
-}
-
-.cookie-box-hide {
-  display: none;
-}
-</style>
 </body>
 </html>
