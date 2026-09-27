@@ -174,15 +174,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   display: grid; place-items: center; color: var(--muted); font-size: 13px;
 }
 .shots img { border-style: solid; display: block; }
+.timeline .ig { display: inline-block; margin-top: 6px; font-size: 14px; }
+.timeline .txt .title { display: block; }
 @media (max-width: 640px) { .timeline li.has-photo { grid-template-columns: 1fr; gap: 12px; } .shots { max-width: 360px; } }
 
 /* 聯絡我 */
+.page h2 + .contact { margin-top: 28px; }
 .contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 720px; }
-.contact a, .contact div { display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
-.contact a:hover { border-color: var(--accent); text-decoration: none; }
+.contact > a, .contact > div { display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.contact > a:hover { border-color: var(--accent); text-decoration: none; }
 .contact span { font-size: 13px; color: var(--muted); font-family: var(--mono); letter-spacing: .06em; }
 .contact strong { font-weight: 500; word-break: break-all; }
-.copy { margin-top: 8px; align-self: flex-start; font-size: 13px; padding: 3px 12px; }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mail-actions .btn { font-size: 14px; padding: 6px 16px; }
 @media (max-width: 560px) { .contact { grid-template-columns: 1fr; } }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 14px; }
@@ -240,7 +244,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
       <p class="quote">「AI 是資管人的助力。」</p>
       <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，目前擔任資管系學會會長。</p>
       <p>我的專長是用生成式 AI 開發工具做出實用的專案。比起停在概念展示，我更在意能不能落地、解決真實問題，也喜歡把 AI 接上真實的資料庫與既有系統。</p>
-      <p>課堂之外，我喜歡設計解謎遊戲、主持活動，也在《第五人格》裡自製逃脫地圖。</p>
     </div>
     <dl class="facts">
       <div><dt>學校</dt><dd>國立高雄科技大學</dd></div>
@@ -393,26 +396,25 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <h3>資管系小型迎新</h3>
         <span class="title">主持人</span>
       </div>
-      <!-- 照片：存成 images/club/02-small-orientation.jpg 後，把下面這行換成 <img src="images/club/02-small-orientation.jpg" alt="資管系小型迎新"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
+      <div class="shots"><img src="images/club/02-small-orientation.jpg" alt="資管系小型迎新主持" loading="lazy"></div>
     </li>
     <li class="has-photo">
       <div class="txt">
         <span class="when">2025.10</span>
         <h3>三系聯合迎新「資是想要設設德」</h3>
         <span class="title">主辦（資管 × 工設 × 應德）</span>
+        <a class="ig" href="https://www.instagram.com/nkust_zsd_camp" target="_blank" rel="noopener">活動專屬 IG：@nkust_zsd_camp →</a>
       </div>
-      <!-- 照片：存成 images/club/03-sanxi-orientation.jpg 後，把下面這行換成 <img src="images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新「資是想要設設德」"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
+      <div class="shots"><img src="images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新晚會" loading="lazy"></div>
     </li>
     <li class="has-photo">
       <div class="txt">
         <span class="when">2025.12</span>
         <h3>制服趴</h3>
         <span class="title">12 個科系合辦 · 500 人活動</span>
+        <a class="ig" href="https://www.instagram.com/nkust_114uniform" target="_blank" rel="noopener">活動專屬 IG：@nkust_114uniform →</a>
       </div>
-      <!-- 照片：存成 images/club/04-uniform-party.jpg 後，把下面這行換成 <img src="images/club/04-uniform-party.jpg" alt="制服趴"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
+      <div class="shots"><img src="images/club/04-uniform-party.jpg" alt="制服趴 12 個科系合辦現場" loading="lazy"></div>
     </li>
     <li class="has-photo">
       <div class="txt">
@@ -428,8 +430,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <h3>高雄市立圖書館「世界母語日」</h3>
         <span class="title">猜謎區主持人</span>
       </div>
-      <!-- 照片：存成 images/club/06-mother-language-day.jpg 後，把下面這行換成 <img src="images/club/06-mother-language-day.jpg" alt="高雄市立圖書館「世界母語日」"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
+      <div class="shots"><img src="images/club/06-mother-language-day.jpg" alt="高雄市立圖書館「世界母語日」猜謎區主持" loading="lazy"></div>
     </li>
     <li class="has-photo">
       <div class="txt">
@@ -446,8 +447,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
         <h3>高雄市立圖書館「世界閱讀日」</h3>
         <span class="title">服務台 · 引導民眾</span>
       </div>
-      <!-- 照片：存成 images/club/08-reading-day.jpg 後，把下面這行換成 <img src="images/club/08-reading-day.jpg" alt="高雄市立圖書館「世界閱讀日」"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
+      <div class="shots"><img src="images/club/08-reading-day.jpg" alt="高雄市立圖書館「世界閱讀日」志工合照" loading="lazy"></div>
     </li>
     <li class="has-photo">
       <div class="txt">
@@ -474,16 +474,16 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 <section class="page" id="contact" hidden>
   <p class="eyebrow">Contact</p>
   <h2>聯絡我</h2>
-  <p class="sub">歡迎討論專案、競賽組隊或活動合作。</p>
   <div class="contact">
     <div>
       <span>EMAIL</span>
       <strong id="mail">ianchen881152@gmail.com</strong>
-      <button class="btn copy" id="copyMail" type="button">複製</button>
+      <div class="mail-actions">
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=ianchen881152@gmail.com&su=%E4%BE%86%E8%87%AA%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E7%9A%84%E4%BF%A1" target="_blank" rel="noopener">用 Gmail 寄信給我</a>
+        <button class="btn" id="copyMail" type="button">複製信箱</button>
+      </div>
     </div>
     <a href="https://github.com/liang6018" target="_blank" rel="noopener"><span>GITHUB</span><strong>liang6018</strong></a>
-    <a href="https://www.instagram.com/chenyuliang4" target="_blank" rel="noopener"><span>INSTAGRAM</span><strong>chenyuliang4</strong></a>
-    <a href="https://www.facebook.com/profile.php?id=100033142431308" target="_blank" rel="noopener"><span>FACEBOOK</span><strong>陳昱良</strong></a>
   </div>
 </section>
 
@@ -511,7 +511,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   var btn = document.getElementById('copyMail');
   btn.addEventListener('click', function () {
     var text = document.getElementById('mail').textContent;
-    var done = function () { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製'; }, 1500); };
+    var done = function () { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製信箱'; }, 1500); };
     try {
       navigator.clipboard.writeText(text).then(done, function () { selectMail(); });
     } catch (e) { selectMail(); }
