@@ -129,15 +129,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .cert-group em { font-style: normal; font-size: 13px; padding: 1px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) { .certs { grid-template-columns: 1fr; } }
 
-/* 專案作品 */
-.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.project { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
-.project .kind { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; }
-.project h3 { font-size: 20px; margin: 0 0 8px; }
-.project p { color: var(--muted); margin: 0 0 14px; }
-.project .tags { margin-top: auto; }
-.project .more { margin-top: 14px; font-size: 15px; }
-@media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+/* 專案作品：貼文牆 */
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+.feed-item { display: grid; grid-template-columns: 88px minmax(0, 620px); gap: 24px; align-items: start; }
+.feed-date { position: sticky; top: 88px; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--mono); line-height: 1.1; padding-top: 18px; }
+.feed-date .m { font-size: 34px; font-weight: 500; color: var(--text); }
+.feed-date .y { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 20px; }
+.post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.post-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 900; flex: none; }
+.post-head strong { display: block; font-size: 15px; line-height: 1.3; }
+.post-head span { font-size: 13px; color: var(--muted); }
+.post h3 { font-size: 20px; margin: 0 0 6px; line-height: 1.4; }
+.post-body p { margin: 0 0 10px; }
+.post-media { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); margin: 6px 0 12px; display: block; }
+.post-media.empty { display: grid; place-items: center; border-style: dashed; color: var(--muted); font-size: 14px; }
+.post-tags { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.post-tags li { color: var(--accent); font-size: 14px; }
+.post-link { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 15px; }
+.post-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) {
+  .feed-item { grid-template-columns: 1fr; gap: 8px; }
+  .feed-date { position: static; flex-direction: row; align-items: baseline; gap: 8px; padding-top: 0; }
+  .feed-date .m { font-size: 22px; }
+  .feed-date .m::after { content: "月"; font-size: 14px; margin-left: 2px; color: var(--muted); }
+  .feed-date .y { order: -1; margin-top: 0; }
+}
 
 /* 競賽紀錄：照片為主 */
 .page h2 + .awards { margin-top: 28px; }
@@ -217,7 +234,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     <div>
       <p class="eyebrow">NKUST · Information Management</p>
       <h1>陳昱良</h1>
-      <p class="role">國立高雄科技大學 資訊管理系 · 資管系學會會長</p>
+      <p class="role">國立高雄科技大學 資訊管理系</p>
       <p class="lead">用生成式 AI 把想法做成真正能用的系統。</p>
       <div class="btns">
         <a class="btn primary" href="#projects">看專案作品</a>
@@ -242,7 +259,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   <div class="about">
     <div>
       <p class="quote">「AI 是資管人的助力。」</p>
-      <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，目前擔任資管系學會會長。</p>
+      <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，曾任資管系學會會長（2025.09–2026.07）。</p>
       <p>我的專長是用生成式 AI 開發工具做出實用的專案。比起停在概念展示，我更在意能不能落地、解決真實問題，也喜歡把 AI 接上真實的資料庫與既有系統。</p>
     </div>
     <dl class="facts">
@@ -315,34 +332,53 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   <p class="eyebrow">Projects</p>
   <h2>專案作品</h2>
   <p class="sub">用 AI 與資料，把想法做成能用的東西。</p>
-  <div class="projects">
-    <article class="project">
-      <p class="kind">本地端 AI · 資料庫</p>
-      <h3>自然語言查詢資料庫</h3>
-      <p>用中文提問就能查資料庫：Ollama 產生 SQL、SQLite 執行，再用中文整理結果。只允許 SELECT，AI 不能修改資料。</p>
-      <ul class="tags"><li>Python</li><li>Ollama</li><li>Qwen3</li><li>SQLite</li></ul>
-    </article>
-    <article class="project">
-      <p class="kind">知識圖譜 · 資料分析</p>
-      <h3>鋼鐵訂單知識圖譜</h3>
-      <p>把訂單資料匯入 Neo4j，建立「客戶 → 訂單 → 產品」關係圖，分析客戶偏好、工廠產量與常一起購買的規格。</p>
-      <ul class="tags"><li>Neo4j</li><li>SQLite</li><li>Cypher</li></ul>
-    </article>
-    <article class="project">
-      <p class="kind">網頁應用 · Demo</p>
-      <h3>年度健康報告查詢系統</h3>
-      <p>整合 2020–2024 年度報告，提供報告查詢、健康預警、五年趨勢三個頁面，異常數值以紅色標示。</p>
-      <ul class="tags"><li>Web</li><li>資料視覺化</li><li>Netlify</li></ul>
-      <a class="more" href="https://beamish-kheer-ab2e20.netlify.app/" target="_blank" rel="noopener">查看 Demo →</a>
-    </article>
-    <article class="project">
-      <p class="kind">實境遊戲 · 設計</p>
-      <h3>YS 策略高手：實境解謎設計</h3>
-      <p>2023 年負責「公立機構服務鏈結」關卡，依遊戲文本設計劇情與兩道謎題。</p>
-      <ul class="tags"><li>關卡設計</li><li>劇情企劃</li></ul>
-      <a class="more" href="blog/game/">閱讀完整分享 →</a>
-    </article>
-  </div>
+  <!-- 貼文依時間由新到舊排列；新的作品加在最上面 -->
+  <ol class="feed">
+    <li class="feed-item">
+      <div class="feed-date"><span class="m">09</span><span class="y">2026</span></div>
+      <article class="post">
+        <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">良</span>
+          <div><strong>陳昱良</strong><span>作品 · 網頁應用</span></div>
+        </header>
+        <h3>桌遊櫃：我的桌遊查詢平台</h3>
+        <div class="post-body"><p>朋友很常來我家玩桌遊，我自己也有蒐藏桌遊的習慣。但每次被問「有什麼桌遊可以玩？」，我總是一時想不起來。</p><p>所以我做了這個桌遊查詢平台，把家裡的桌遊都整理進去，打開就能查，再也不用煩惱要玩什麼了！</p></div>
+        <!-- 網站截圖：存成 images/projects/boardgame.jpg 後，把下面這行換成 <img class="post-media" src="images/projects/boardgame.jpg" alt="桌遊櫃網站畫面"> -->
+        <div class="post-media empty">網站截圖待補</div>
+        <ul class="post-tags"><li>#桌遊</li><li>#網頁開發</li><li>#Netlify</li></ul>
+        <a class="post-link" href="https://super-pithivier-d3c9fa.netlify.app/" target="_blank" rel="noopener">打開桌遊櫃 →</a>
+      </article>
+    </li>
+    <li class="feed-item">
+      <div class="feed-date"><span class="m">??</span><span class="y">????</span></div>
+      <article class="post">
+        <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">良</span>
+          <div><strong>陳昱良</strong><span>作品 · 網頁應用</span></div>
+        </header>
+        <h3>年度健康報告查詢系統</h3>
+        <div class="post-body"><p>把 2020–2024 年的年度健康報告整理成一個查詢系統：可以查每一年的報告、看健康預警，也能看五年趨勢。</p><p>異常的數值會用紅色標出來，一眼就知道哪裡需要注意。</p></div>
+        <!-- 網站截圖：存成 images/projects/health-report.jpg 後，把下面這行換成 <img class="post-media" src="images/projects/health-report.jpg" alt="年度健康報告查詢系統畫面"> -->
+        <div class="post-media empty">網站截圖待補</div>
+        <ul class="post-tags"><li>#網頁應用</li><li>#資料視覺化</li><li>#Netlify</li></ul>
+        <a class="post-link" href="https://beamish-kheer-ab2e20.netlify.app/" target="_blank" rel="noopener">查看 Demo →</a>
+      </article>
+    </li>
+    <li class="feed-item">
+      <div class="feed-date"><span class="m">10</span><span class="y">2023</span></div>
+      <article class="post">
+        <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">良</span>
+          <div><strong>陳昱良</strong><span>實境遊戲 · 關卡設計</span></div>
+        </header>
+        <h3>YS 策略高手：實境解謎設計</h3>
+        <div class="post-body"><p>參加 YS 青年職涯工作坊「策略高手」，我們這組負責「公立機構服務鏈結」關卡，依照遊戲文本設計劇情和兩道謎題。</p></div>
+        <img class="post-media" src="images/ys-strategy-poster.jpg" alt="YS 青年職涯工作坊「策略高手」活動主視覺" loading="lazy">
+        <ul class="post-tags"><li>#實境解謎</li><li>#關卡設計</li><li>#劇情企劃</li></ul>
+        <a class="post-link" href="blog/game/">閱讀完整分享 →</a>
+      </article>
+    </li>
+  </ol>
 </section>
 
 <!-- ================= 競賽紀錄（照片為主） ================= -->
