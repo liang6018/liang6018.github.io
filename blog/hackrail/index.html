@@ -13,10 +13,22 @@
   <style>
     .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 500; }
     .lead { font-size: 20px; font-weight: 500; border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 20px 0 28px; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 28px; padding: 0; list-style: none; }
-    .stats li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px; text-align: center; }
-    .stats strong { display: block; font-size: 26px; line-height: 1.2; color: var(--accent); }
-    .stats span { font-size: 14px; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: 4.5em 1fr; gap: 8px 16px; margin: 0 0 24px; font-size: 15px; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+    .journey { list-style: none; padding: 0; margin: 20px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; counter-reset: j; }
+    .journey li { position: relative; padding: 12px 10px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 15px; font-weight: 500; }
+    .journey li.ours { background: var(--accent-soft); color: var(--accent); }
+    .journey li small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .journey-label { display: grid; grid-template-columns: 3fr 1fr; gap: 6px; font-size: 13px; margin: 0 0 20px; }
+    .journey-label span { border-top: 2px solid var(--line); padding-top: 6px; text-align: center; color: var(--muted); }
+    .journey-label span.ours { border-color: var(--accent); color: var(--accent); font-weight: 500; }
+    .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
+    .moments div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+    .moments b { display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 20px; color: var(--accent); }
+    .moments span { font-size: 13px; color: var(--muted); }
+    .moments p { margin: 6px 0 0; font-size: 15px; }
+    .article .quote { font-size: 18px; font-weight: 500; text-align: center; margin: 24px 0; border: 0; padding: 0; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
     .actions a { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 15px; }
     .actions a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -35,7 +47,8 @@
     .compare .new b { color: var(--accent); }
     .shot { display: flex; align-items: center; justify-content: center; min-height: 180px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 15px; margin: 12px 0 20px; }
     @media (max-width: 640px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .moments { grid-template-columns: 1fr; }
+      .journey li { font-size: 13px; padding: 10px 4px; }
       .compare { grid-template-columns: 1fr; }
     }
   </style>
@@ -66,12 +79,15 @@
 
   <p class="lead">讓每一位旅客在等行李時，就知道接下來怎麼走。</p>
 
-  <ul class="stats">
-    <li><strong>2</strong><span>座機場實地訪談</span></li>
-    <li><strong>3</strong><span>次方向修正</span></li>
-    <li><strong>1</strong><span>個可操作原型</span></li>
-    <li><strong>第三名</strong><span>概念創新組</span></li>
-  </ul>
+  <img class="cover" src="../../images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松 概念創新組第三名頒獎合照">
+
+  <dl class="facts">
+    <dt>競賽</dt><dd>交通部鐵道局 HackRail 鐵客松 2026</dd>
+    <dt>成績</dt><dd>概念創新組 第三名</dd>
+    <dt>題目</dt><dd>桃園捷運｜優化乘客體驗</dd>
+    <dt>期間</dt><dd>2026.08 – 2026.12（約 4 個月）</dd>
+    <dt>團隊</dt><dd>雷根糖拌飯</dd>
+  </dl>
 
   <div class="actions">
     <a class="primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
@@ -80,8 +96,26 @@
 
   <hr>
 
+  <h2>特色：把軌道服務提前到「第一哩路」</h2>
+  <p>過去的軌道服務，多半從旅客<strong>進站之後</strong>才開始。我們把服務往前延伸：從旅客<strong>下飛機</strong>，到搭上陸上交通的這一段路。</p>
+  <ol class="journey">
+    <li class="ours">下飛機<small>落地</small></li>
+    <li class="ours">等行李<small>轉盤旁掃 QR</small></li>
+    <li class="ours">走到乘車處<small>一步步帶路</small></li>
+    <li>進站搭車<small>過去的服務從這裡開始</small></li>
+  </ol>
+  <div class="journey-label"><span class="ours">即知即行服務的範圍</span><span>既有軌道服務</span></div>
+  <p>每一座機場的旅客，落地後都需要轉乘陸上交通，所以這個做法不只適用於桃園：換一份平面圖和時刻表，就能套用到其他機場。</p>
+
   <h2>我們想解決的問題</h2>
-  <p>國際旅客在桃園機場落地後，等行李的那段時間，心裡想的通常是：「捷運在哪？搭得上哪一班？末班車走了，還有什麼車能搭？」這些資訊散落在機場、捷運、客運各自的網站上，旅客得自己拼湊。</p>
+  <p>旅客在不同時間落地，遇到的問題也不一樣：</p>
+  <div class="moments">
+    <div><b>14:30</b><span>白天落地</span><p>第一次來台灣，捷運在哪？走過去要多久？</p></div>
+    <div><b>23:25</b><span>深夜等行李</span><p>末班車 23:35，我走過去來得及嗎？</p></div>
+    <div><b>01:30</b><span>凌晨落地</span><p>機捷已經收班，還有什麼車能搭？</p></div>
+  </div>
+  <p>這些資訊散落在機場、捷運、客運各自的網站上，旅客只能自己拼湊。</p>
+  <p class="quote">我們不是把時刻表貼上去，<br>而是把資料算成旅客的下一步。</p>
 
   <h2>過程：從大構想到能落地的產品</h2>
   <ol class="steps">
@@ -142,8 +176,6 @@
     <li><p><strong>把大構想收斂成一個能落地的功能。</strong>從 4 個模組縮小到「轉盤旁的一個 QR」，反而更容易被採用。</p></li>
     <li><p><strong>依回饋修正，而不是堅持原案。</strong>機場說不希望旅客逗留，我們就把答案移到手機上。</p></li>
   </ul>
-
-  <img class="cover" src="../../images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松 概念創新組第三名頒獎合照" loading="lazy">
 
   <div class="actions">
     <a class="primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
