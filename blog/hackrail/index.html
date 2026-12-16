@@ -45,12 +45,18 @@
     .compare .new { border-color: var(--accent); }
     .compare b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
     .compare .new b { color: var(--accent); }
+    .shots { display: grid; grid-template-columns: 1fr 1.3fr; gap: 14px; align-items: start; margin: 12px 0 20px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; }
+    .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .shots .tag { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-bottom: 6px; }
+    .shots .tag.new { background: var(--accent-soft); color: var(--accent); }
     .article img.phone { display: block; width: 100%; max-width: 300px; margin: 12px auto 20px; border-radius: 24px; }
     .shot { display: flex; align-items: center; justify-content: center; min-height: 180px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 15px; margin: 12px 0 20px; }
     @media (max-width: 640px) {
       .moments { grid-template-columns: 1fr; }
       .journey li { font-size: 13px; padding: 10px 4px; }
-      .compare { grid-template-columns: 1fr; }
+      .compare, .shots { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -160,14 +166,17 @@
     <div><b>現在</b>機捷、客運、計程車和廣告輪流出現，要等好一陣子才看到需要的資訊。</div>
     <div class="new"><b>新設計</b>一種運具一頁、各一個 QR，廣告移到旁邊的固定欄位。</div>
   </div>
-  <img class="cover" src="../../images/projects/hackrail-screen.jpg" alt="轉盤旁螢幕新設計：機捷下一班倒數、車廂擁擠度，廣告固定在右側欄位" loading="lazy">
+  <div class="shots">
+    <figure><span class="tag">現在</span><img src="../../images/projects/hackrail-screen-now.jpg" alt="桃園機場轉盤上方現有的轉乘資訊螢幕（組員實拍）" loading="lazy"><figcaption>轉盤上方現有螢幕（組員實拍）</figcaption></figure>
+    <figure><span class="tag new">新設計</span><img src="../../images/projects/hackrail-screen.jpg" alt="新設計的轉盤螢幕：機捷下一班倒數、車廂擁擠度，廣告固定在右側欄位" loading="lazy"><figcaption>機捷倒數＋車廂擁擠度，廣告移到固定欄位</figcaption></figure>
+  </div>
 
   <h3>旅客手機</h3>
   <div class="compare">
     <div><b>現在</b>掃 QR 只連到機場官網總覽頁，要自己找，也看不到下一班。</div>
     <div class="new"><b>新設計</b>打開就看到：幾點離開轉盤、怎麼走到月臺、搭不上時改搭什麼。</div>
   </div>
-  <img class="phone" src="../../images/projects/hackrail-mobile.jpg" alt="旅客手機畫面：最晚離開轉盤時間，以及機捷、客運、計程車切換" loading="lazy">
+  <img class="cover" src="../../images/projects/hackrail-mobile-compare.jpg" alt="現在掃 QR 只到機場官網總覽頁；新設計顯示幾點離開轉盤、怎麼走、搭不上怎麼辦" loading="lazy">
 
   <h2>這次我學到的</h2>
   <ul>
