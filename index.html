@@ -66,37 +66,81 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 /* ===== 每一頁 ===== */
-.page { padding-block: 56px 80px; animation: fade .25s ease; }
-@keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+.page { padding-block: 56px 80px; animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
 .page h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
 .page .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
 .todo { display: inline-block; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 8px; }
 
 /* 首頁 */
-.hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 900; line-height: 1.1; margin: 0 0 12px; letter-spacing: .02em; }
-.hero .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
-.hero .lead { font-size: 19px; margin: 0 0 28px; max-width: 30em; }
-.photo {
-  width: 220px; aspect-ratio: 1; max-width: 100%; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
-  display: grid; place-items: center; font-size: 88px; font-weight: 900;
-}
+.hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; padding: 24px 0 16px; isolation: isolate; }
+.hero-bg { position: absolute; inset: -56px -40px -20px; z-index: -1; overflow: hidden; pointer-events: none;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 30%, transparent 75%); }
+.hero-bg span { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .45; animation: float 14s ease-in-out infinite; }
+.hero-bg span:nth-child(1) { background: #7fa9ec; top: -60px; right: 8%; }
+.hero-bg span:nth-child(2) { background: #b8a4f0; bottom: -120px; right: 34%; animation-delay: -5s; }
+.hero-bg span:nth-child(3) { background: #8fd3c8; top: 10%; left: -80px; width: 260px; height: 260px; opacity: .3; animation-delay: -9s; }
+@keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-24px) scale(1.08); } }
+.hero h1 { font-size: clamp(44px, 7.5vw, 72px); font-weight: 900; line-height: 1.08; margin: 0 0 10px; letter-spacing: .03em; }
+.hero .role { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
+.rotator { font-size: clamp(22px, 3vw, 28px); font-weight: 700; margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; }
+.rot { position: relative; display: inline-grid; color: var(--accent); }
+.rot b { grid-area: 1 / 1; font-weight: 700; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .5s ease; white-space: nowrap; }
+.rot b.on { opacity: 1; transform: none; }
+.rot b.out { opacity: 0; transform: translateY(-.5em); }
+.rot::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .32em; background: var(--accent-soft); z-index: -1; border-radius: 3px; }
+.hero .lead { font-size: 17px; color: var(--muted); margin: 0 0 28px; max-width: 32em; }
+.avatar { position: relative; width: 240px; aspect-ratio: 1; border-radius: 50%; padding: 6px;
+  background: conic-gradient(from 0deg, #7fa9ec, #b8a4f0, #8fd3c8, #7fa9ec); animation: spin 12s linear infinite; }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 5px solid var(--bg); animation: spin 12s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-block; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; font-family: inherit; }
-.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.primary:hover { color: var(--on-accent); opacity: .9; }
-.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 64px; }
-.quick a { display: block; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
-.quick a:hover { border-color: var(--accent); text-decoration: none; }
-.quick strong { display: block; font-size: 17px; }
-.quick span { color: var(--muted); font-size: 14px; }
+.btn { display: inline-block; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; font-family: inherit; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease; }
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px -8px var(--accent); }
+.btn.primary:hover { color: var(--on-accent); box-shadow: 0 10px 24px -8px var(--accent); }
+.home-block { margin-top: 88px; }
+.home-h { font-size: clamp(24px, 3vw, 30px) !important; margin-bottom: 24px !important; }
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feat { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.feat:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(20,40,80,.35); border-color: var(--accent); }
+.feat-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+.feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.feat:hover .feat-img img { transform: scale(1.05); }
+.feat-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.feat-body h3 { font-size: 17px; line-height: 1.45; margin: 8px 0 6px; }
+.feat-body p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.feat-body .medal { align-self: flex-start; }
+.more { margin-top: auto; font-size: 14px; color: var(--accent); font-weight: 500; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pillar { position: relative; display: block; padding: 24px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--text); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.pillar::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, #7fa9ec, #b8a4f0); transition: width .4s ease; }
+.pillar:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(20,40,80,.35); border-color: var(--accent); }
+.pillar:hover::before { width: 100%; }
+.pillar .num { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+.pillar h3 { font-size: 19px; margin: 6px 0 8px; }
+.pillar p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.pillar .proof { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 860px) { .feats, .pillars { grid-template-columns: 1fr; } .feat { flex-direction: row; } .feat-img { width: 38%; aspect-ratio: auto; flex: none; } }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 24px; }
-  .hero .photo { order: -1; width: 120px; font-size: 48px; }
-  .quick { grid-template-columns: 1fr; margin-top: 40px; }
+  .hero { grid-template-columns: 1fr; gap: 20px; }
+  .avatar { order: -1; width: 132px; padding: 4px; }
+  .avatar img { border-width: 3px; }
+  .home-block { margin-top: 60px; }
 }
+@media (max-width: 520px) { .feat { flex-direction: column; } .feat-img { width: 100%; aspect-ratio: 16 / 9; } }
+
+/* ===== 全站動態 ===== */
+.topbar { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.skill, .cert-group, .post, .contact > a, .contact > div { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.skill:hover, .cert-group:hover, .post:hover, .contact > a:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(20,40,80,.35); }
+.award .pic img { transition: transform .5s ease; }
+.award:hover .pic img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
 /* 關於我 */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
@@ -231,24 +275,79 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
 <!-- ================= 首頁 ================= -->
 <section class="page" id="home">
   <div class="hero">
-    <div>
+    <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-text">
       <p class="eyebrow">NKUST · Information Management</p>
       <h1>陳昱良</h1>
       <p class="role">國立高雄科技大學 資訊管理系</p>
-      <p class="lead">用生成式 AI 把想法做成真正能用的系統。</p>
+      <p class="rotator">把想法做成<span class="rot" aria-live="polite"><b class="on">能落地的服務</b><b>看得懂的資料</b><b>大家想參加的活動</b></span></p>
+      <p class="lead">商科出身的資管人。習慣先到現場聽使用者怎麼說，再把模糊的想法收斂成能實際運作的產品。</p>
       <div class="btns">
         <a class="btn primary" href="#projects">看專案作品</a>
-        <a class="btn" href="#awards">競賽紀錄</a>
+        <a class="btn" href="blog/hackrail/">鐵客松案例</a>
         <a class="btn" href="#contact">聯絡我</a>
       </div>
     </div>
-    <!-- 換成自己的照片：把 <div class="photo">良</div> 改成 <img class="photo" src="images/me.jpg" alt="陳昱良"> -->
-    <div class="photo" aria-hidden="true">良</div>
+    <div class="avatar"><img src="images/me.jpg" alt="陳昱良" width="480" height="480"></div>
   </div>
-  <div class="quick">
-    <a href="#skills"><strong>本地端 AI</strong><span>Ollama、RAG、AI Agent</span></a>
-    <a href="#projects"><strong>資料 × 知識圖譜</strong><span>SQLite、Neo4j</span></a>
-    <a href="#club"><strong>活動企劃與主持</strong><span>迎新、解謎活動</span></a>
+
+  <div class="home-block">
+    <p class="eyebrow">Highlights</p>
+    <h2 class="home-h">精選成果</h2>
+    <div class="feats">
+      <a class="feat reveal" href="blog/hackrail/">
+        <div class="feat-img"><img src="images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松頒獎合照" loading="lazy"></div>
+        <div class="feat-body">
+          <span class="medal">概念創新組 第三名</span>
+          <h3>交通部鐵道局 HackRail 鐵客松</h3>
+          <p>訪談兩座機場，把「入境第一哩路」做成可操作的原型。</p>
+          <span class="more">看完整過程 →</span>
+        </div>
+      </a>
+      <a class="feat reveal" href="#awards">
+        <div class="feat-img"><img src="images/awards/2026-uni-president-logistics.jpg" alt="統一超商關係企業商業競賽頒獎合照" loading="lazy"></div>
+        <div class="feat-body">
+          <span class="medal">智慧物流組 冠軍</span>
+          <h3>第四屆 統一超商關係企業商業競賽</h3>
+          <p>捷盟行銷出題的智慧物流組，團隊拿下冠軍。</p>
+          <span class="more">看競賽紀錄 →</span>
+        </div>
+      </a>
+      <a class="feat reveal" href="#awards">
+        <div class="feat-img"><img src="images/awards/2025-systex-graphrag.jpg" alt="精誠資訊 GRAPH RAG 競賽頒獎合照" loading="lazy"></div>
+        <div class="feat-body">
+          <span class="medal">第二名</span>
+          <h3>精誠資訊 GRAPH RAG 圖數據創意競賽</h3>
+          <p>四人團隊，以 GraphRAG 圖數據技術提出創意應用。</p>
+          <span class="more">看競賽紀錄 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="home-block">
+    <p class="eyebrow">What I Bring</p>
+    <h2 class="home-h">我能帶來什麼</h2>
+    <div class="pillars">
+      <a class="pillar reveal" href="blog/hackrail/">
+        <span class="num">01</span>
+        <h3>從需求出發</h3>
+        <p>先到現場、做訪談，再決定要做什麼；把大構想收斂成能落地的功能。</p>
+        <span class="proof">例：鐵客松實地訪談小港、桃園機場</span>
+      </a>
+      <a class="pillar reveal" href="#projects">
+        <span class="num">02</span>
+        <h3>用 AI 與資料實作</h3>
+        <p>用生成式 AI、知識圖譜和資料分析，快速做出可以操作、可以驗證的原型。</p>
+        <span class="proof">例：桌遊櫃、即知即行原型</span>
+      </a>
+      <a class="pillar reveal" href="#club">
+        <span class="num">03</span>
+        <h3>帶團隊完成事情</h3>
+        <p>擔任系學會會長一年，主辦跨系活動、協調不同單位，把活動從企劃做到落地。</p>
+        <span class="proof">例：12 科系合辦、500 人制服趴</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -556,6 +655,27 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   }
   window.addEventListener('hashchange', show);
   show();
+
+  // 捲動到畫面內時，卡片淡入浮現
+  var auto = document.querySelectorAll('.skill, .cert-group, .feed-item, .award, .timeline > li, .contact > a, .contact > div');
+  auto.forEach(function (el) { el.classList.add('reveal'); });
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  // 首頁標語輪播
+  var words = document.querySelectorAll('.rot b'), w = 0;
+  if (words.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () {
+      var cur = words[w]; cur.classList.remove('on'); cur.classList.add('out');
+      setTimeout(function () { cur.classList.remove('out'); }, 500);
+      w = (w + 1) % words.length; words[w].classList.add('on');
+    }, 2600);
+  }
 
   var btn = document.getElementById('copyMail');
   btn.addEventListener('click', function () {
