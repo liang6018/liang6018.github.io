@@ -45,6 +45,8 @@
     .compare .new { border-color: var(--accent); }
     .compare b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
     .compare .new b { color: var(--accent); }
+    .article table.review td span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .article table.review td:first-child { width: 36%; }
     .shots { display: grid; grid-template-columns: 1fr 1.3fr; gap: 14px; align-items: start; margin: 12px 0 20px; }
     .shots figure { margin: 0; }
     .shots img { width: 100%; display: block; }
@@ -130,6 +132,7 @@
       <span class="when">2026.08</span>
       <h3>構想書：先把問題想完整</h3>
       <p>從國際旅客落地到離開機場的整段旅程出發，提出用知識圖譜串連航班、捷運、客運和景點的決策系統，包含 4 個模組。範圍完整，但也太大。</p>
+      <p>初審 9 位評審中，有人肯定「國門旅客作業系統概念佳」「創新性十足」，但也有 4 位認為<strong>功能完整度描述不足</strong>、2 位認為<strong>不符合鐵道機構需求</strong>。這些意見成了我們後面每一步修正的方向（整理在下方）。</p>
     </li>
     <li>
       <span class="when">2026.09</span>
@@ -159,6 +162,18 @@
       <p>現場示範接上桃捷即時列車和車廂擁擠度的原型。</p>
     </li>
   </ol>
+
+  <h2>評審意見 → 我們怎麼改</h2>
+  <p>初審評語是我們調整方向的起點。以下是評審提到的問題，以及到決選時我們的回應：</p>
+  <table class="review">
+    <thead><tr><th>初審評審意見</th><th>決選時的調整</th></tr></thead>
+    <tbody>
+      <tr><td>產品功能完整度的描述不足<span>4 位評審</span></td><td>從 4 個模組收斂成「轉盤旁掃 QR」一條完整動線，做出可操作的原型並在決選現場示範。</td></tr>
+      <tr><td>不符合鐵道機構需求<span>2 位評審</span></td><td>把價值說清楚：搭得上的旅客在轉盤前就知道，會放心選擇軌道；車廂擁擠度也能讓乘客分散到各節車廂。</td></tr>
+      <tr><td>市場已有類似產品，應強化創意<span>1 位評審</span></td><td>實地看過機場現有的螢幕和 QR，做出差異：不是把時刻表貼上去，而是算出旅客的下一步，並把服務提前到「第一哩路」。</td></tr>
+      <tr><td>目標客群的需求度需加強說明<span>1 位評審</span></td><td>蒐集旅客評論、訪談兩座機場，用真實的困擾說明需求：深夜落地不知道還有什麼車能搭。</td></tr>
+    </tbody>
+  </table>
 
   <h2>現在 vs 新設計</h2>
   <h3>轉盤螢幕</h3>
