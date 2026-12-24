@@ -37,6 +37,10 @@ https://liang6018.github.io/
 
 **新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。
 
+**改技能**：在 `skills/index.html` 複製一段 `<li>`，裡面的 `<dl class="proof">` 左邊放作品連結、右邊寫做了什麼。
+
+**換首頁照片**：換掉 `images/me-stage.webp`（去背、加白邊的圖）。
+
 **改插畫**：在 `assets/js/pieces.js` 的 `SCENES` 調整數字。頁面用 `<div class="pieces" data-scene="圖案名稱">` 指定要拼哪一張。
 
 圖片放進 `images/` 前，先縮到寬 1600px 以內。

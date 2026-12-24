@@ -48,10 +48,17 @@
 .craft li p {
   margin: 0;
 }
-.craft .used {
-  margin-top: 6px;
-  color: var(--muted);
+/* 用過的作品：左邊作品名，右邊實際做了什麼 */
+.craft .proof {
+  display: grid;
+  grid-template-columns: 9.2em 1fr;
+  gap: 8px 18px;
+  margin: 12px 0 0;
   font-size: 15px;
+}
+.craft .proof dd {
+  margin: 0;
+  color: var(--muted);
 }
 .toolbox {
   display: grid;
@@ -117,6 +124,13 @@
   .certs {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .craft .proof {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .craft .proof dd {
+    margin-bottom: 10px;
   }
   .toolbox {
     grid-template-columns: 6em 1fr;

@@ -25,22 +25,20 @@
   margin: 0 auto;
   padding: clamp(56px, 14svh, 140px) 24px 0;
 }
-/* 想法在頭上拼起來 */
+/* 拿著麥克風的去背照片，色紙在他說話的方向拼起來 */
 .idea {
   position: absolute;
-  right: max(24px, calc(50vw - var(--max) / 2 + 24px));
+  right: max(0px, calc(50vw - var(--max) / 2 - 20px));
   bottom: 0;
-  width: 430px;
+  width: min(490px, 50vw);
+}
+.idea .pieces {
+  width: 71%;
 }
 .idea .portrait {
-  position: relative;
-  width: 230px;
-  height: 270px;
-  margin: 26px auto 0;
-  object-fit: cover;
-  border: 8px solid var(--paper);
-  border-bottom: 0;
-  border-radius: 130px 130px 0 0;
+  display: block;
+  width: 67%;
+  margin: 4px 0 0 auto;
 }
 .hero h1 {
   font-family: var(--serif);
@@ -88,7 +86,7 @@
 .hero .lead {
   color: var(--muted);
   font-size: 17px;
-  max-width: 30em;
+  max-width: min(30em, 50vw - 60px);
   margin: 0 0 28px;
 }
 .feat-main {
@@ -196,16 +194,20 @@
   .hero-text {
     padding-top: 34px;
   }
+  .hero .lead {
+    max-width: none;
+  }
   .idea {
     position: relative;
     right: 0;
-    width: min(320px, 84vw);
-    margin: 40px auto 0;
+    width: min(350px, 88vw);
+    margin: 36px auto 0;
+  }
+  .idea .pieces {
+    width: 76%;
   }
   .idea .portrait {
-    width: 170px;
-    height: 190px;
-    margin-top: 18px;
+    width: 72%;
   }
   .feat-main {
     grid-template-columns: 1fr;
