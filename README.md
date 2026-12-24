@@ -35,9 +35,7 @@ https://liang6018.github.io/
 
 **新增社團經歷**：在 `club/index.html` 複製一段 `<article class="event">` 貼到最後面。
 
-**新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。
-
-**改技能**：在 `skills/index.html` 複製一段 `<li>`，裡面的 `<dl class="proof">` 左邊放作品連結、右邊寫做了什麼。
+**新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。左邊放作品連結，右邊寫做了什麼。
 
 **換首頁照片**：換掉 `images/me-stage.webp`（去背、加白邊的圖）。
 
