@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/art.css">
   <link rel="stylesheet" href="../assets/css/awards.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -33,7 +34,18 @@
 
   <main id="main" class="wrap">
     <div class="page">
-      <header class="page-head">
+      <header class="page-head grain">
+        <svg class="banner-art" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <circle class="sun rise" cx="1440" cy="110" r="58"/>
+          <path class="h1" d="M0 262C40 258 160 242 240 240C320 238 393 258 480 252C567 246 680 211 760 206C840 201 895 235 960 224C1025 213 1095 148 1150 140C1205 132 1243 182 1290 178C1337 174 1378 121 1430 118C1482 115 1572 153 1600 160V300H0Z"/>
+          <path class="h2" d="M0 280C50 278 200 269 300 268C400 267 507 279 600 274C693 269 783 241 860 238C937 235 993 260 1060 254C1127 248 1198 209 1260 204C1322 199 1373 229 1430 226C1487 223 1572 191 1600 184V300H0Z"/>
+          <path class="h3" d="M760 300C790 295 887 286 940 268C993 250 1042 213 1080 190C1118 167 1148 145 1170 132C1192 119 1195 111 1210 112C1225 113 1237 123 1262 140C1287 157 1324 194 1360 212C1396 230 1440 242 1480 250C1520 258 1580 260 1600 262V300H760Z"/>
+          <path class="paper" d="M1170 132L1210 112L1262 140L1240 158L1222 146L1204 164L1190 146L1174 158Z"/>
+          <path class="ink" d="M1208 114V52H1211V114Z"/><path class="sun flag" d="M1211 54Q1232 46 1250 56T1286 56V84Q1268 92 1250 84T1211 84Z"/>
+          <path class="h4" d="M560 300C617 297 802 290 900 284C998 278 1067 264 1150 262C1233 260 1325 278 1400 274C1475 270 1567 246 1600 240V300H560Z"/>
+          <path class="ink" transform="translate(1420 272) scale(1)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
+          <path class="ink" transform="translate(1452 268) scale(1.3)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
+        </svg>
         <h1>競賽紀錄</h1>
         <p>題目多半來自企業和政府單位，從他們的實際問題出發。</p>
       </header>

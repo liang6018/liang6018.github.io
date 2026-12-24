@@ -1,0 +1,199 @@
+/* ========== 剪紙風插畫（全站共用） ========== */
+
+/* 插畫顏色：前面是白天，後面是夜晚 */
+:root {
+  --sky: light-dark(#e3ebf3, #0f1828);
+  --sun: light-dark(#d64a33, #f0dfb4);
+  --hill-1: light-dark(#bccfe4, #1d2d49);
+  --hill-2: light-dark(#8badd6, #263b5f);
+  --hill-3: light-dark(#4a79bd, #35507f);
+  --hill-4: light-dark(#1f3f7c, #14233f);
+  --ink: light-dark(#152648, #0a1222);
+  --paper: light-dark(#fffdf8, #dfe6f0);
+  --sea-1: light-dark(#5f90cf, #22406f);
+  --sea-2: light-dark(#2f63b8, #1a3259);
+  --sea-3: light-dark(#1d4796, #132645);
+}
+.h1 {
+  fill: var(--hill-1);
+}
+.h2 {
+  fill: var(--hill-2);
+}
+.h3 {
+  fill: var(--hill-3);
+}
+.h4 {
+  fill: var(--hill-4);
+}
+.sea1 {
+  fill: var(--sea-1);
+}
+.sea2 {
+  fill: var(--sea-2);
+}
+.sea3 {
+  fill: var(--sea-3);
+}
+.ink {
+  fill: var(--ink);
+}
+.paper {
+  fill: var(--paper);
+}
+.sun {
+  fill: var(--sun);
+}
+.lamp {
+  fill: #ffd98a;
+}
+.beam {
+  fill: light-dark(transparent, rgb(255 217 138 / 0.22));
+}
+.bird,
+.rope,
+.rib {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bird {
+  stroke: light-dark(#152648, #7f95ba);
+}
+.rib {
+  stroke-width: 1.2;
+  opacity: 0.35;
+}
+
+/* 每一層紙的陰影 */
+.scene path,
+.banner-art path,
+.panel-art path,
+.footer-art path {
+  filter: drop-shadow(0 -1px 3px rgb(10 25 60 / 0.16));
+}
+.bird,
+.rope,
+.rib,
+.beam {
+  filter: none !important;
+}
+
+/* 紙的顆粒 */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 會動的部分：海浪、船、燈籠、日出 */
+.wave {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.wave.back {
+  animation-direction: alternate-reverse;
+  animation-duration: 10s;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(60px);
+  }
+}
+.boat {
+  animation: bob 5s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from {
+    transform: translateY(2px) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(-3px) rotate(2.5deg);
+  }
+}
+.lantern ellipse {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+.lantern:nth-of-type(even) ellipse {
+  animation-delay: -1.5s;
+}
+@keyframes glow {
+  to {
+    opacity: 0.82;
+  }
+}
+.rise {
+  animation: rise-up 1.6s var(--ease) both;
+}
+@keyframes rise-up {
+  from {
+    transform: translateY(150px);
+  }
+}
+
+/* 分頁標題的橫幅 */
+.page-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 300px;
+  margin: -72px calc(50% - 50vw) 64px;
+  padding: 0 max(24px, calc(50vw - var(--max) / 2 + 24px)) 40px;
+  overflow: hidden;
+  background: var(--sky);
+}
+.banner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.page-head h1,
+.page-head p {
+  position: relative;
+  z-index: 1;
+}
+
+/* 頁尾 */
+.footer-art {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+footer .wrap {
+  padding-block: 22px;
+}
+footer .strip {
+  background: var(--sea-3);
+  color: #dce7f7;
+}
+
+@media (max-width: 820px) {
+  .page-head {
+    height: 270px;
+    justify-content: flex-start;
+    margin-top: -44px;
+    margin-bottom: 40px;
+    padding-top: 34px;
+  }
+  .banner-art {
+    inset: auto 0 0;
+    height: 170px;
+  }
+  .footer-art {
+    height: 84px;
+  }
+}

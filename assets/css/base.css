@@ -342,9 +342,6 @@ a:hover .photo img,
 .page {
   padding-block: 72px 96px;
 }
-.page-head {
-  margin-bottom: 52px;
-}
 .page-head h1 {
   font-family: var(--serif);
   font-weight: 900;
@@ -398,9 +395,6 @@ a:hover .photo img,
   .page {
     padding-block: 44px 72px;
   }
-  .page-head {
-    margin-bottom: 36px;
-  }
 }
 
 /* 獎狀放大檢視 */
@@ -440,9 +434,7 @@ dialog.light button {
 
 /* ========== 頁尾 ========== */
 footer {
-  border-top: 1px solid var(--line);
-  padding-block: 30px;
-  color: var(--muted);
+  margin-top: 40px;
   font-size: 14px;
 }
 footer .wrap {

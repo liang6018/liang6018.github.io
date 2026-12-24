@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/art.css">
   <link rel="stylesheet" href="../assets/css/about.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -33,7 +34,12 @@
 
   <main id="main" class="wrap">
     <div class="page">
-      <section class="about-open">
+      <section class="about-open grain">
+        <svg class="banner-art" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <path class="h1" d="M0 262C40 258 160 242 240 240C320 238 393 258 480 252C567 246 680 211 760 206C840 201 895 235 960 224C1025 213 1095 148 1150 140C1205 132 1243 182 1290 178C1337 174 1378 121 1430 118C1482 115 1572 153 1600 160V300H0Z"/>
+          <path class="h2" d="M0 280C50 278 200 269 300 268C400 267 507 279 600 274C693 269 783 241 860 238C937 235 993 260 1060 254C1127 248 1198 209 1260 204C1322 199 1373 229 1430 226C1487 223 1572 191 1600 184V300H0Z"/>
+          <path class="sea2 wave slow" d="M-150 276q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0q38 -7 75 0t75 0V300H-150Z"/>
+        </svg>
         <div>
           <h1>商科出身，走到資管，<br>一路都在跟人打交道。</h1>
           <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，曾任資管系學會會長。</p>
@@ -43,10 +49,7 @@
       </section>
 
       <h2 class="h2">我是怎麼走到這裡的</h2>
-      <!-- 兩條相同的線：灰線是底，藍線（.on）跟著捲動往下畫 -->
       <div class="story">
-        <svg class="story-line" viewBox="0 0 90 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M45 0 C11 33 11 78 45 111 C79 144 79 189 45 222 C11 256 11 300 45 333 C79 367 79 411 45 444 C11 478 11 522 45 556 C79 589 79 633 45 667 C11 700 11 744 45 778 C79 811 79 856 45 889 C11 922 11 967 45 1000"/></svg>
-        <svg class="story-line on" viewBox="0 0 90 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M45 0 C11 33 11 78 45 111 C79 144 79 189 45 222 C11 256 11 300 45 333 C79 367 79 411 45 444 C11 478 11 522 45 556 C79 589 79 633 45 667 C11 700 11 744 45 778 C79 811 79 856 45 889 C11 922 11 967 45 1000"/></svg>
         <ol>
         <li>
           <div class="txt reveal">
@@ -121,6 +124,5 @@
 
   <footer></footer>
   <script src="../assets/js/reveal.js"></script>
-  <script src="../assets/js/about.js"></script>
 </body>
 </html>

@@ -38,7 +38,19 @@
       </button>
     </div>`;
 
-  const FOOTER = `<div class="wrap"><span>© 2026 陳昱良</span><span>台灣高雄</span></div>`;
+  const FOOTER = `
+    <svg class="footer-art" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="h1" d="M0 96C33 90 137 62 200 60C263 58 313 87 380 84C447 81 527 41 600 40C673 39 747 76 820 78C893 80 967 51 1040 52C1113 53 1197 84 1260 84C1323 84 1363 52 1420 50C1477 48 1570 70 1600 74V150H0Z"/>
+      <path class="h2" d="M0 112C43 109 173 97 260 96C347 95 430 106 520 104C610 102 703 84 800 84C897 84 1007 104 1100 104C1193 104 1277 87 1360 86C1443 85 1560 98 1600 100V150H0Z"/>
+      <g transform="translate(1180 112) scale(0.42)"><g class="boat">
+        <path class="paper" d="M4 -10V-92Q58 -62 62 -10Z"/>
+        <path class="sun" d="M-4 -10V-78Q-34 -46 -38 -10Z"/>
+        <path class="ink" d="M-50 -4H72L54 20H-34ZM-1.500 -96H1.500V-4H-1.500Z"/>
+      </g></g>
+      <path class="sea2 wave slow" d="M-140 112q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0q35 -6 70 0t70 0V150H-140Z"/>
+      <path class="sea3 wave back" d="M-180 130q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0q45 -7 90 0t90 0V150H-180Z"/>
+    </svg>
+    <div class="strip"><div class="wrap"><span>© 2026 陳昱良</span><span>台灣高雄</span></div></div>`;
 
   root.classList.add("js");
   document.querySelector("header.nav").innerHTML = HEADER;
