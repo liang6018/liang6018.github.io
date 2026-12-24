@@ -53,35 +53,15 @@
   font-size: 17px;
   margin: 0 0 26px;
 }
-.rotator {
+.tagline {
   font-family: var(--serif);
   font-size: clamp(23px, 3.1vw, 32px);
   font-weight: 700;
   line-height: 1.5;
   margin: 0 0 14px;
 }
-.rot {
-  display: inline-grid;
+.tagline b {
   color: var(--accent);
-  margin-left: 0.3em;
-}
-.rot b {
-  grid-area: 1 / 1;
-  font-weight: 700;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(0.5em);
-  transition:
-    opacity 0.5s,
-    transform 0.5s var(--ease);
-}
-.rot b.on {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.3s; /* 等前一句淡出，字才不會疊在一起 */
-}
-.rot b.out {
-  transform: translateY(-0.5em);
 }
 .hero .lead {
   color: var(--muted);
