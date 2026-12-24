@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/art.css">
+  <link rel="stylesheet" href="../assets/css/pieces.css">
   <link rel="stylesheet" href="../assets/css/skills.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -35,22 +35,7 @@
   <main id="main" class="wrap">
     <div class="page">
       <header class="page-head grain">
-        <svg class="banner-art" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-          <circle class="sun rise" cx="1140" cy="120" r="64"/>
-          <path class="h1" d="M0 262C40 258 160 242 240 240C320 238 393 258 480 252C567 246 680 211 760 206C840 201 895 235 960 224C1025 213 1095 148 1150 140C1205 132 1243 182 1290 178C1337 174 1378 121 1430 118C1482 115 1572 153 1600 160V300H0Z"/>
-          <path class="h2" d="M0 280C50 278 200 269 300 268C400 267 507 279 600 274C693 269 783 241 860 238C937 235 993 260 1060 254C1127 248 1198 209 1260 204C1322 199 1373 229 1430 226C1487 223 1572 191 1600 184V300H0Z"/>
-          <path class="h3" d="M900 300C925 294 1000 272 1050 262C1100 252 1153 245 1200 240C1247 235 1285 231 1330 232C1375 233 1425 245 1470 246C1515 247 1578 239 1600 238V300H900Z"/>
-          <g transform="translate(1310 236) scale(1.15)">
-              <path class="beam" d="M0 -118L-900 -290V54Z"/>
-              <path class="paper" d="M-17 0L-11 -98H11L17 0Z"/>
-              <path class="sun" d="M-15.500 -26L-14 -50H14L15.500 -26ZM-12.500 -74L-11 -98H11L12.500 -74Z"/>
-              <path class="ink" d="M-16 -98H16V-104H-16ZM-9 -104V-124H9V-104ZM-12 -124L0 -138L12 -124Z"/>
-              <circle class="lamp" cy="-114" r="5"/>
-            </g>
-          <path class="ink" transform="translate(1400 240) scale(1)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
-          <path class="ink" transform="translate(1440 244) scale(1.25)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
-          <path class="sea2 wave slow" d="M-150 270q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0q38 -8 75 0t75 0V300H-150Z"/>
-        </svg>
+    <div class="pieces" data-scene="data" aria-hidden="true"></div>
         <h1>技能與專長</h1>
         <p>看清楚問題、動手做出來，再把大家帶起來。</p>
       </header>
@@ -58,19 +43,7 @@
       <!-- 三組技能，各配一張插畫。新增技能：複製一段 <li> -->
       <section class="craft">
         <div class="craft-art grain reveal">
-          <svg class="panel-art" viewBox="0 0 480 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <circle class="sun" cx="330" cy="120" r="54"/>
-            <path class="h1" d="M0 250C20 244 80 216 120 214C160 212 200 242 240 236C280 230 320 184 360 180C400 176 460 208 480 214V360H0Z"/>
-            <path class="h3" d="M0 300C15 295 60 276 90 268C120 260 150 251 180 252C210 253 237 263 270 272C303 281 345 298 380 306C415 314 463 316 480 318V360H0Z"/>
-            <g transform="translate(170 254) scale(1.35)">
-                <path class="beam" d="M0 -118L290 -176V-60Z"/>
-                <path class="paper" d="M-17 0L-11 -98H11L17 0Z"/>
-                <path class="sun" d="M-15.500 -26L-14 -50H14L15.500 -26ZM-12.500 -74L-11 -98H11L12.500 -74Z"/>
-                <path class="ink" d="M-16 -98H16V-104H-16ZM-9 -104V-124H9V-104ZM-12 -124L0 -138L12 -124Z"/>
-                <circle class="lamp" cy="-114" r="5"/>
-              </g>
-            <path class="sea2 wave slow" d="M-120 312q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0V360H-120Z"/>
-          </svg>
+    <div class="pieces" data-scene="notes" aria-hidden="true"></div>
         </div>
         <div class="reveal">
           <h2>先看清楚</h2>
@@ -92,14 +65,7 @@
 
       <section class="craft">
         <div class="craft-art grain reveal">
-          <svg class="panel-art" viewBox="0 0 480 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path class="h1" d="M0 240C23 234 97 208 140 206C183 204 220 231 260 226C300 221 343 181 380 176C417 171 463 193 480 196V360H0Z"/>
-            <path class="ink" transform="translate(130 300) scale(1.55)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-            <path class="ink" transform="translate(330 300) scale(1.95)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-            <path class="sun" d="M196 274h50v26h-50zM248 248h50v26h-50z"/><path class="paper" d="M248 274h50v26h-50zM196 248h50v26h-50z"/><path class="h2" d="M196 222h50v26h-50z"/>
-            <path class="ink" d="M0 300H480V360H0Z"/>
-            <path class="sea2 wave slow" d="M-120 322q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0q30 -8 60 0t60 0V360H-120Z"/>
-          </svg>
+    <div class="pieces" data-scene="service" aria-hidden="true"></div>
         </div>
         <div class="reveal">
           <h2>再動手做</h2>
@@ -131,19 +97,7 @@
 
       <section class="craft">
         <div class="craft-art grain reveal">
-          <svg class="panel-art" viewBox="0 0 480 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path class="h1" d="M0 230C22 224 88 198 130 196C172 194 208 222 250 220C292 218 342 186 380 184C418 182 463 204 480 208V360H0Z"/>
-            <path class="rope" d="M-10 44Q240 118 490 44"/>
-            <g class="lantern" transform="translate(35 54) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="sun" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g><g class="lantern" transform="translate(115 70) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="paper" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g><g class="lantern" transform="translate(200 78) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="sun" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g><g class="lantern" transform="translate(280 78) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="sun" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g><g class="lantern" transform="translate(365 70) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="paper" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g><g class="lantern" transform="translate(445 54) scale(1.25)"><path class="ink" d="M-7 0H7V5H-7ZM-6 41H6V46H-6Z"/><ellipse class="sun" cy="23" rx="21" ry="19"/><path class="rib" d="M0 5V41M-10 7Q-17 23 -10 39M10 7Q17 23 10 39"/></g>
-            <path class="h3" d="M0 312C27 308 107 295 160 290C213 285 267 282 320 284C373 286 453 297 480 300V360H0Z"/>
-            <path class="ink" transform="translate(70 312) scale(1.50)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(128 312) scale(1.75)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(186 312) scale(1.45)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(262 312) scale(1.70)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(322 312) scale(1.50)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(386 312) scale(1.80)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-            <path class="ink" transform="translate(436 312) scale(1.45)" d="M-14 60V6Q-14 -8 0 -8T14 6V60ZM-9 -20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
-          </svg>
+    <div class="pieces" data-scene="event" aria-hidden="true"></div>
         </div>
         <div class="reveal">
           <h2>把大家帶起來</h2>
@@ -205,5 +159,6 @@
 
   <footer></footer>
   <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/pieces.js"></script>
 </body>
 </html>

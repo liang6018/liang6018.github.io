@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/art.css">
+  <link rel="stylesheet" href="../assets/css/pieces.css">
   <link rel="stylesheet" href="../assets/css/projects.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -35,16 +35,7 @@
   <main id="main" class="wrap">
     <div class="page">
       <header class="page-head grain">
-        <svg class="banner-art" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-          <circle class="sun rise" cx="1300" cy="116" r="74"/>
-          <path class="h1" d="M0 262C40 258 160 242 240 240C320 238 393 258 480 252C567 246 680 211 760 206C840 201 895 235 960 224C1025 213 1095 148 1150 140C1205 132 1243 182 1290 178C1337 174 1378 121 1430 118C1482 115 1572 153 1600 160V300H0Z"/>
-          <path class="h2" d="M0 280C50 278 200 269 300 268C400 267 507 279 600 274C693 269 783 241 860 238C937 235 993 260 1060 254C1127 248 1198 209 1260 204C1322 199 1373 229 1430 226C1487 223 1572 191 1600 184V300H0Z"/>
-          <path class="ink" transform="translate(1010 262) scale(1.2)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-          <path class="ink" transform="translate(1210 262) scale(1.5)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-          <path class="sun" d="M1330 236h52v26h-52zM1386 210h52v26h-52z"/><path class="paper" d="M1386 236h52v26h-52zM1330 210h52v26h-52z"/><path class="h3" d="M1442 236h52v26h-52z"/>
-          <path class="ink" d="M880 262H1600V300H880Z"/>
-          <path class="sea2 wave slow" d="M-140 274q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0q35 -7 70 0t70 0V300H-140Z"/>
-        </svg>
+    <div class="pieces" data-scene="service" aria-hidden="true"></div>
         <h1>專案作品</h1>
         <p>用 AI 與資料，把想法做成能用的東西。</p>
       </header>
@@ -153,6 +144,7 @@
 
   <footer></footer>
   <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/pieces.js"></script>
   <script src="../assets/js/projects.js"></script>
 </body>
 </html>

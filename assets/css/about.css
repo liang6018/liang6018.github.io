@@ -6,7 +6,7 @@
   gap: 56px;
   align-items: center;
   margin: -72px calc(50% - 50vw) 88px;
-  padding: 72px max(24px, calc(50vw - var(--max) / 2 + 24px)) 130px;
+  padding: 72px max(24px, calc(50vw - var(--max) / 2 + 24px)) 72px;
   overflow: hidden;
   background: var(--sky);
 }
@@ -14,11 +14,7 @@
   position: relative;
   z-index: 1;
 }
-.about-open .banner-art {
-  inset: auto 0 0;
-  height: 230px;
-}
-/* 照片後面的太陽 */
+/* 照片後面的紅色圓紙 */
 .about-open > div:last-child::before {
   content: "";
   position: absolute;
@@ -27,7 +23,7 @@
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: var(--sun);
+  background: var(--red);
 }
 .about-open .photo {
   border: 8px solid var(--paper);
@@ -142,7 +138,7 @@
     margin-top: -44px;
     margin-bottom: 48px;
     padding-top: 34px;
-    padding-bottom: 110px;
+    padding-bottom: 48px;
   }
   .story li {
     grid-template-columns: 1fr;

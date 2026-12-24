@@ -1,0 +1,167 @@
+/* ========== 會動的色紙（全站共用，圖案在 assets/js/pieces.js） ========== */
+
+/* 色紙顏色：前面是淺色模式，後面是深色模式 */
+:root {
+  --sky: light-dark(#e3ebf3, #111b2b);
+  --slab: light-dark(#c3d4e8, #1b2b46);
+  --navy: light-dark(#152648, #0a1322);
+  --paper: light-dark(#fffdf8, #dfe6f0);
+  --red: light-dark(#d64a33, #e0604a);
+  --blue: light-dark(#2f63b8, #4c7fd0);
+  --light: light-dark(#86abd9, #7f9fce);
+  --amber: light-dark(#f2b84b, #f0c56c);
+}
+
+/* 畫面固定是 440 × 320 的比例，--u 是其中一格的實際大小，所以放多大都能用 */
+.pieces {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 440 / 320;
+  clip-path: inset(-20px -20px 0); /* 底部切齊，觀眾席才像坐在台下 */
+}
+.pieces i {
+  --u: calc(100cqw / 440);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  translate: calc(var(--x) * var(--u)) calc(var(--y) * var(--u));
+  rotate: var(--angle);
+  box-shadow: 0 2px 5px rgb(10 25 60 / 0.2);
+  transition:
+    translate 0.9s var(--ease),
+    rotate 0.9s var(--ease),
+    width 0.9s var(--ease),
+    height 0.9s var(--ease),
+    border-radius 0.9s var(--ease),
+    opacity 0.4s;
+  transition-delay: calc(var(--order) * 22ms);
+}
+.navy {
+  background: var(--navy);
+}
+.paper {
+  background: var(--paper);
+}
+.red {
+  background: var(--red);
+}
+.blue {
+  background: var(--blue);
+}
+.light {
+  background: var(--light);
+}
+.amber {
+  background: var(--amber);
+}
+
+/* 拼好之後的小動作 */
+.pieces [data-move="hop"] {
+  animation: hop 1.5s ease-in-out calc(1s + var(--order) * 130ms) infinite;
+}
+.pieces [data-move="pulse"] {
+  animation: pulse 1.8s ease-in-out 1.2s infinite;
+}
+@keyframes hop {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(-10%);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* 紙的顆粒 */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 分頁標題的橫幅：左邊標題，右邊一塊色紙底和拼圖 */
+.page-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 300px;
+  margin: -72px calc(50% - 50vw) 64px;
+  padding: 0 max(24px, calc(50vw - var(--max) / 2 + 24px));
+  overflow: hidden;
+  background: var(--sky);
+}
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(50vw - var(--max) / 2 + 440px);
+  min-width: 440px;
+  border-radius: 150px 0 0 150px;
+  background: var(--slab);
+}
+.page-head .pieces {
+  position: absolute;
+  right: max(40px, calc(50vw - var(--max) / 2 + 30px));
+  bottom: 24px;
+  width: 346px;
+}
+.page-head h1,
+.page-head p {
+  position: relative;
+  z-index: 1;
+}
+.page-head p {
+  max-width: 32em;
+}
+
+/* 頁尾 */
+footer .wrap {
+  padding-block: 22px;
+}
+footer .strip {
+  background: light-dark(#152648, #0a111d);
+  color: #dce7f7;
+}
+
+@media (max-width: 820px) {
+  .page-head {
+    height: auto;
+    margin-top: -44px;
+    margin-bottom: 40px;
+    padding-block: 34px 0;
+  }
+  .page-head::before {
+    inset: auto 0 0;
+    width: auto;
+    min-width: 0;
+    height: 190px;
+    border-radius: 95px 0 0 0;
+  }
+  .page-head .pieces {
+    position: relative;
+    order: 1; /* 手機版放在標題下面 */
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    margin: 28px auto 18px;
+  }
+}

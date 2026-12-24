@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/art.css">
+  <link rel="stylesheet" href="assets/css/pieces.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
   <script type="application/ld+json">
@@ -52,25 +52,14 @@
 
   <main id="main" class="wrap home">
     <section class="hero grain">
-      <!-- 剪紙風的高雄港：後面的山和太陽 → 照片 → 前面的城市、海和船 -->
-      <svg class="scene back" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle class="sun rise" cx="1105" cy="150" r="132"/>
-        <g class="layer l1">
-          <path class="h1" d="M0 372C23 368 90 352 140 350C190 348 245 367 300 362C355 357 413 322 470 318C527 314 585 345 640 336C695 327 757 270 800 262C843 254 860 299 900 288C940 277 1002 206 1040 196C1078 186 1093 235 1130 226C1167 217 1220 147 1260 142C1300 137 1333 193 1370 196C1407 199 1442 157 1480 158C1518 159 1580 196 1600 204V460H0Z"/>
-        </g>
-        <g class="layer l2">
-          <path class="h2" d="M0 392C30 390 120 379 180 378C240 377 297 390 360 386C423 382 493 358 560 356C627 354 698 378 760 372C822 366 875 323 930 318C985 313 1035 351 1090 342C1145 333 1208 269 1260 262C1312 255 1343 304 1400 300C1457 296 1567 247 1600 236V460H0Z"/>
-        </g>
-        <path class="bird" d="M700 170q9 -9 16 0q7 -9 16 0M746 150q7 -7 12 0q5 -7 12 0M770 178q6 -6 10 0q4 -6 10 0"/>
-      </svg>
       <div class="hero-text">
         <h1>陳昱良</h1>
         <p class="role">國立高雄科技大學 資訊管理系</p>
         <p class="rotator">
           把想法做成<span class="rot">
-            <b class="on">能落地的服務</b>
-            <b aria-hidden="true">看得懂的資料</b>
-            <b aria-hidden="true">大家想參加的活動</b>
+            <b class="on" data-scene="service">能落地的服務</b>
+            <b data-scene="data" aria-hidden="true">看得懂的資料</b>
+            <b data-scene="event" aria-hidden="true">大家想參加的活動</b>
           </span>
         </p>
         <p class="lead">商科出身的資管人。習慣先到現場聽使用者怎麼說，再把模糊的想法收斂成能實際運作的產品。</p>
@@ -79,37 +68,11 @@
           <a class="btn" href="contact/">聯絡我</a>
         </div>
       </div>
-      <img class="portrait" src="images/me.jpg" alt="陳昱良" width="480" height="480">
-      <svg class="scene front" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g class="layer l3">
-          <path class="h3" d="M520 372V332h24V353h32V339h30V344h17V331h19V339h31V320h28V372Z"/>
-          <path class="h3" transform="translate(735 372) scale(0.78)" d="M-34 0V-92L-28 -98V-104H-14V-150L-9 -158V-172L-3 -180V-206H3V-180L9 -172V-158L14 -150V-104H28V-98L34 -92V0H12V-62H-12V0Z"/>
-          <path class="h3" d="M772 372V315h30V337h27V343h20V333h16V325h32V333h18V372Z"/>
-          <path class="h3" transform="translate(430 372) scale(0.8)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-          <path class="h3" transform="translate(330 372) scale(0.62)" d="M0 0V-86H-62V-94H0L22 -128H30L48 -94H104V-86H52V0H42V-40H10V0ZM10 -48H42V-86H10ZM12 -94H40L28 -117H25Z" fill-rule="evenodd"/>
-        </g>
-        <path class="sea1 wave slow" d="M-120 362q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0V460H-120Z"/>
-        <g class="layer l4">
-          <path class="h4" d="M880 470C897 462 945 437 980 424C1015 411 1053 401 1090 392C1127 383 1162 382 1200 372C1238 362 1278 339 1320 330C1362 321 1403 328 1450 318C1497 308 1575 278 1600 270V460H880Z"/>
-          <path class="ink" transform="translate(1405 328) scale(0.95)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
-          <path class="ink" transform="translate(1500 306) scale(1.2)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
-          <path class="ink" transform="translate(1540 298) scale(0.9)" d="M-2 0V-14C-20 -14 -22 -34 -10 -40C-12 -56 12 -56 10 -40C22 -34 20 -14 2 -14V0Z"/>
-          <g transform="translate(1352 334) scale(1.05)">
-                <path class="beam" d="M0 -118L340 -170V-66Z"/>
-                <path class="paper" d="M-17 0L-11 -98H11L17 0Z"/>
-                <path class="sun" d="M-15.500 -26L-14 -50H14L15.500 -26ZM-12.500 -74L-11 -98H11L12.500 -74Z"/>
-                <path class="ink" d="M-16 -98H16V-104H-16ZM-9 -104V-124H9V-104ZM-12 -124L0 -138L12 -124Z"/>
-                <circle class="lamp" cy="-114" r="5"/>
-              </g>
-        </g>
-        <g transform="translate(610 398) scale(0.72)"><g class="boat">
-            <path class="paper" d="M4 -10V-92Q58 -62 62 -10Z"/>
-            <path class="sun" d="M-4 -10V-78Q-34 -46 -38 -10Z"/>
-            <path class="ink" d="M-50 -4H72L54 20H-34ZM-1.500 -96H1.500V-4H-1.500Z"/>
-          </g></g>
-        <path class="sea2 wave back" d="M-160 398q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0q40 -9 80 0t80 0V460H-160Z"/>
-        <path class="sea3 wave slow" d="M-200 430q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0V460H-200Z"/>
-      </svg>
+      <!-- 色紙會跟著標語拼成不同畫面，圖案在 assets/js/pieces.js -->
+      <div class="idea">
+        <div class="pieces" aria-hidden="true"></div>
+        <img class="portrait" src="images/me.jpg" alt="陳昱良" width="480" height="480">
+      </div>
     </section>
 
     <section class="block">
@@ -169,6 +132,7 @@
 
   <footer></footer>
   <script src="assets/js/reveal.js"></script>
+  <script src="assets/js/pieces.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
 </html>

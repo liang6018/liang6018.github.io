@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/art.css">
+  <link rel="stylesheet" href="../assets/css/pieces.css">
   <link rel="stylesheet" href="../assets/css/contact.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -35,18 +35,7 @@
   <main id="main" class="wrap">
     <div class="page">
       <header class="page-head grain">
-        <svg class="banner-art" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-          <circle class="sun rise" cx="1300" cy="116" r="74"/>
-          <path class="h1" d="M0 262C40 258 160 242 240 240C320 238 393 258 480 252C567 246 680 211 760 206C840 201 895 235 960 224C1025 213 1095 148 1150 140C1205 132 1243 182 1290 178C1337 174 1378 121 1430 118C1482 115 1572 153 1600 160V300H0Z"/>
-          <path class="h2" d="M0 280C50 278 200 269 300 268C400 267 507 279 600 274C693 269 783 241 860 238C937 235 993 260 1060 254C1127 248 1198 209 1260 204C1322 199 1373 229 1430 226C1487 223 1572 191 1600 184V300H0Z"/>
-          <path class="sea1 wave slow" d="M-120 246q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0q30 -7 60 0t60 0V300H-120Z"/>
-          <g transform="translate(1230 258) scale(1.05)"><g class="boat">
-              <path class="paper" d="M4 -10V-92Q58 -62 62 -10Z"/>
-              <path class="sun" d="M-4 -10V-78Q-34 -46 -38 -10Z"/>
-              <path class="ink" d="M-50 -4H72L54 20H-34ZM-1.500 -96H1.500V-4H-1.500Z"/>
-            </g></g>
-          <path class="sea2 wave back" d="M-160 266q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0q40 -8 80 0t80 0V300H-160Z"/>
-        </svg>
+    <div class="pieces" data-scene="chat" aria-hidden="true"></div>
         <h1>聯絡我</h1>
         <p>想聊作品或合作，歡迎找我。</p>
       </header>
@@ -62,6 +51,7 @@
 
   <footer></footer>
   <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/pieces.js"></script>
   <script src="../assets/js/contact.js"></script>
 </body>
 </html>

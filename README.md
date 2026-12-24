@@ -12,7 +12,8 @@ https://liang6018.github.io/
 | `about/` `skills/` `projects/` `awards/` `club/` `contact/` | 每個分頁一個資料夾，內容都在裡面的 `index.html` |
 | `blog/` | 每件作品的詳細頁 |
 | `assets/css/base.css` | 全站共用樣式，顏色和字體在最上面 |
-| `assets/css/art.css` | 剪紙風插畫的顏色與動態，白天和夜晚的顏色在最上面 |
+| `assets/css/pieces.css` | 會動的色紙：顏色與動態，也包含分頁橫幅 |
+| `assets/js/pieces.js` | 色紙拼出的圖案，每張色紙的位置和大小都在 `SCENES` |
 | `assets/css/其他.css` | 各分頁自己的樣式，檔名和分頁相同；作品詳細頁共用 `article.css` |
 | `assets/js/layout.js` | 選單和頁尾，全站共用這一份 |
 | `assets/js/其他.js` | 各分頁的互動，檔案開頭有說明 |
@@ -36,6 +37,6 @@ https://liang6018.github.io/
 
 **新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。
 
-**改插畫**：插畫直接畫在各頁的 `<svg>` 裡，頁尾那張在 `layout.js`。`sun`、`hill`、`sea` 等顏色統一在 `art.css`。
+**改插畫**：在 `assets/js/pieces.js` 的 `SCENES` 調整數字。頁面用 `<div class="pieces" data-scene="圖案名稱">` 指定要拼哪一張。
 
 圖片放進 `images/` 前，先縮到寬 1600px 以內。
