@@ -4,13 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>找不到頁面｜陳昱良</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <meta name="description" content="找不到這個頁面。">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
 <body>
-  <main class="article" style="text-align:center;padding-top:120px">
-    <h1>找不到這個頁面</h1>
-    <p class="meta">網站已經改版，舊的連結可能已經不存在了。</p>
-    <a class="btn primary" href="/">回首頁</a>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="/">回首頁</a></noscript></header>
+  <script src="/assets/js/layout.js"></script>
+
+  <main id="main" class="wrap">
+    <div class="page">
+      <header class="page-head">
+        <h1>找不到這個頁面</h1>
+        <p>網站已經改版，舊的連結可能已經不存在了。</p>
+      </header>
+      <a class="btn primary" href="/">回首頁</a>
+    </div>
   </main>
+
+  <footer></footer>
+  <script src="/assets/js/reveal.js"></script>
 </body>
 </html>

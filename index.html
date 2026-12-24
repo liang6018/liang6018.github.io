@@ -1,699 +1,150 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>陳昱良 個人網站</title>
-<meta name="description" content="陳昱良，高科大資管系。用生成式 AI 開發實用專案，關注本地端 AI、AI Agent、RAG 與知識圖譜。">
-<link rel="icon" href="images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ===== 顏色設定：想換主題色，改 --accent 就好 ===== */
-:root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eceff3;
-  --text: #16202c;
-  --muted: #586473;
-  --line: #dde2e8;
-  --accent: #1f5fbf;
-  --accent-soft: #e4ecf9;
-  --on-accent: #ffffff;
-  --font: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --radius: 12px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0f1419; --surface: #161c23; --surface-2: #1e252e; --text: #e6eaef;
-    --muted: #97a2b0; --line: #29313b; --accent: #7fa9ec; --accent-soft: #1a2638; --on-accent: #0c1522;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0f1419; --surface: #161c23; --surface-2: #1e252e; --text: #e6eaef;
-  --muted: #97a2b0; --line: #29313b; --accent: #7fa9ec; --accent-soft: #1a2638; --on-accent: #0c1522;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陳昱良｜個人網站</title>
+  <meta name="description" content="陳昱良，國立高雄科技大學資訊管理系。商科出身，習慣先到現場聽使用者怎麼說，再把想法收斂成能用的產品。">
+  <link rel="canonical" href="https://liang6018.github.io/">
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.75; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="陳昱良｜個人網站">
+  <meta property="og:description" content="陳昱良，國立高雄科技大學資訊管理系。商科出身，習慣先到現場聽使用者怎麼說，再把想法收斂成能用的產品。">
+  <meta property="og:url" content="https://liang6018.github.io/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-/* ===== 導覽列（7 個按鈕） ===== */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
-.brand { font-weight: 900; font-size: 18px; color: var(--text); white-space: nowrap; letter-spacing: .04em; }
-.brand:hover { text-decoration: none; }
-.tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs a {
-  white-space: nowrap; padding: 7px 14px; border-radius: 999px; font-size: 15px; color: var(--muted);
-}
-.tabs a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
-.tabs a.active { background: var(--accent); color: var(--on-accent); }
-@media (max-width: 860px) {
-  .topbar .wrap { flex-direction: column; align-items: stretch; gap: 0; padding-block: 10px 8px; }
-  .tabs { margin-left: 0; margin-inline: -20px; padding-inline: 20px; padding-top: 6px; }
-}
-
-/* ===== 每一頁 ===== */
-.page { padding-block: 56px 80px; animation: fade .45s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
-.page h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
-.page .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
-.todo { display: inline-block; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 8px; }
-
-/* 首頁 */
-.hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; padding: 24px 0 16px; isolation: isolate; }
-.hero-bg { position: absolute; inset: -56px -40px -20px; z-index: -1; overflow: hidden; pointer-events: none;
-  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 30%, transparent 75%); }
-.hero-bg span { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .45; animation: float 14s ease-in-out infinite; }
-.hero-bg span:nth-child(1) { background: #7fa9ec; top: -60px; right: 8%; }
-.hero-bg span:nth-child(2) { background: #b8a4f0; bottom: -120px; right: 34%; animation-delay: -5s; }
-.hero-bg span:nth-child(3) { background: #8fd3c8; top: 10%; left: -80px; width: 260px; height: 260px; opacity: .3; animation-delay: -9s; }
-@keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-24px) scale(1.08); } }
-.hero h1 { font-size: clamp(44px, 7.5vw, 72px); font-weight: 900; line-height: 1.08; margin: 0 0 10px; letter-spacing: .03em; }
-.hero .role { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
-.rotator { font-size: clamp(22px, 3vw, 28px); font-weight: 700; margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; }
-.rot { position: relative; display: inline-grid; color: var(--accent); }
-.rot b { grid-area: 1 / 1; font-weight: 700; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .5s ease; white-space: nowrap; }
-.rot b.on { opacity: 1; transform: none; }
-.rot b.out { opacity: 0; transform: translateY(-.5em); }
-.rot::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .32em; background: var(--accent-soft); z-index: -1; border-radius: 3px; }
-.hero .lead { font-size: 17px; color: var(--muted); margin: 0 0 28px; max-width: 32em; }
-.avatar { position: relative; width: 240px; aspect-ratio: 1; border-radius: 50%; padding: 6px;
-  background: conic-gradient(from 0deg, #7fa9ec, #b8a4f0, #8fd3c8, #7fa9ec); animation: spin 12s linear infinite; }
-.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 5px solid var(--bg); animation: spin 12s linear infinite reverse; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-block; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; font-family: inherit; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease; }
-.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-2px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px -8px var(--accent); }
-.btn.primary:hover { color: var(--on-accent); box-shadow: 0 10px 24px -8px var(--accent); }
-.home-block { margin-top: 88px; }
-.home-h { font-size: clamp(24px, 3vw, 30px) !important; margin-bottom: 24px !important; }
-.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.feat { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.feat:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(20,40,80,.35); border-color: var(--accent); }
-.feat-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
-.feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.feat:hover .feat-img img { transform: scale(1.05); }
-.feat-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-.feat-body h3 { font-size: 17px; line-height: 1.45; margin: 8px 0 6px; }
-.feat-body p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
-.feat-body .medal { align-self: flex-start; }
-.more { margin-top: auto; font-size: 14px; color: var(--accent); font-weight: 500; }
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.pillar { position: relative; display: block; padding: 24px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--text); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.pillar::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, #7fa9ec, #b8a4f0); transition: width .4s ease; }
-.pillar:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(20,40,80,.35); border-color: var(--accent); }
-.pillar:hover::before { width: 100%; }
-.pillar .num { font-family: var(--mono); font-size: 14px; color: var(--accent); }
-.pillar h3 { font-size: 19px; margin: 6px 0 8px; }
-.pillar p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
-.pillar .proof { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
-@media (max-width: 860px) { .feats, .pillars { grid-template-columns: 1fr; } .feat { flex-direction: row; } .feat-img { width: 38%; aspect-ratio: auto; flex: none; } }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 20px; }
-  .avatar { order: -1; width: 132px; padding: 4px; }
-  .avatar img { border-width: 3px; }
-  .home-block { margin-top: 60px; }
-}
-@media (max-width: 520px) { .feat { flex-direction: column; } .feat-img { width: 100%; aspect-ratio: 16 / 9; } }
-
-/* ===== 全站動態 ===== */
-.topbar { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.skill, .cert-group, .post, .contact > a, .contact > div { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.skill:hover, .cert-group:hover, .post:hover, .contact > a:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(20,40,80,.35); }
-.award .pic img { transition: transform .5s ease; }
-.award:hover .pic img { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-
-/* 關於我 */
-.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
-.about p { margin: 0 0 16px; }
-.about .quote { font-size: 22px; font-weight: 700; line-height: 1.5; margin-bottom: 24px; }
-.facts { margin: 0; display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 20px; align-self: start; }
-.facts div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.facts div:last-child { border-bottom: 0; }
-.facts dt { color: var(--muted); font-size: 14px; }
-.facts dd { margin: 0; }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 24px; } }
-
-/* 技能與專長 */
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.skill h3 { font-size: 18px; margin: 0 0 6px; }
-.skill p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.tags li { font-size: 13px; padding: 2px 10px; border-radius: 6px; background: var(--surface-2); }
-@media (max-width: 700px) { .skills { grid-template-columns: 1fr; } }
-.certs-title { display: flex; align-items: baseline; gap: 12px; font-size: 22px; margin: 48px 0 16px; }
-.certs-title span { font-size: 14px; font-weight: 400; color: var(--muted); }
-.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
-.cert-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.cert-group h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); font-weight: 500; }
-.cert-group ul { list-style: none; margin: 0; padding: 0; }
-.cert-group li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); }
-.cert-group li:first-child { border-top: 0; }
-.cert-group li span { margin-right: auto; }
-.cert-group em { font-style: normal; font-size: 13px; padding: 1px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
-@media (max-width: 860px) { .certs { grid-template-columns: 1fr; } }
-
-/* 專案作品：貼文牆 */
-.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
-.feed-item { display: grid; grid-template-columns: 88px minmax(0, 620px); gap: 24px; align-items: start; }
-.feed-date { position: sticky; top: 88px; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--mono); line-height: 1.1; padding-top: 18px; }
-.feed-date .m { font-size: 34px; font-weight: 500; color: var(--text); }
-.feed-date .y { font-size: 14px; color: var(--muted); margin-top: 4px; }
-.post { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 20px; }
-.post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.post-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 900; flex: none; }
-.post-head strong { display: block; font-size: 15px; line-height: 1.3; }
-.post-head span { font-size: 13px; color: var(--muted); }
-.post h3 { font-size: 20px; margin: 0 0 6px; line-height: 1.4; }
-.post-body p { margin: 0 0 10px; }
-.post-media { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); margin: 6px 0 12px; display: block; }
-.post-media.empty { display: grid; place-items: center; border-style: dashed; color: var(--muted); font-size: 14px; }
-.post-tags { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.post-tags li { color: var(--accent); font-size: 14px; }
-.post-link { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 15px; }
-.post-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-@media (max-width: 640px) {
-  .feed-item { grid-template-columns: 1fr; gap: 8px; }
-  .feed-date { position: static; flex-direction: row; align-items: baseline; gap: 8px; padding-top: 0; }
-  .feed-date .m { font-size: 22px; }
-  .feed-date .m::after { content: "月"; font-size: 14px; margin-left: 2px; color: var(--muted); }
-  .feed-date .y { order: -1; margin-top: 0; }
-}
-
-/* 競賽紀錄：照片為主 */
-.page h2 + .awards { margin-top: 28px; }
-.awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.award figure { margin: 0; }
-.award .pic {
-  aspect-ratio: 4 / 3; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--surface-2);
-  border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: 14px;
-}
-.award .pic img { width: 100%; height: 100%; object-fit: cover; }
-.award .pic:has(img) { border-style: solid; display: block; }
-.award .pic.doc img { object-fit: contain; padding: 8px; }
-.award figcaption { padding-top: 12px; }
-.award .year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.award h3 { font-size: 17px; margin: 2px 0 4px; line-height: 1.45; }
-.medal { display: inline-block; font-size: 13px; font-weight: 500; padding: 1px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
-@media (max-width: 860px) { .awards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .awards { grid-template-columns: 1fr; } }
-
-/* 社團幹部經歷：時間軸 */
-.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
-.timeline li { position: relative; padding: 0 0 32px 28px; }
-.timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.timeline h3 { font-size: 19px; margin: 2px 0 4px; }
-.timeline .title { color: var(--accent); font-weight: 500; font-size: 15px; }
-.timeline p { color: var(--muted); margin: 6px 0 0; max-width: 42em; }
-.timeline li.has-photo { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: start; max-width: 780px; }
-.shots { display: grid; gap: 8px; }
-.shot, .shots img {
-  width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover;
-  background: var(--surface-2); border: 1px dashed var(--line);
-  display: grid; place-items: center; color: var(--muted); font-size: 13px;
-}
-.shots img { border-style: solid; display: block; }
-.timeline .ig { display: inline-block; margin-top: 6px; font-size: 14px; }
-.timeline .txt .title { display: block; }
-@media (max-width: 640px) { .timeline li.has-photo { grid-template-columns: 1fr; gap: 12px; } .shots { max-width: 360px; } }
-
-/* 聯絡我 */
-.page h2 + .contact { margin-top: 28px; }
-.contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 720px; }
-.contact > a, .contact > div { display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
-.contact > a:hover { border-color: var(--accent); text-decoration: none; }
-.contact span { font-size: 13px; color: var(--muted); font-family: var(--mono); letter-spacing: .06em; }
-.contact strong { font-weight: 500; word-break: break-all; }
-.mail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.mail-actions .btn { font-size: 14px; padding: 6px 16px; }
-@media (max-width: 560px) { .contact { grid-template-columns: 1fr; } }
-
-footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 14px; }
-</style>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "陳昱良",
+      "url": "https://liang6018.github.io/",
+      "image": "https://liang6018.github.io/images/me.jpg",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "國立高雄科技大學 資訊管理系" },
+      "sameAs": ["https://github.com/liang6018"]
+    }
+  </script>
+  <script>
+    // 舊網址（#about、#projects…）導到新的分頁
+    const oldTab = location.hash.slice(1);
+    if (/^(about|skills|projects|awards|club|contact)$/.test(oldTab)) {
+      location.replace(oldTab + (location.protocol === "file:" ? "/index.html" : "/"));
+    }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">跳到主要內容</a>
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#home">陳昱良</a>
-    <nav class="tabs" aria-label="主選單">
-      <a href="#home">首頁</a>
-      <a href="#about">關於我</a>
-      <a href="#skills">技能與專長</a>
-      <a href="#projects">專案作品</a>
-      <a href="#awards">競賽紀錄</a>
-      <a href="#club">社團幹部經歷</a>
-      <a href="#contact">聯絡我</a>
-    </nav>
-  </div>
-</header>
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="./">回首頁</a></noscript></header>
+  <script src="assets/js/layout.js"></script>
 
-<main class="wrap">
-
-<!-- ================= 首頁 ================= -->
-<section class="page" id="home">
-  <div class="hero">
-    <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="hero-text">
-      <p class="eyebrow">NKUST · Information Management</p>
-      <h1>陳昱良</h1>
-      <p class="role">國立高雄科技大學 資訊管理系</p>
-      <p class="rotator">把想法做成<span class="rot" aria-live="polite"><b class="on">能落地的服務</b><b>看得懂的資料</b><b>大家想參加的活動</b></span></p>
-      <p class="lead">商科出身的資管人。習慣先到現場聽使用者怎麼說，再把模糊的想法收斂成能實際運作的產品。</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">看專案作品</a>
-        <a class="btn" href="blog/hackrail/">鐵客松案例</a>
-        <a class="btn" href="#contact">聯絡我</a>
+  <main id="main" class="wrap home">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>陳昱良</h1>
+          <p class="role">國立高雄科技大學 資訊管理系</p>
+          <p class="rotator">
+            把想法做成<span class="rot">
+              <b class="on">能落地的服務</b>
+              <b aria-hidden="true">看得懂的資料</b>
+              <b aria-hidden="true">大家想參加的活動</b>
+            </span>
+          </p>
+          <p class="lead">商科出身的資管人。習慣先到現場聽使用者怎麼說，再把模糊的想法收斂成能實際運作的產品。</p>
+          <div class="btns">
+            <a class="btn primary" href="projects/">看專案作品</a>
+            <a class="btn" href="contact/">聯絡我</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="photo"><img src="images/me.jpg" alt="陳昱良" width="480" height="480"></div>
+          <span class="seal" aria-hidden="true">良</span>
+        </div>
       </div>
-    </div>
-    <div class="avatar"><img src="images/me.jpg" alt="陳昱良" width="480" height="480"></div>
-  </div>
 
-  <div class="home-block">
-    <p class="eyebrow">Highlights</p>
-    <h2 class="home-h">精選成果</h2>
-    <div class="feats">
-      <a class="feat reveal" href="blog/hackrail/">
-        <div class="feat-img"><img src="images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松頒獎合照" loading="lazy"></div>
-        <div class="feat-body">
+      <!-- 一團線慢慢收成一條線；寬版給電腦，窄版給手機 -->
+      <figure class="thread">
+        <svg class="wide" viewBox="0 0 1032 170" aria-hidden="true">
+          <path pathLength="1" d="M172 85C171.0 89.1 169.8 102.3 164.3 109.8C158.8 117.4 149.5 125.2 139.4 130.2C129.3 135.3 115.9 139.1 103.6 140.1C91.4 141.2 77.2 139.8 65.9 136.4C54.5 132.9 43.2 126.6 35.5 119.5C27.8 112.5 22.0 102.8 19.6 94.0C17.3 85.2 18.2 74.9 21.4 66.7C24.7 58.5 31.6 50.3 39.2 44.8C46.8 39.3 57.5 35.2 67.2 33.7C77.0 32.1 88.5 33.0 97.8 35.6C107.2 38.1 116.6 43.4 123.3 49.0C130.1 54.7 135.5 62.5 138.5 69.6C141.5 76.7 142.1 84.9 141.2 91.5C140.2 98.1 136.8 104.7 132.8 109.3C128.8 113.8 122.7 117.3 117.1 119.1C111.4 120.8 104.6 120.8 98.9 119.5C93.3 118.3 87.4 115.2 83.1 111.7C78.7 108.1 75.1 103.0 72.9 98.2C70.7 93.4 69.8 87.6 70.1 82.7C70.4 77.8 72.2 72.7 74.6 68.9C77.1 65.1 80.9 61.7 84.9 59.8C88.8 57.9 93.8 57.0 98.2 57.3C102.6 57.7 107.5 59.5 111.4 62.1C115.2 64.7 118.9 68.8 121.3 73.0C123.7 77.3 125.3 82.7 125.7 87.6C126.0 92.5 125.1 98.1 123.4 102.4C121.7 106.7 118.6 110.9 115.4 113.5C112.1 116.1 107.7 117.8 104.0 117.8C100.3 117.9 96.0 116.4 93.1 113.7C90.3 111.0 87.6 106.6 86.8 101.7C85.9 96.9 86.0 90.5 87.8 84.7C89.5 78.9 92.9 72.2 97.1 66.9C101.2 61.6 107.2 56.3 112.9 53.0C118.6 49.6 125.6 47.2 131.4 46.6C137.1 46.1 143.2 47.2 147.4 49.5C151.6 51.9 155.0 56.2 156.3 60.8C157.6 65.5 157.3 71.7 155.3 77.4C153.3 83.1 149.2 89.6 144.5 94.8C139.7 100.1 133.0 105.2 126.8 108.8C120.6 112.3 113.1 114.9 107.2 116.0C101.3 117.1 95.2 116.8 91.3 115.4C87.4 114.0 84.5 111.0 83.7 107.7C82.9 104.5 84.0 99.9 86.7 95.8C89.4 91.6 94.3 86.8 99.8 82.8C105.4 78.9 112.8 75.0 120.0 72.3C127.2 69.5 135.6 67.4 142.8 66.3C150.1 65.2 157.6 65.2 163.4 65.8C169.3 66.5 174.5 68.3 178.0 70.3C181.5 72.3 183.7 75.3 184.4 78.0C185.1 80.8 184.2 84.0 182.4 86.8C180.5 89.5 177.1 92.3 173.5 94.4C169.8 96.5 164.9 98.2 160.4 99.2C155.9 100.1 150.7 100.5 146.4 100.1C142.0 99.8 137.6 98.7 134.5 97.1C131.3 95.6 128.7 93.2 127.4 90.8C126.2 88.3 125.9 85.2 126.9 82.4C128.0 79.6 130.3 76.4 133.7 73.8C137.1 71.3 141.9 68.7 147.2 67.1C152.4 65.5 159.0 64.4 165.4 64.2C171.7 64.1 178.9 64.8 185.2 66.4C191.4 68.0 197.9 70.7 202.9 73.8C207.8 76.9 212.2 81.2 214.8 85.2C217.4 89.3 218.8 94.2 218.5 98.2C218.3 102.2 216.3 106.5 213.4 109.4C210.6 112.3 205.9 114.7 201.2 115.5C196.6 116.3 190.6 116.0 185.6 114.3C180.7 112.7 175.2 109.5 171.5 105.6C167.8 101.8 164.6 96.3 163.4 91.2C162.1 86.1 162.3 79.9 164.2 74.8C166.0 69.7 169.8 64.4 174.4 60.8C179.0 57.2 185.4 54.3 191.7 53.1C197.9 51.9 205.5 52.2 211.9 53.7C218.3 55.2 225.1 58.5 230.2 62.3C235.3 66.0 239.8 71.4 242.7 76.2C245.6 81.0 247.1 86.8 247.4 91.3C247.8 95.9 246.6 100.4 245.0 103.5C243.4 106.5 240.4 108.8 237.8 109.6C235.3 110.5 232.0 110.0 229.7 108.7C227.4 107.4 225.2 104.6 224.1 101.7C223.1 98.7 222.7 94.7 223.4 91.1C224.1 87.5 225.9 83.4 228.3 80.1C230.6 76.9 234.1 73.8 237.7 71.7C241.3 69.6 245.6 68.1 249.6 67.5C253.6 66.9 258.0 67.3 261.6 68.2C265.2 69.1 268.7 70.9 271.5 72.9C274.2 74.9 276.4 77.6 277.9 80.1C279.4 82.6 280.2 85.5 280.5 88.0C280.8 90.4 280.4 92.8 279.9 94.6C279.3 96.4 278.1 98.0 277.2 98.8C276.3 99.6 275.0 99.9 274.2 99.6C273.5 99.4 272.7 98.4 272.8 97.1C272.8 95.8 273.2 93.8 274.4 91.8C275.6 89.8 277.5 87.2 280.2 84.9C282.8 82.6 286.4 80.0 290.3 78.0C294.3 75.9 299.1 73.9 303.9 72.6C308.8 71.3 314.3 70.3 319.2 70.1C324.1 69.8 329.4 70.2 333.6 71.1C337.8 72.0 341.8 73.6 344.5 75.4C347.3 77.3 349.2 79.7 350.0 82.0C350.9 84.3 350.5 87.0 349.5 89.1C348.4 91.3 346.1 93.4 343.7 94.9C341.3 96.4 337.9 97.5 335.1 97.9C332.3 98.4 329.0 98.2 326.8 97.5C324.7 96.8 322.8 95.4 322.2 93.8C321.7 92.2 322.1 90.0 323.7 88.0C325.4 86.0 328.3 83.6 332.1 81.7C335.9 79.8 341.1 78.0 346.5 76.7C352.0 75.5 358.5 74.6 364.7 74.3C370.8 74.0 377.6 74.3 383.4 75.0C389.2 75.6 394.9 76.9 399.5 78.3C404.1 79.7 408.1 81.7 411.0 83.4C413.9 85.1 415.8 87.1 416.9 88.6C418.1 90.2 418.1 91.7 417.9 92.7C417.7 93.7 416.6 94.4 415.7 94.7C414.8 94.9 413.4 94.7 412.5 94.1C411.6 93.6 410.6 92.5 410.4 91.4C410.2 90.3 410.2 88.8 411.0 87.4C411.8 85.9 413.1 84.3 415.0 83.0C416.9 81.7 419.5 80.3 422.3 79.4C425.1 78.4 428.6 77.6 432.0 77.2C435.5 76.8 439.4 76.7 443.1 76.9C446.8 77.1 450.8 77.7 454.3 78.4C457.9 79.2 461.5 80.3 464.6 81.4C467.7 82.5 470.6 83.9 473.2 85.1C475.7 86.3 477.8 87.7 479.7 88.8C481.5 89.9 483.0 90.9 484.2 91.6C485.5 92.3 486.5 92.8 487.4 92.9C488.4 93.0 489.1 92.7 490.1 92.2C491.1 91.7 492.0 90.8 493.3 89.7C494.6 88.7 496.1 87.3 497.9 85.9C499.8 84.6 502.1 83.1 504.6 81.9C507.2 80.6 510.2 79.4 513.3 78.6C516.5 77.8 520.0 77.2 523.5 77.0C526.9 76.8 530.6 77.1 534.0 77.6C537.4 78.2 540.9 79.2 543.9 80.3C546.9 81.3 549.7 82.8 552.1 84.1C554.5 85.4 556.5 86.9 558.3 88.1C560.1 89.2 561.5 90.3 562.9 91.0C564.2 91.7 565.3 92.1 566.6 92.1C567.9 92.2 569.1 91.8 570.7 91.2C572.3 90.7 573.9 89.7 576.0 88.8C578.0 87.9 580.4 86.7 583.0 85.7C585.6 84.7 588.6 83.7 591.7 82.9C594.7 82.1 598.1 81.5 601.4 81.1C604.7 80.7 608.2 80.5 611.5 80.6C614.7 80.6 618.0 80.9 621.0 81.3C624.0 81.6 626.9 82.2 629.6 82.7C632.3 83.2 634.8 83.8 637.2 84.3C639.6 84.7 641.7 85.2 644.0 85.5C646.2 85.8 648.3 86.0 650.5 86.1C652.8 86.3 655.0 86.2 657.3 86.2C659.6 86.1 662.1 86.0 664.6 85.8C667.2 85.7 669.8 85.5 672.6 85.4C675.3 85.2 679.7 85.1 681.1 85.0H1018"/>
+          <circle cx="1018" cy="85" r="7"/>
+        </svg>
+        <svg class="narrow" viewBox="0 0 390 120" aria-hidden="true">
+          <path pathLength="1" d="M113 60C112.4 62.7 111.5 71.4 107.9 76.3C104.3 81.2 98.1 86.3 91.5 89.6C84.9 92.9 76.1 95.4 68.0 96.1C60.0 96.8 50.7 95.8 43.3 93.6C35.9 91.3 28.5 87.2 23.5 82.5C18.5 77.9 14.7 71.6 13.2 65.9C11.7 60.1 12.2 53.4 14.4 48.1C16.5 42.7 21.0 37.4 25.9 33.8C30.9 30.3 37.8 27.6 44.2 26.7C50.5 25.7 57.9 26.3 64.0 28.0C70.0 29.6 76.1 33.0 80.4 36.7C84.8 40.4 88.2 45.5 90.1 50.0C92.0 54.6 92.4 59.9 91.8 64.2C91.1 68.5 88.9 72.7 86.2 75.6C83.6 78.6 79.7 80.8 76.0 81.9C72.3 83.0 67.9 83.0 64.2 82.2C60.6 81.4 56.8 79.4 54.0 77.1C51.1 74.8 48.8 71.6 47.4 68.5C45.9 65.4 45.3 61.7 45.5 58.5C45.7 55.4 46.8 52.1 48.3 49.7C49.8 47.3 52.3 45.1 54.7 43.9C57.2 42.7 60.3 42.1 63.1 42.4C65.9 42.7 69.0 43.8 71.4 45.4C73.8 47.1 76.1 49.7 77.6 52.4C79.0 55.1 80.0 58.6 80.2 61.7C80.3 64.8 79.7 68.3 78.6 71.0C77.4 73.7 75.4 76.4 73.3 78.0C71.2 79.6 68.4 80.7 66.0 80.7C63.7 80.7 60.9 79.7 59.1 78.0C57.2 76.3 55.5 73.5 54.9 70.5C54.3 67.5 54.4 63.4 55.4 59.8C56.5 56.2 58.5 52.0 61.1 48.7C63.7 45.4 67.3 42.1 70.8 40.0C74.3 37.9 78.6 36.5 82.1 36.1C85.7 35.8 89.4 36.5 91.9 38.0C94.4 39.5 96.5 42.2 97.2 45.0C97.9 47.9 97.6 51.8 96.3 55.3C95.1 58.8 92.4 62.8 89.4 66.1C86.4 69.3 82.2 72.5 78.3 74.6C74.5 76.8 69.8 78.4 66.1 79.0C62.5 79.7 58.7 79.4 56.3 78.6C53.8 77.7 52.0 75.9 51.5 73.9C51.0 71.9 51.6 69.1 53.2 66.5C54.8 64.0 57.7 61.1 61.0 58.7C64.4 56.3 68.8 53.9 73.1 52.3C77.4 50.6 82.4 49.3 86.7 48.7C91.0 48.1 95.5 48.1 98.9 48.5C102.4 48.9 105.4 49.9 107.4 51.2C109.5 52.4 110.7 54.2 111.0 55.8C111.3 57.5 110.7 59.4 109.5 61.1C108.4 62.7 106.2 64.4 104.0 65.6C101.7 66.8 98.7 67.9 96.0 68.4C93.2 69.0 90.1 69.2 87.4 69.0C84.8 68.7 82.2 68.1 80.3 67.1C78.4 66.2 76.7 64.8 76.0 63.4C75.2 61.9 75.0 60.1 75.5 58.5C76.1 56.8 77.5 54.9 79.4 53.5C81.3 52.0 84.1 50.5 87.1 49.6C90.1 48.7 93.8 48.0 97.4 48.0C101.1 47.9 105.2 48.3 108.7 49.3C112.2 50.2 115.9 51.7 118.7 53.6C121.4 55.4 123.8 57.8 125.3 60.1C126.7 62.5 127.3 65.2 127.1 67.5C126.9 69.8 125.7 72.2 124.0 73.8C122.2 75.5 119.5 76.8 116.8 77.2C114.1 77.7 110.7 77.5 107.8 76.5C105.0 75.6 101.9 73.7 99.8 71.5C97.6 69.4 95.8 66.3 95.1 63.5C94.4 60.6 94.5 57.1 95.5 54.3C96.5 51.5 98.6 48.6 101.1 46.6C103.6 44.7 107.2 43.1 110.6 42.5C114.0 41.8 118.1 42.0 121.5 42.9C125.0 43.8 128.6 45.6 131.4 47.7C134.1 49.7 136.5 52.6 138.0 55.2C139.5 57.9 140.2 61.0 140.3 63.4C140.5 65.8 139.7 68.3 138.8 69.9C137.9 71.5 136.3 72.6 134.9 73.1C133.5 73.5 131.8 73.2 130.5 72.5C129.3 71.8 128.1 70.3 127.6 68.7C127.0 67.2 126.8 65.0 127.2 63.2C127.6 61.3 128.5 59.1 129.8 57.5C131.0 55.8 132.8 54.2 134.6 53.2C136.5 52.1 138.7 51.4 140.8 51.1C142.8 50.8 145.0 51.0 146.8 51.5C148.7 52.0 150.4 52.9 151.8 53.9C153.2 55.0 154.2 56.3 155.0 57.6C155.7 58.8 156.1 60.3 156.3 61.5C156.5 62.6 156.3 63.8 156.0 64.7C155.8 65.6 155.2 66.3 154.8 66.7C154.4 67.0 153.9 67.1 153.6 67.0C153.3 66.8 153.0 66.4 153.1 65.7C153.2 65.1 153.4 64.1 154.1 63.2C154.8 62.2 155.8 61.0 157.1 60.0C158.4 58.9 160.1 57.7 162.1 56.8C164.0 55.9 166.3 55.0 168.5 54.4C170.8 53.8 173.4 53.4 175.6 53.4C177.9 53.3 180.3 53.5 182.2 53.9C184.2 54.3 186.0 55.1 187.2 55.9C188.5 56.7 189.4 57.7 189.8 58.7C190.3 59.7 190.2 60.8 189.9 61.7C189.5 62.6 188.7 63.5 187.8 64.1C187.0 64.7 185.8 65.1 184.8 65.2C183.9 65.4 182.8 65.2 182.2 64.9C181.6 64.6 181.1 64.0 181.2 63.4C181.3 62.8 181.7 61.9 182.7 61.1C183.6 60.4 185.1 59.5 186.8 58.8C188.5 58.1 190.8 57.4 193.1 57.0C195.4 56.6 198.0 56.3 200.5 56.2C203.0 56.2 205.6 56.3 207.9 56.6C210.1 56.8 212.3 57.3 214.1 57.8C215.9 58.3 217.4 58.9 218.6 59.5C219.8 60.0 220.7 60.6 221.3 61.1C222.0 61.6 222.3 62.0 222.6 62.3C222.8 62.5 222.9 62.7 223.0 62.7C223.1 62.7 223.2 62.6 223.4 62.4C223.6 62.2 223.9 61.9 224.4 61.6C224.9 61.3 225.5 60.9 226.3 60.6C227.0 60.2 228.0 59.8 229.1 59.6C230.1 59.3 231.4 59.0 232.6 58.9C233.9 58.7 235.3 58.6 236.7 58.6C238.0 58.6 239.4 58.6 240.7 58.7C242.1 58.8 243.4 59.0 244.7 59.1C245.9 59.3 247.1 59.5 248.2 59.6C249.4 59.8 250.4 59.9 251.5 60.0C252.5 60.1 253.5 60.2 254.5 60.2C255.5 60.2 256.9 60.0 257.4 60.0H376"/>
+          <circle cx="376" cy="60" r="7"/>
+        </svg>
+        <figcaption><span>一團想法</span><span>到現場、做訪談</span><span>能用的產品</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="block">
+      <h2 class="h2">精選作品</h2>
+      <a class="feat-main" href="blog/hackrail/">
+        <div><div class="photo wipe"><img src="images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松頒獎合照" loading="lazy"></div></div>
+        <div class="reveal">
           <span class="medal">概念創新組 第三名</span>
-          <h3>交通部鐵道局 HackRail 鐵客松</h3>
-          <p>訪談兩座機場，把「入境第一哩路」做成可操作的原型。</p>
-          <span class="more">看完整過程 →</span>
+          <h3>即知即行：入境旅客智慧引擎</h3>
+          <p>訪談兩座機場，把涵蓋整段旅程的大構想，收斂成行李轉盤旁的一個 QR。</p>
+          <span class="more">看完整過程 <i>→</i></span>
         </div>
       </a>
-      <a class="feat reveal" href="#awards">
-        <div class="feat-img"><img src="images/awards/2026-uni-president-logistics.jpg" alt="統一超商關係企業商業競賽頒獎合照" loading="lazy"></div>
-        <div class="feat-body">
+      <div class="feats">
+        <a class="feat reveal" href="blog/uni-president/">
+          <div class="photo"><img src="images/awards/2026-uni-president-logistics.jpg" alt="統一超商關係企業商業競賽冠軍合照" loading="lazy"></div>
           <span class="medal">智慧物流組 冠軍</span>
-          <h3>第四屆 統一超商關係企業商業競賽</h3>
-          <p>結合捷盟物流與康是美門市據點，提出長照輔具循環租賃平台。</p>
-          <span class="more">看競賽紀錄 →</span>
-        </div>
-      </a>
-      <a class="feat reveal" href="#awards">
-        <div class="feat-img"><img src="images/awards/2025-systex-graphrag.jpg" alt="精誠資訊 GRAPH RAG 競賽頒獎合照" loading="lazy"></div>
-        <div class="feat-body">
+          <h3>輔具循環租賃平台</h3>
+          <p>用捷盟的物流和康是美的門市，讓長照輔具用租的，回收後再出租。</p>
+        </a>
+        <a class="feat reveal" href="blog/systex/">
+          <div class="photo"><img src="images/awards/2025-systex-graphrag.jpg" alt="精誠資訊 GRAPH RAG 競賽第二名合照" loading="lazy"></div>
           <span class="medal">第二名</span>
-          <h3>精誠資訊 GRAPH RAG 圖數據創意競賽</h3>
-          <p>把 11 萬筆百貨零售與航線資料建成知識圖譜，分析不同國籍旅客的購物偏好。</p>
-          <span class="more">看競賽紀錄 →</span>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <div class="home-block">
-    <p class="eyebrow">What I Bring</p>
-    <h2 class="home-h">我能帶來什麼</h2>
-    <div class="pillars">
-      <a class="pillar reveal" href="blog/hackrail/">
-        <span class="num">01</span>
-        <h3>從需求出發</h3>
-        <p>先到現場、做訪談，再決定要做什麼；把大構想收斂成能落地的功能。</p>
-        <span class="proof">例：鐵客松實地訪談小港、桃園機場</span>
-      </a>
-      <a class="pillar reveal" href="#projects">
-        <span class="num">02</span>
-        <h3>用 AI 與資料實作</h3>
-        <p>用生成式 AI、知識圖譜和資料分析，快速做出可以操作、可以驗證的原型。</p>
-        <span class="proof">例：桌遊櫃、即知即行原型</span>
-      </a>
-      <a class="pillar reveal" href="#club">
-        <span class="num">03</span>
-        <h3>帶團隊完成事情</h3>
-        <p>擔任系學會會長一年，主辦跨系活動、協調不同單位，把活動從企劃做到落地。</p>
-        <span class="proof">例：12 科系合辦、500 人制服趴</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 關於我 ================= -->
-<section class="page" id="about" hidden>
-  <p class="eyebrow">About</p>
-  <h2>關於我</h2>
-  <div class="about">
-    <div>
-      <p class="quote">「AI 是資管人的助力。」</p>
-      <p>我是陳昱良，就讀國立高雄科技大學資訊管理系，曾任資管系學會會長（2025.09–2026.07）。</p>
-      <p>我的專長是用生成式 AI 開發工具做出實用的專案。比起停在概念展示，我更在意能不能落地、解決真實問題，也喜歡把 AI 接上真實的資料庫與既有系統。</p>
-    </div>
-    <dl class="facts">
-      <div><dt>學校</dt><dd>國立高雄科技大學</dd></div>
-      <div><dt>科系</dt><dd>資訊管理系</dd></div>
-      <div><dt>所在地</dt><dd>台灣 · 高雄</dd></div>
-      <div><dt>關注</dt><dd>本地端 AI、AI Agent、知識圖譜</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ================= 技能與專長 ================= -->
-<section class="page" id="skills" hidden>
-  <p class="eyebrow">Skills</p>
-  <h2>技能與專長</h2>
-  <p class="sub">以 AI 應用為核心，搭配資料處理、會計與活動企劃能力。</p>
-  <div class="skills">
-    <div class="skill">
-      <h3>AI 應用開發</h3>
-      <p>讓 AI 在本機或組織內部運作，資料不外流。</p>
-      <ul class="tags"><li>生成式 AI</li><li>AI Agent</li><li>本地端 LLM</li><li>Ollama</li><li>Qwen3</li><li>RAG / GraphRAG</li></ul>
-    </div>
-    <div class="skill">
-      <h3>資料處理與分析</h3>
-      <p>從資料清理、SQL 查詢到視覺化，把原始資料整理成能支援決策的資訊；也有會計與財務分析的底子。</p>
-      <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>SQL / SQLite</li><li>Neo4j</li><li>資料清理</li><li>資料視覺化</li><li>財務分析</li></ul>
-    </div>
-    <div class="skill">
-      <h3>網頁與工具</h3>
-      <p>快速做出可以展示的 Demo。</p>
-      <ul class="tags"><li>HTML / CSS / JS</li><li>Java</li><li>Git / GitHub</li><li>Netlify</li><li>Bolt.new</li></ul>
-    </div>
-    <div class="skill">
-      <h3>活動企劃與主持</h3>
-      <p>大型迎新規劃、團隊競賽設計、活動主持。</p>
-      <ul class="tags"><li>活動企劃</li><li>主持</li><li>團隊領導</li></ul>
-    </div>
-  </div>
-
-  <h3 class="certs-title">證照<span>共 11 張</span></h3>
-  <div class="certs">
-    <div class="cert-group">
-      <h4>中華民國技術士證</h4>
-      <ul>
-        <li><span>電腦軟體應用</span><em>乙級</em><em>丙級</em></li>
-        <li><span>會計資訊</span><em>丙級</em></li>
-        <li><span>會計人工</span><em>丙級</em></li>
-        <li><span>門市服務</span><em>丙級</em></li>
-      </ul>
-    </div>
-    <div class="cert-group">
-      <h4>中華商業教育學會</h4>
-      <ul>
-        <li><span>商業管理能力</span><em>二級</em><em>三級</em></li>
-        <li><span>會計能力測驗</span><em>一級</em><em>二級</em></li>
-        <li><span>英語能力測驗</span><em>四級</em></li>
-      </ul>
-    </div>
-    <div class="cert-group">
-      <h4>TQC</h4>
-      <ul>
-        <li><span>電腦會計 IFRS</span><em>專業級</em></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 專案作品 ================= -->
-<section class="page" id="projects" hidden>
-  <p class="eyebrow">Projects</p>
-  <h2>專案作品</h2>
-  <p class="sub">用 AI 與資料，把想法做成能用的東西。</p>
-  <!-- 貼文依時間由新到舊排列；新的作品加在最上面 -->
-  <ol class="feed">
-    <li class="feed-item">
-      <div class="feed-date"><span class="m">12</span><span class="y">2026</span></div>
-      <article class="post">
-        <header class="post-head">
-          <span class="post-avatar" aria-hidden="true">良</span>
-          <div><strong>陳昱良</strong><span>鐵客松 HackRail · 概念創新組第三名</span></div>
-        </header>
-        <h3>即知即行：入境旅客智慧引擎</h3>
-        <div class="post-body"><p>在桃園機場等行李時，旅客最想知道的是：「搭得上哪一班機捷？搭不上怎麼辦？」我們把答案放進行李轉盤旁的 QR code。掃了就知道最晚幾點要離開轉盤、怎麼走到月臺；機捷收班後，也會自動改列客運和計程車。</p><p>過去的軌道服務多半從旅客進站後才開始，我們把服務提前到旅客下飛機、走到乘車處的「第一哩路」。從構想書出發，訪談小港、桃園兩座機場，最後收斂成可以實際操作的原型。</p></div>
-        <img class="post-media" src="images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松 概念創新組第三名頒獎合照" loading="lazy">
-        <ul class="post-tags"><li>#鐵客松</li><li>#使用者訪談</li><li>#資料分析</li><li>#原型開發</li></ul>
-        <a class="post-link" href="blog/hackrail/">看完整過程 →</a>
-        <a class="post-link" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
-      </article>
-    </li>
-    <li class="feed-item">
-      <div class="feed-date"><span class="m">09</span><span class="y">2026</span></div>
-      <article class="post">
-        <header class="post-head">
-          <span class="post-avatar" aria-hidden="true">良</span>
-          <div><strong>陳昱良</strong><span>作品 · 網頁應用</span></div>
-        </header>
-        <h3>桌遊櫃：我的桌遊查詢平台</h3>
-        <div class="post-body"><p>朋友很常來我家玩桌遊，我自己也有蒐藏桌遊的習慣。但每次被問「有什麼桌遊可以玩？」，我總是一時想不起來。</p><p>所以我做了這個桌遊查詢平台，把家裡的桌遊都整理進去，打開就能查，再也不用煩惱要玩什麼了！</p></div>
-        <!-- 網站截圖：存成 images/projects/boardgame.jpg 後，把下面這行換成 <img class="post-media" src="images/projects/boardgame.jpg" alt="桌遊櫃網站畫面"> -->
-        <div class="post-media empty">網站截圖待補</div>
-        <ul class="post-tags"><li>#桌遊</li><li>#網頁開發</li><li>#Netlify</li></ul>
-        <a class="post-link" href="https://super-pithivier-d3c9fa.netlify.app/" target="_blank" rel="noopener">打開桌遊櫃 →</a>
-      </article>
-    </li>
-    <li class="feed-item">
-      <div class="feed-date"><span class="m">??</span><span class="y">????</span></div>
-      <article class="post">
-        <header class="post-head">
-          <span class="post-avatar" aria-hidden="true">良</span>
-          <div><strong>陳昱良</strong><span>作品 · 網頁應用</span></div>
-        </header>
-        <h3>年度健康報告查詢系統</h3>
-        <div class="post-body"><p>把 2020–2024 年的年度健康報告整理成一個查詢系統：可以查每一年的報告、看健康預警，也能看五年趨勢。</p><p>異常的數值會用紅色標出來，一眼就知道哪裡需要注意。</p></div>
-        <!-- 網站截圖：存成 images/projects/health-report.jpg 後，把下面這行換成 <img class="post-media" src="images/projects/health-report.jpg" alt="年度健康報告查詢系統畫面"> -->
-        <div class="post-media empty">網站截圖待補</div>
-        <ul class="post-tags"><li>#網頁應用</li><li>#資料視覺化</li><li>#Netlify</li></ul>
-        <a class="post-link" href="https://beamish-kheer-ab2e20.netlify.app/" target="_blank" rel="noopener">查看 Demo →</a>
-      </article>
-    </li>
-    <li class="feed-item">
-      <div class="feed-date"><span class="m">10</span><span class="y">2023</span></div>
-      <article class="post">
-        <header class="post-head">
-          <span class="post-avatar" aria-hidden="true">良</span>
-          <div><strong>陳昱良</strong><span>實境遊戲 · 關卡設計</span></div>
-        </header>
-        <h3>YS 策略高手：實境解謎設計</h3>
-        <div class="post-body"><p>參加 YS 青年職涯工作坊「策略高手」，我們這組負責「公立機構服務鏈結」關卡，依照遊戲文本設計劇情和兩道謎題。</p></div>
-        <img class="post-media" src="images/ys-strategy-poster.jpg" alt="YS 青年職涯工作坊「策略高手」活動主視覺" loading="lazy">
-        <ul class="post-tags"><li>#實境解謎</li><li>#關卡設計</li><li>#劇情企劃</li></ul>
-        <a class="post-link" href="blog/game/">閱讀完整分享 →</a>
-      </article>
-    </li>
-  </ol>
-</section>
-
-<!-- ================= 競賽紀錄（照片為主） ================= -->
-<!-- 放照片：把照片存到 images/awards/，再把 <div class="pic">…</div> 換成
-     <div class="pic"><img src="images/awards/檔名.jpg" alt="比賽名稱"></div> -->
-<section class="page" id="awards" hidden>
-  <p class="eyebrow">Awards</p>
-  <h2>競賽紀錄</h2>
-  <!-- 依年份由舊到新排列；新增的比賽加在最後面 -->
-  <div class="awards">
-    <div class="award"><figure>
-      <div class="pic doc"><img src="images/awards/2022-tncvs-accounting.jpg" alt="111 學年度校內技藝競賽 會計資訊第三名獎狀" loading="lazy"></div>
-      <figcaption><span class="year">2022</span><h3>臺南高商 校內技藝競賽：會計資訊</h3><span class="medal">第三名</span></figcaption>
-    </figure></div>
-    <div class="award"><figure>
-      <div class="pic doc"><img src="images/awards/2023-infomonth-accounting.jpg" alt="112 資訊月資訊應用技能競賽 南區團體組第四名獎狀" loading="lazy"></div>
-      <figcaption><span class="year">2023</span><h3>資訊月 資訊應用技能競賽：會計資訊與財務分析</h3><span class="medal">南區團體組 第四名</span></figcaption>
-    </figure></div>
-    <div class="award"><figure>
-      <div class="pic"><img src="images/awards/2025-systex-graphrag.jpg" alt="2025 精誠資訊 GRAPH RAG 圖數據創意競賽 第二名合照" loading="lazy"></div>
-      <figcaption><span class="year">2025</span><h3>精誠資訊 GRAPH RAG 圖數據創意競賽</h3><span class="medal">第二名</span></figcaption>
-    </figure></div>
-    <div class="award"><figure>
-      <div class="pic"><img src="images/awards/2026-uni-president-logistics.jpg" alt="2026 第四屆統一超商關係企業商業競賽 智慧物流組冠軍合照" loading="lazy"></div>
-      <figcaption><span class="year">2026</span><h3>第四屆 統一超商關係企業商業競賽</h3><span class="medal">智慧物流組（捷盟行銷）冠軍</span></figcaption>
-    </figure></div>
-    <div class="award"><figure>
-      <div class="pic"><img src="images/awards/2026-auo-cockpit.jpg" alt="2026 資策會 4SA × 友達 AI 座艙感知與視覺化 Hackathon 創意組佳作合照" loading="lazy"></div>
-      <figcaption><span class="year">2026</span><h3>資策會 4SA × 友達 AI 座艙感知與視覺化 Hackathon</h3><span class="medal">創意組 佳作</span></figcaption>
-    </figure></div>
-    <div class="award"><figure>
-      <div class="pic"><img src="images/awards/2026-hackrail.jpg" alt="2026 交通部鐵道局 HackRail 鐵客松 概念創新組第三名頒獎合照" loading="lazy"></div>
-      <figcaption><span class="year">2026</span><h3>交通部鐵道局 HackRail 鐵客松</h3><span class="medal">概念創新組 第三名</span></figcaption>
-    </figure></div>
-  </div>
-</section>
-
-<!-- ================= 社團幹部經歷 ================= -->
-<section class="page" id="club" hidden>
-  <p class="eyebrow">Leadership</p>
-  <h2>社團幹部經歷</h2>
-  <p class="sub">系學會會長任內參與、主辦與主持的活動，依時間由早到晚排列。</p>
-  <!-- 依時間由早到晚排列；新增的經歷加在最後面 -->
-  <ul class="timeline">
-    <li>
-      <div class="txt">
-        <span class="when">2025.09 – 2026.07</span>
-        <h3>高科大資管系學會</h3>
-        <span class="title">當選會長</span>
+          <h3>直飛航線與旅客偏好</h3>
+          <p>把 11 萬筆百貨零售與航線資料建成知識圖譜，找出設櫃缺口。</p>
+        </a>
+        <a class="feat reveal" href="blog/boardgame/">
+          <div class="photo"><img src="images/projects/boardgame/cover.jpg" alt="桌遊櫃的 3D 實體櫃" loading="lazy"></div>
+          <span class="medal">個人作品</span>
+          <h3>桌遊櫃</h3>
+          <p>朋友問「有什麼可以玩」時，打開就能查、也能問 AI 的桌遊平台。</p>
+        </a>
       </div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2025.09</span>
-        <h3>資管系小型迎新</h3>
-        <span class="title">主持人</span>
-      </div>
-      <div class="shots"><img src="images/club/02-small-orientation.jpg" alt="資管系小型迎新主持" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2025.10</span>
-        <h3>三系聯合迎新「資是想要設設德」</h3>
-        <span class="title">主辦（資管 × 工設 × 應德）</span>
-        <a class="ig" href="https://www.instagram.com/nkust_zsd_camp" target="_blank" rel="noopener">活動專屬 IG：@nkust_zsd_camp →</a>
-      </div>
-      <div class="shots"><img src="images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新晚會" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2025.12</span>
-        <h3>制服趴</h3>
-        <span class="title">12 個科系合辦 · 500 人活動</span>
-        <a class="ig" href="https://www.instagram.com/nkust_114uniform" target="_blank" rel="noopener">活動專屬 IG：@nkust_114uniform →</a>
-      </div>
-      <div class="shots"><img src="images/club/04-uniform-party.jpg" alt="制服趴 12 個科系合辦現場" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2025.12</span>
-        <h3>聖誕節活動「白色約定」</h3>
-        <span class="title">資管 × 財管合辦</span>
-      </div>
-      <div class="shots"><img src="images/club/05-christmas.jpg" alt="聖誕節活動「白色約定」資管 × 財管大合照" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2026.02</span>
-        <h3>高雄市立圖書館「世界母語日」</h3>
-        <span class="title">猜謎區主持人</span>
-      </div>
-      <div class="shots"><img src="images/club/06-mother-language-day.jpg" alt="高雄市立圖書館「世界母語日」猜謎區主持" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2026.03</span>
-        <h3>聯合系烤「今天是烤肉的很日資」</h3>
-        <span class="title">主持人</span>
-      </div>
-      <div class="shots"><img src="images/club/07-bbq.jpg" alt="聯合系烤「今天是烤肉的很日資」大合照" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2026.04</span>
-        <h3>高雄市立圖書館「世界閱讀日」</h3>
-        <span class="title">服務台 · 引導民眾</span>
-      </div>
-      <div class="shots"><img src="images/club/08-reading-day.jpg" alt="高雄市立圖書館「世界閱讀日」志工合照" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2026.05</span>
-        <h3>資管週運動競賽「Coding暫停．遊戲開始」</h3>
-        <span class="title">副招</span>
-      </div>
-      <div class="shots"><img src="images/club/09-mis-week.jpg" alt="資管週運動競賽「Coding暫停．遊戲開始」排球賽合照" loading="lazy"></div>
-    </li>
-    <li class="has-photo">
-      <div class="txt">
-        <span class="when">2026.06</span>
-        <h3>資管系畢業典禮</h3>
-        <span class="title">司儀</span>
-      </div>
-      <!-- 照片：存成 images/club/10-graduation.jpg 後，把下面這行換成 <img src="images/club/10-graduation.jpg" alt="資管系畢業典禮"> -->
-      <div class="shots"><div class="shot">照片待補</div></div>
-    </li>
-  </ul>
-</section>
+    </section>
 
-<!-- ================= 聯絡我 ================= -->
-<section class="page" id="contact" hidden>
-  <p class="eyebrow">Contact</p>
-  <h2>聯絡我</h2>
-  <div class="contact">
-    <div>
-      <span>EMAIL</span>
-      <strong id="mail">ianchen881152@gmail.com</strong>
-      <div class="mail-actions">
-        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=ianchen881152@gmail.com&su=%E4%BE%86%E8%87%AA%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E7%9A%84%E4%BF%A1" target="_blank" rel="noopener">用 Gmail 寄信給我</a>
-        <button class="btn" id="copyMail" type="button">複製信箱</button>
+    <section class="block">
+      <h2 class="h2">我能帶來什麼</h2>
+      <div class="bring">
+        <a class="reveal" href="blog/hackrail/">
+          <h3>從需求出發</h3>
+          <p>先到現場、做訪談，再決定要做什麼；把大構想收斂成能落地的功能。</p>
+          <small>鐵客松：實地訪談小港、桃園機場</small>
+        </a>
+        <a class="reveal" href="skills/">
+          <h3>用 AI 與資料實作</h3>
+          <p>用生成式 AI、知識圖譜和資料分析，快速做出可以操作、可以驗證的原型。</p>
+          <small>桌遊櫃、即知即行原型</small>
+        </a>
+        <a class="reveal" href="club/">
+          <h3>帶團隊完成事情</h3>
+          <p>擔任系學會會長一年，跨系協調，把活動從企劃做到落地。</p>
+          <small>12 個系學會合辦、約 500 人的制服趴</small>
+        </a>
       </div>
-    </div>
-    <a href="https://github.com/liang6018" target="_blank" rel="noopener"><span>GITHUB</span><strong>liang6018</strong></a>
-  </div>
-</section>
+    </section>
+  </main>
 
-</main>
-
-<footer><div class="wrap">© 2026 陳昱良 · 台灣高雄</div></footer>
-
-<script>
-// 按導覽列按鈕時，只顯示對應的那一頁
-(function () {
-  var pages = document.querySelectorAll('.page');
-  var links = document.querySelectorAll('.tabs a');
-  function show() {
-    var id = (location.hash || '#home').slice(1);
-    if (!document.getElementById(id) || !document.getElementById(id).classList.contains('page')) id = 'home';
-    pages.forEach(function (p) { p.hidden = p.id !== id; });
-    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
-    var act = document.querySelector('.tabs a.active');
-    var bar = document.querySelector('.tabs'); if (act) bar.scrollLeft = act.offsetLeft - bar.offsetLeft - 20;
-    window.scrollTo(0, 0);
-  }
-  window.addEventListener('hashchange', show);
-  show();
-
-  // 捲動到畫面內時，卡片淡入浮現
-  var auto = document.querySelectorAll('.skill, .cert-group, .feed-item, .award, .timeline > li, .contact > a, .contact > div');
-  auto.forEach(function (el) { el.classList.add('reveal'); });
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
-  } else { items.forEach(function (el) { el.classList.add('in'); }); }
-
-  // 首頁標語輪播
-  var words = document.querySelectorAll('.rot b'), w = 0;
-  if (words.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(function () {
-      var cur = words[w]; cur.classList.remove('on'); cur.classList.add('out');
-      setTimeout(function () { cur.classList.remove('out'); }, 500);
-      w = (w + 1) % words.length; words[w].classList.add('on');
-    }, 2600);
-  }
-
-  var btn = document.getElementById('copyMail');
-  btn.addEventListener('click', function () {
-    var text = document.getElementById('mail').textContent;
-    var done = function () { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製信箱'; }, 1500); };
-    try {
-      navigator.clipboard.writeText(text).then(done, function () { selectMail(); });
-    } catch (e) { selectMail(); }
-  });
-  function selectMail() {
-    var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-  }
-})();
-</script>
+  <footer></footer>
+  <script src="assets/js/reveal.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

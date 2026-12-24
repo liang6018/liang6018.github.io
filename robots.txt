@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liang6018.github.io/sitemap.xml

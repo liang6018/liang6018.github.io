@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>專案作品｜陳昱良</title>
+  <meta name="description" content="從機場轉乘、長照輔具到桌遊櫃：競賽提案、網頁產品與活動設計作品。">
+  <link rel="canonical" href="https://liang6018.github.io/projects/">
+
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="專案作品｜陳昱良">
+  <meta property="og:description" content="從機場轉乘、長照輔具到桌遊櫃：競賽提案、網頁產品與活動設計作品。">
+  <meta property="og:url" content="https://liang6018.github.io/projects/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/projects.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="../">回首頁</a></noscript></header>
+  <script src="../assets/js/layout.js"></script>
+
+  <main id="main" class="wrap">
+    <div class="page">
+      <header class="page-head">
+        <h1>專案作品</h1>
+        <p>用 AI 與資料，把想法做成能用的東西。</p>
+      </header>
+
+      <div class="filter" role="group" aria-label="篩選作品">
+        <button type="button" data-cat="all" aria-pressed="true">全部</button>
+        <button type="button" data-cat="contest" aria-pressed="false">競賽提案</button>
+        <button type="button" data-cat="product" aria-pressed="false">可以操作的產品</button>
+        <button type="button" data-cat="design" aria-pressed="false">活動設計</button>
+      </div>
+
+      <!-- 由新到舊排列。新增作品：複製一段 <li class="work"> 貼在最上面 -->
+      <ol class="works-list">
+        <li class="work" data-cat="contest product">
+          <a href="../blog/hackrail/" tabindex="-1" aria-hidden="true"><div class="photo wipe"><img src="../images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松頒獎合照" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2026.12</span>
+            <h2><a href="../blog/hackrail/">即知即行：入境旅客智慧引擎</a></h2>
+            <span class="medal">鐵客松 HackRail 概念創新組 第三名</span>
+            <p>在桃園機場等行李時，掃轉盤旁的 QR，就知道最晚幾點要離開、怎麼走到月臺；機捷收班後，自動改列客運和計程車。</p>
+            <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+            <ul class="tags"><li>使用者訪談</li><li>原型開發</li><li>資料分析</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/hackrail/">看完整內容</a>
+              <a class="btn" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work" data-cat="contest">
+          <a href="../blog/babypilot/" tabindex="-1" aria-hidden="true"><div class="photo wipe"><img src="../images/projects/babypilot/scene-2.jpg" alt="寶寶副駕多螢幕介面：寶寶哭了，AI 先安撫" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2026.10</span>
+            <h2><a href="../blog/babypilot/">寶寶副駕 BabyPilot</a></h2>
+            <span class="medal">AI 座艙 Hackathon 創意組 佳作</span>
+            <p>家長獨自開車時，看不到也照顧不到後座的寶寶。由 AI 感知寶寶的狀態，再決定資訊該送到車上哪一塊螢幕。</p>
+            <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+            <ul class="tags"><li>情境設計</li><li>多螢幕介面</li><li>AI Agent</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/babypilot/">看完整內容</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work" data-cat="product">
+          <a href="../blog/boardgame/" tabindex="-1" aria-hidden="true"><div class="photo wipe"><img src="../images/projects/boardgame/cover.jpg" alt="桌遊櫃的 3D 實體櫃" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2026.09</span>
+            <h2><a href="../blog/boardgame/">桌遊櫃：我的桌遊查詢平台</a></h2>
+            <span class="medal">個人作品</span>
+            <p>朋友常來家裡玩桌遊，但每次被問「有什麼可以玩」我都想不起來。所以把家裡的桌遊整理成網站，能查、能篩，也能問 AI。</p>
+            <ul class="tags"><li>網頁開發</li><li>Supabase</li><li>AI 推薦</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/boardgame/">看操作說明</a>
+              <a class="btn" href="https://super-pithivier-d3c9fa.netlify.app/" target="_blank" rel="noopener">打開桌遊櫃</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work" data-cat="contest">
+          <a href="../blog/uni-president/" tabindex="-1" aria-hidden="true"><div class="photo wipe"><img src="../images/awards/2026-uni-president-logistics.jpg" alt="統一超商關係企業商業競賽冠軍合照" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2026.05</span>
+            <h2><a href="../blog/uni-president/">輔具循環租賃平台</a></h2>
+            <span class="medal">統一超商關係企業商業競賽 智慧物流組 冠軍</span>
+            <p>大型輔具買起來貴、用的時間又短。結合捷盟物流與康是美門市，讓輔具用租的，歸還清消後再出租。</p>
+            <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+            <ul class="tags"><li>商業模式</li><li>顧客旅程</li><li>循環經濟</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/uni-president/">看完整內容</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work" data-cat="contest">
+          <a href="../blog/systex/" tabindex="-1" aria-hidden="true"><div class="photo wipe"><img src="../images/awards/2025-systex-graphrag.jpg" alt="精誠資訊 GRAPH RAG 競賽第二名合照" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2025.06</span>
+            <h2><a href="../blog/systex/">直飛航線與旅客偏好</a></h2>
+            <span class="medal">精誠資訊 GRAPH RAG 圖數據創意競賽 第二名</span>
+            <p>把 11 萬筆百貨零售與航線資料建成知識圖譜，找出「旅客直飛得到、偏好的品牌卻沒有設櫃」的地方。</p>
+            <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+            <ul class="tags"><li>知識圖譜</li><li>Python</li><li>Gemini Data</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/systex/">看完整內容</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="work" data-cat="design">
+          <a href="../blog/game/" tabindex="-1" aria-hidden="true"><div class="photo wipe fit"><img src="../images/ys-strategy-poster.jpg" alt="YS 策略高手活動主視覺" loading="lazy"></div></a>
+          <div class="reveal">
+            <span class="when">2023.10</span>
+            <h2><a href="../blog/game/">YS 策略高手：實境解謎設計</a></h2>
+            <span class="medal">青年職涯工作坊</span>
+            <p>負責「公立機構服務鏈結」關卡，依照遊戲文本設計劇情和兩道謎題。謎題放在文章裡，可以直接玩。</p>
+            <ul class="tags"><li>關卡設計</li><li>劇情企劃</li></ul>
+            <div class="btns">
+              <a class="btn primary" href="../blog/game/">看完整內容</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </main>
+
+  <footer></footer>
+  <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/projects.js"></script>
+</body>
+</html>

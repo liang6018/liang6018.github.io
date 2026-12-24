@@ -5,223 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>即知即行：入境旅客智慧引擎｜陳昱良</title>
   <meta name="description" content="2026 交通部鐵道局 HackRail 鐵客松概念創新組第三名：從構想書、兩座機場訪談到可操作原型的完整過程。">
+  <link rel="canonical" href="https://liang6018.github.io/blog/hackrail/">
+
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="即知即行：入境旅客智慧引擎｜陳昱良">
+  <meta property="og:description" content="2026 交通部鐵道局 HackRail 鐵客松概念創新組第三名：從構想書、兩座機場訪談到可操作原型的完整過程。">
+  <meta property="og:url" content="https://liang6018.github.io/blog/hackrail/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/hackrail.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="../../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <style>
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 500; }
-    .lead { font-size: 20px; font-weight: 500; border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 20px 0 28px; }
-    .facts { display: grid; grid-template-columns: 4.5em 1fr; gap: 8px 16px; margin: 0 0 24px; font-size: 15px; }
-    .facts dt { color: var(--muted); }
-    .facts dd { margin: 0; }
-    .journey { list-style: none; padding: 0; margin: 20px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; counter-reset: j; }
-    .journey li { position: relative; padding: 12px 10px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 15px; font-weight: 500; }
-    .journey li.ours { background: var(--accent-soft); color: var(--accent); }
-    .journey li small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
-    .journey-label { display: grid; grid-template-columns: 3fr 1fr; gap: 6px; font-size: 13px; margin: 0 0 20px; }
-    .journey-label span { border-top: 2px solid var(--line); padding-top: 6px; text-align: center; color: var(--muted); }
-    .journey-label span.ours { border-color: var(--accent); color: var(--accent); font-weight: 500; }
-    .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
-    .moments div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
-    .moments b { display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 20px; color: var(--accent); }
-    .moments span { font-size: 13px; color: var(--muted); }
-    .moments p { margin: 6px 0 0; font-size: 15px; }
-    .article .quote { font-size: 18px; font-weight: 500; text-align: center; margin: 24px 0; border: 0; padding: 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
-    .actions a { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 15px; }
-    .actions a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .actions a:hover { text-decoration: none; border-color: var(--accent); }
-    .steps { list-style: none; margin: 16px 0 0; padding: 0; border-left: 2px solid var(--line); }
-    .steps > li { position: relative; padding: 0 0 26px 24px; }
-    .steps > li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .steps .when { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .steps h3 { margin: 2px 0 6px; }
-    .steps p { margin: 0 0 8px; }
-    .steps .change { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 20px; }
-    .compare div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
-    .compare .new { border-color: var(--accent); }
-    .compare b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-    .compare .new b { color: var(--accent); }
-    .article table.review td span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .article table.review td:first-child { width: 36%; }
-    .shots { display: grid; grid-template-columns: 1fr 1.3fr; gap: 14px; align-items: start; margin: 12px 0 20px; }
-    .shots figure { margin: 0; }
-    .shots img { width: 100%; display: block; }
-    .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-    .shots .tag { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-bottom: 6px; }
-    .shots .tag.new { background: var(--accent-soft); color: var(--accent); }
-    .article img.phone { display: block; width: 100%; max-width: 300px; margin: 12px auto 20px; border-radius: 24px; }
-    .shot { display: flex; align-items: center; justify-content: center; min-height: 180px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 15px; margin: 12px 0 20px; }
-    @media (max-width: 640px) {
-      .moments { grid-template-columns: 1fr; }
-      .journey li { font-size: 13px; padding: 10px 4px; }
-      .compare, .shots { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <link rel="stylesheet" href="../../assets/css/hackrail.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
 <body>
+  <a class="skip" href="#main">跳到主要內容</a>
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="brand" href="../../">陳昱良</a>
-    <button class="menu-btn" aria-label="開啟選單" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-    <ul id="menu">
-      <li><a href="../../#home">首頁</a></li>
-      <li><a href="../../#about">關於我</a></li>
-      <li><a href="../../#skills">技能與專長</a></li>
-      <li><a href="../../#projects">專案作品</a></li>
-      <li><a href="../../#awards">競賽紀錄</a></li>
-      <li><a href="../../#club">社團幹部經歷</a></li>
-      <li><a href="../../#contact">聯絡我</a></li>
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="../../">回首頁</a></noscript></header>
+  <script src="../../assets/js/layout.js"></script>
+
+  <main id="main" class="article">
+    <a class="back" href="../../projects/">← 所有作品</a>
+    <h1>即知即行：入境旅客智慧引擎</h1>
+    <div class="meta">2026 交通部鐵道局 HackRail 鐵客松 · 桃園捷運題目 · 團隊：雷根糖拌飯</div>
+    <span class="medal">概念創新組 第三名</span>
+
+    <p class="lead">讓每一位旅客在等行李時，就知道接下來怎麼走。</p>
+
+    <img class="cover" src="../../images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松 概念創新組第三名頒獎合照">
+
+    <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+    <dl class="facts">
+      <dt>競賽</dt><dd>交通部鐵道局 HackRail 鐵客松 2026</dd>
+      <dt>成績</dt><dd>概念創新組 第三名</dd>
+      <dt>題目</dt><dd>桃園捷運｜優化乘客體驗</dd>
+      <dt>期間</dt><dd>2026.08 – 2026.12（約 4 個月）</dd>
+      <dt>團隊</dt><dd>雷根糖拌飯</dd>
+    </dl>
+
+    <div class="btns">
+      <a class="btn primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
+      <a class="btn" href="https://www.hackrail.tw/" target="_blank" rel="noopener">鐵客松官網</a>
+    </div>
+
+    <hr>
+
+    <h2>特色：把軌道服務提前到「第一哩路」</h2>
+    <p>過去的軌道服務，多半從旅客<strong>進站之後</strong>才開始。我們把服務往前延伸：從旅客<strong>下飛機</strong>，到搭上陸上交通的這一段路。</p>
+    <ol class="journey">
+      <li class="ours">下飛機<small>落地</small></li>
+      <li class="ours">等行李<small>轉盤旁掃 QR</small></li>
+      <li class="ours">走到乘車處<small>一步步帶路</small></li>
+      <li>進站搭車<small>過去的服務從這裡開始</small></li>
+    </ol>
+    <div class="journey-label"><span class="ours">即知即行服務的範圍</span><span>既有軌道服務</span></div>
+    <p>每一座機場的旅客，落地後都需要轉乘陸上交通，所以這個做法不只適用於桃園：換一份平面圖和時刻表，就能套用到其他機場。</p>
+
+    <h2>我們想解決的問題</h2>
+    <p>旅客在不同時間落地，遇到的問題也不一樣：</p>
+    <div class="moments">
+      <div><b>14:30</b><span>白天落地</span><p>第一次來台灣，捷運在哪？走過去要多久？</p></div>
+      <div><b>23:25</b><span>深夜等行李</span><p>末班車 23:35，我走過去來得及嗎？</p></div>
+      <div><b>01:30</b><span>凌晨落地</span><p>機捷已經收班，還有什麼車能搭？</p></div>
+    </div>
+    <p>這些資訊散落在機場、捷運、客運各自的網站上，旅客只能自己拼湊。</p>
+    <p class="quote">我們不是把時刻表貼上去，<br>而是把資料算成旅客的下一步。</p>
+
+    <h2>過程：從大構想到能落地的產品</h2>
+    <ol class="steps">
+      <li>
+        <span class="when">2026.08</span>
+        <h3>構想書：先把問題想完整</h3>
+        <p>從國際旅客落地到離開機場的整段旅程出發，提出用知識圖譜串連航班、捷運、客運和景點的決策系統，包含 4 個模組。範圍完整，但也太大。</p>
+        <p>初審 9 位評審中，有人肯定「國門旅客作業系統概念佳」「創新性十足」，但也有 4 位認為<strong>功能完整度描述不足</strong>、2 位認為<strong>不符合鐵道機構需求</strong>。這些意見成了我們後面每一步修正的方向（整理在下方）。</p>
+      </li>
+      <li>
+        <span class="when">2026.09</span>
+        <h3>訪談小港機場：找到切入點</h3>
+        <p>發現小港已經在行李轉盤區設置交通看板，起因是旅客常問「捷運多久來」。</p>
+        <p class="change">→ 把焦點收斂到「把捷運資訊送到行李轉盤」。</p>
+      </li>
+      <li>
+        <span class="when">2026.10 – 11</span>
+        <h3>從旅客評論找痛點</h3>
+        <p>蒐集網路上的旅客評論，最常見的困擾是「深夜落地，不知道還有什麼車能搭」。決選前由主辦單位安排業師線上輔導，協助我們把提案聚焦。</p>
+      </li>
+      <li>
+        <span class="when">2026.11.18</span>
+        <h3>實地走訪桃園機場：依回饋修正</h3>
+        <p>從轉盤一路走到機捷月臺，並訪談機場聯外交通與資訊單位。現場看到三個問題：</p>
+        <ul>
+          <li>轉乘資訊夾在廣告輪播之間，要等好一陣子才輪到</li>
+          <li>掃 QR 只會連到官網總覽頁，看不到下一班車</li>
+          <li>機場不希望旅客在轉盤區逗留，資訊越精簡越好</li>
+        </ul>
+        <p class="change">→ 不再預測行李時間，改成告訴旅客「最晚幾點離開轉盤」；答案放在手機上，旅客可以帶著走。</p>
+      </li>
+      <li>
+        <span class="when">2026.12.11</span>
+        <h3>決選：概念創新組第三名</h3>
+        <p>現場示範接上桃捷即時列車和車廂擁擠度的原型。</p>
+      </li>
+    </ol>
+
+    <h2>評審意見 → 我們怎麼改</h2>
+    <p>初審評語是我們調整方向的起點。以下是評審提到的問題，以及到決選時我們的回應：</p>
+    <table class="review">
+      <thead><tr><th>初審評審意見</th><th>決選時的調整</th></tr></thead>
+      <tbody>
+        <tr><td>產品功能完整度的描述不足<span>4 位評審</span></td><td>從 4 個模組收斂成「轉盤旁掃 QR」一條完整動線，做出可操作的原型並在決選現場示範。</td></tr>
+        <tr><td>不符合鐵道機構需求<span>2 位評審</span></td><td>把價值說清楚：搭得上的旅客在轉盤前就知道，會放心選擇軌道；車廂擁擠度也能讓乘客分散到各節車廂。</td></tr>
+        <tr><td>市場已有類似產品，應強化創意<span>1 位評審</span></td><td>實地看過機場現有的螢幕和 QR，做出差異：不是把時刻表貼上去，而是算出旅客的下一步，並把服務提前到「第一哩路」。</td></tr>
+        <tr><td>目標客群的需求度需加強說明<span>1 位評審</span></td><td>蒐集旅客評論、訪談兩座機場，用真實的困擾說明需求：深夜落地不知道還有什麼車能搭。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>現在 vs 新設計</h2>
+    <h3>轉盤螢幕</h3>
+    <div class="compare">
+      <div><b>現在</b>機捷、客運、計程車和廣告輪流出現，要等好一陣子才看到需要的資訊。</div>
+      <div class="new"><b>新設計</b>一種運具一頁、各一個 QR，廣告移到旁邊的固定欄位。</div>
+    </div>
+    <div class="shots">
+      <figure><span class="tag">現在</span><img src="../../images/projects/hackrail-screen-now.jpg" alt="桃園機場轉盤上方現有的轉乘資訊螢幕（組員實拍）" loading="lazy"><figcaption>轉盤上方現有螢幕（組員實拍）</figcaption></figure>
+      <figure><span class="tag new">新設計</span><img src="../../images/projects/hackrail-screen.jpg" alt="新設計的轉盤螢幕：機捷下一班倒數、車廂擁擠度，廣告固定在右側欄位" loading="lazy"><figcaption>機捷倒數＋車廂擁擠度，廣告移到固定欄位</figcaption></figure>
+    </div>
+
+    <h3>旅客手機</h3>
+    <div class="compare">
+      <div><b>現在</b>掃 QR 只連到機場官網總覽頁，要自己找，也看不到下一班。</div>
+      <div class="new"><b>新設計</b>打開就看到：幾點離開轉盤、怎麼走到月臺、搭不上時改搭什麼。</div>
+    </div>
+    <img class="cover" src="../../images/projects/hackrail-mobile-compare.jpg" alt="現在掃 QR 只到機場官網總覽頁；新設計顯示幾點離開轉盤、怎麼走、搭不上怎麼辦" loading="lazy">
+
+    <h2>這次我學到的</h2>
+    <ul>
+      <li><p><strong>先到現場，再決定要做什麼。</strong>構想書寫得再完整，也比不上實際走一趟轉盤到月臺、聽機場的人怎麼說。</p></li>
+      <li><p><strong>把大構想收斂成一個能落地的功能。</strong>從 4 個模組縮小到「轉盤旁的一個 QR」，反而更容易被採用。</p></li>
+      <li><p><strong>依回饋修正，而不是堅持原案。</strong>機場說不希望旅客逗留，我們就把答案移到手機上。</p></li>
     </ul>
-  </div>
-</nav>
 
-<main class="article">
-  <a class="back" href="../../#projects" onclick="return goBack()">← 回上一頁</a>
-  <h1>即知即行：入境旅客智慧引擎</h1>
-  <div class="meta">2026 交通部鐵道局 HackRail 鐵客松 · 桃園捷運題目 · 團隊：雷根糖拌飯</div>
-  <span class="badge">🏆 概念創新組 第三名</span>
+    <div class="btns">
+      <a class="btn primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
+    </div>
 
-  <p class="lead">讓每一位旅客在等行李時，就知道接下來怎麼走。</p>
+    <hr>
+    <a class="back" href="../../projects/">← 所有作品</a>
+  </main>
 
-  <img class="cover" src="../../images/awards/2026-hackrail.jpg" alt="HackRail 鐵客松 概念創新組第三名頒獎合照">
-
-  <dl class="facts">
-    <dt>競賽</dt><dd>交通部鐵道局 HackRail 鐵客松 2026</dd>
-    <dt>成績</dt><dd>概念創新組 第三名</dd>
-    <dt>題目</dt><dd>桃園捷運｜優化乘客體驗</dd>
-    <dt>期間</dt><dd>2026.08 – 2026.12（約 4 個月）</dd>
-    <dt>團隊</dt><dd>雷根糖拌飯</dd>
-  </dl>
-
-  <div class="actions">
-    <a class="primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
-    <a href="https://www.hackrail.tw/" target="_blank" rel="noopener">鐵客松官網</a>
-  </div>
-
-  <hr>
-
-  <h2>特色：把軌道服務提前到「第一哩路」</h2>
-  <p>過去的軌道服務，多半從旅客<strong>進站之後</strong>才開始。我們把服務往前延伸：從旅客<strong>下飛機</strong>，到搭上陸上交通的這一段路。</p>
-  <ol class="journey">
-    <li class="ours">下飛機<small>落地</small></li>
-    <li class="ours">等行李<small>轉盤旁掃 QR</small></li>
-    <li class="ours">走到乘車處<small>一步步帶路</small></li>
-    <li>進站搭車<small>過去的服務從這裡開始</small></li>
-  </ol>
-  <div class="journey-label"><span class="ours">即知即行服務的範圍</span><span>既有軌道服務</span></div>
-  <p>每一座機場的旅客，落地後都需要轉乘陸上交通，所以這個做法不只適用於桃園：換一份平面圖和時刻表，就能套用到其他機場。</p>
-
-  <h2>我們想解決的問題</h2>
-  <p>旅客在不同時間落地，遇到的問題也不一樣：</p>
-  <div class="moments">
-    <div><b>14:30</b><span>白天落地</span><p>第一次來台灣，捷運在哪？走過去要多久？</p></div>
-    <div><b>23:25</b><span>深夜等行李</span><p>末班車 23:35，我走過去來得及嗎？</p></div>
-    <div><b>01:30</b><span>凌晨落地</span><p>機捷已經收班，還有什麼車能搭？</p></div>
-  </div>
-  <p>這些資訊散落在機場、捷運、客運各自的網站上，旅客只能自己拼湊。</p>
-  <p class="quote">我們不是把時刻表貼上去，<br>而是把資料算成旅客的下一步。</p>
-
-  <h2>過程：從大構想到能落地的產品</h2>
-  <ol class="steps">
-    <li>
-      <span class="when">2026.08</span>
-      <h3>構想書：先把問題想完整</h3>
-      <p>從國際旅客落地到離開機場的整段旅程出發，提出用知識圖譜串連航班、捷運、客運和景點的決策系統，包含 4 個模組。範圍完整，但也太大。</p>
-      <p>初審 9 位評審中，有人肯定「國門旅客作業系統概念佳」「創新性十足」，但也有 4 位認為<strong>功能完整度描述不足</strong>、2 位認為<strong>不符合鐵道機構需求</strong>。這些意見成了我們後面每一步修正的方向（整理在下方）。</p>
-    </li>
-    <li>
-      <span class="when">2026.09</span>
-      <h3>訪談小港機場：找到切入點</h3>
-      <p>發現小港已經在行李轉盤區設置交通看板，起因是旅客常問「捷運多久來」。</p>
-      <p class="change">→ 把焦點收斂到「把捷運資訊送到行李轉盤」。</p>
-    </li>
-    <li>
-      <span class="when">2026.10 – 11</span>
-      <h3>從旅客評論找痛點</h3>
-      <p>蒐集網路上的旅客評論，最常見的困擾是「深夜落地，不知道還有什麼車能搭」。決選前由主辦單位安排業師線上輔導，協助我們把提案聚焦。</p>
-    </li>
-    <li>
-      <span class="when">2026.11.18</span>
-      <h3>實地走訪桃園機場：依回饋修正</h3>
-      <p>從轉盤一路走到機捷月臺，並訪談機場聯外交通與資訊單位。現場看到三個問題：</p>
-      <ul>
-        <li>轉乘資訊夾在廣告輪播之間，要等好一陣子才輪到</li>
-        <li>掃 QR 只會連到官網總覽頁，看不到下一班車</li>
-        <li>機場不希望旅客在轉盤區逗留，資訊越精簡越好</li>
-      </ul>
-      <p class="change">→ 不再預測行李時間，改成告訴旅客「最晚幾點離開轉盤」；答案放在手機上，旅客可以帶著走。</p>
-    </li>
-    <li>
-      <span class="when">2026.12.11</span>
-      <h3>決選：概念創新組第三名</h3>
-      <p>現場示範接上桃捷即時列車和車廂擁擠度的原型。</p>
-    </li>
-  </ol>
-
-  <h2>評審意見 → 我們怎麼改</h2>
-  <p>初審評語是我們調整方向的起點。以下是評審提到的問題，以及到決選時我們的回應：</p>
-  <table class="review">
-    <thead><tr><th>初審評審意見</th><th>決選時的調整</th></tr></thead>
-    <tbody>
-      <tr><td>產品功能完整度的描述不足<span>4 位評審</span></td><td>從 4 個模組收斂成「轉盤旁掃 QR」一條完整動線，做出可操作的原型並在決選現場示範。</td></tr>
-      <tr><td>不符合鐵道機構需求<span>2 位評審</span></td><td>把價值說清楚：搭得上的旅客在轉盤前就知道，會放心選擇軌道；車廂擁擠度也能讓乘客分散到各節車廂。</td></tr>
-      <tr><td>市場已有類似產品，應強化創意<span>1 位評審</span></td><td>實地看過機場現有的螢幕和 QR，做出差異：不是把時刻表貼上去，而是算出旅客的下一步，並把服務提前到「第一哩路」。</td></tr>
-      <tr><td>目標客群的需求度需加強說明<span>1 位評審</span></td><td>蒐集旅客評論、訪談兩座機場，用真實的困擾說明需求：深夜落地不知道還有什麼車能搭。</td></tr>
-    </tbody>
-  </table>
-
-  <h2>現在 vs 新設計</h2>
-  <h3>轉盤螢幕</h3>
-  <div class="compare">
-    <div><b>現在</b>機捷、客運、計程車和廣告輪流出現，要等好一陣子才看到需要的資訊。</div>
-    <div class="new"><b>新設計</b>一種運具一頁、各一個 QR，廣告移到旁邊的固定欄位。</div>
-  </div>
-  <div class="shots">
-    <figure><span class="tag">現在</span><img src="../../images/projects/hackrail-screen-now.jpg" alt="桃園機場轉盤上方現有的轉乘資訊螢幕（組員實拍）" loading="lazy"><figcaption>轉盤上方現有螢幕（組員實拍）</figcaption></figure>
-    <figure><span class="tag new">新設計</span><img src="../../images/projects/hackrail-screen.jpg" alt="新設計的轉盤螢幕：機捷下一班倒數、車廂擁擠度，廣告固定在右側欄位" loading="lazy"><figcaption>機捷倒數＋車廂擁擠度，廣告移到固定欄位</figcaption></figure>
-  </div>
-
-  <h3>旅客手機</h3>
-  <div class="compare">
-    <div><b>現在</b>掃 QR 只連到機場官網總覽頁，要自己找，也看不到下一班。</div>
-    <div class="new"><b>新設計</b>打開就看到：幾點離開轉盤、怎麼走到月臺、搭不上時改搭什麼。</div>
-  </div>
-  <img class="cover" src="../../images/projects/hackrail-mobile-compare.jpg" alt="現在掃 QR 只到機場官網總覽頁；新設計顯示幾點離開轉盤、怎麼走、搭不上怎麼辦" loading="lazy">
-
-  <h2>這次我學到的</h2>
-  <ul>
-    <li><p><strong>先到現場，再決定要做什麼。</strong>構想書寫得再完整，也比不上實際走一趟轉盤到月臺、聽機場的人怎麼說。</p></li>
-    <li><p><strong>把大構想收斂成一個能落地的功能。</strong>從 4 個模組縮小到「轉盤旁的一個 QR」，反而更容易被採用。</p></li>
-    <li><p><strong>依回饋修正，而不是堅持原案。</strong>機場說不希望旅客逗留，我們就把答案移到手機上。</p></li>
-  </ul>
-
-  <div class="actions">
-    <a class="primary" href="https://jizhijixing.netlify.app/demo/" target="_blank" rel="noopener">體驗原型 →</a>
-  </div>
-
-  <hr>
-  <a class="back" href="../../#projects" onclick="return goBack()">← 回上一頁</a>
-</main>
-
-<footer>
-  <div class="wrap">© 2026 陳昱良 · 台灣高雄</div>
-</footer>
-<script>
-// 從網站內點進來就回上一頁；直接開啟這篇時則回到「專案作品」
-function goBack() {
-  try {
-    if (document.referrer && new URL(document.referrer).host === location.host && history.length > 1) {
-      history.back();
-      return false;
-    }
-  } catch (e) {}
-  return true;
-}
-</script>
+  <footer></footer>
+  <script src="../../assets/js/reveal.js"></script>
 </body>
 </html>

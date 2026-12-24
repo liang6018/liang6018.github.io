@@ -1,0 +1,49 @@
+/* ========== 競賽紀錄 ========== */
+.awards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px 36px;
+}
+.award .photo {
+  aspect-ratio: 4 / 3;
+}
+.award .photo.doc img {
+  object-fit: contain;
+  padding: 14px;
+}
+.award h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 14px 0 2px;
+}
+.award .year {
+  color: var(--muted);
+  font-size: 15px;
+  margin-right: 14px;
+}
+.award .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+.awards.small {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.awards.small .photo {
+  aspect-ratio: 3 / 4;
+}
+.awards.small h2 {
+  font-size: 16px;
+}
+@media (max-width: 820px) {
+  .awards {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .awards.small {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+  }
+}

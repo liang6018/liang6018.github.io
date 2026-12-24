@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直飛航線與旅客偏好｜陳昱良</title>
+  <meta name="description" content="2025 精誠資訊 GRAPH RAG 圖數據創意競賽第二名：把 11 萬筆零售資料與航線資料建成知識圖譜。">
+  <link rel="canonical" href="https://liang6018.github.io/blog/systex/">
+
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="直飛航線與旅客偏好｜陳昱良">
+  <meta property="og:description" content="2025 精誠資訊 GRAPH RAG 圖數據創意競賽第二名：把 11 萬筆零售資料與航線資料建成知識圖譜。">
+  <meta property="og:url" content="https://liang6018.github.io/blog/systex/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/systex.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="../../">回首頁</a></noscript></header>
+  <script src="../../assets/js/layout.js"></script>
+
+  <main id="main" class="article">
+    <a class="back" href="../../projects/">← 所有作品</a>
+    <h1>直飛航線與旅客偏好：<br>用知識圖譜找出設櫃缺口</h1>
+    <div class="meta">2025 精誠資訊 GRAPH RAG 圖數據創意競賽 · 零售業題目 · 團隊：圖然好想你</div>
+    <span class="medal">第二名</span>
+    <p class="lead">旅客飛得到這座城市，喜歡的品牌卻沒有在這裡設櫃。</p>
+    <img class="cover" src="../../images/awards/2025-systex-graphrag.jpg" alt="精誠資訊 GRAPH RAG 圖數據創意競賽第二名合照">
+    <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+
+    <h2>先確認資料能不能信</h2>
+    <p>競賽提供 2023 到 2024 年的美國百貨零售資料，共 112,231 筆，涵蓋 247 種國籍、109 間百貨。分析之前，我們先找出這些問題：</p>
+    <table>
+      <thead><tr><th>發現的問題</th><th>處理方式</th></tr></thead>
+      <tbody>
+        <tr><td>6,744 筆資料的一月拼錯字</td><td>統一修正</td></tr>
+        <tr><td>最後兩筆的編號重複</td><td>重新編號</td></tr>
+        <tr><td>品牌名稱拼法不一致，多算了 2 個</td><td>合併，44 個品牌修正為 42 個</td></tr>
+        <tr><td>銷售額出現 0 和負數</td><td>排除，不列入分析</td></tr>
+        <tr><td>缺少 2023 年 10 到 12 月</td><td>確認為原始資料缺漏</td></tr>
+      </tbody>
+    </table>
+
+    <h2>把兩份資料連起來</h2>
+    <p>零售資料只知道「誰買了什麼」，不知道「他能飛到哪裡」。我們另外整理了航線資料，用<strong>國籍</strong>和<strong>城市</strong>當共同節點，把兩邊接成一張圖。</p>
+    <div class="xscroll">
+      <svg class="diagram scroll" viewBox="0 40 760 330" role="img" aria-label="知識圖譜的節點關係：品牌、百貨、國籍連到交易紀錄；百貨連到城市；城市與國籍連到機場">
+        <path class="e" d="M120 90 L300 150"/>
+        <path class="e" d="M300 300 L300 150"/>
+        <path class="e" d="M480 90 L300 150"/>
+        <path class="e" d="M300 300 L480 300"/>
+        <path class="e" d="M480 300 L650 195"/>
+        <path class="e" d="M480 90 L650 195"/>
+        <circle class="n" cx="120" cy="90" r="46"/>
+        <text x="120" y="96">品牌</text>
+        <circle class="n" cx="300" cy="150" r="46"/>
+        <text x="300" y="156">交易紀錄</text>
+        <circle class="n" cx="300" cy="300" r="46"/>
+        <text x="300" y="306">百貨</text>
+        <circle class="n k" cx="480" cy="90" r="46"/>
+        <text x="480" y="96">國籍</text>
+        <circle class="n k" cx="480" cy="300" r="46"/>
+        <text x="480" y="306">城市</text>
+        <circle class="n" cx="650" cy="195" r="46"/>
+        <text x="650" y="201">機場</text>
+      </svg>
+    </div>
+    <p>接好之後，就能用一句話問出原本要跨好幾張表才查得到的問題，例如：「這個國家的旅客能直飛哪些城市？那裡的百貨有賣他們偏好的品牌嗎？」</p>
+
+    <h2>我們看到什麼</h2>
+    <ul>
+      <li><p><strong>少數客群撐起多數業績。</strong>約 20% 的國籍，貢獻了約 80% 的銷售額。</p></li>
+      <li><p><strong>平均數會騙人。</strong>每筆平均 842 美元，中位數卻只有 159 美元，代表有少數高額消費拉高了平均。</p></li>
+      <li><p><strong>有明顯的設櫃缺口。</strong>以中國旅客為例，直飛城市裡的百貨，不一定有他們偏好的品牌。</p></li>
+    </ul>
+
+    <h2>提出的做法</h2>
+    <ul class="flow">
+      <li><b>補上品牌缺口</b><span>在直飛城市引進旅客偏好的品牌，依旅遊淡旺季提早備貨。</span></li>
+      <li><b>重新分配櫃位</b><span>用 BCG 矩陣分類現有品牌，決定加碼、保留或撤出。</span></li>
+      <li><b>讓旅客看得懂</b><span>針對重點客群提供多語導購、雙語商品卡與 QR 導覽。</span></li>
+    </ul>
+
+    <h2>獎狀</h2>
+    <img class="certificate" src="../../images/awards/cert-2025-systex.jpg" alt="2025 精誠資訊 GRAPH RAG 圖數據創意競賽第二名獎狀" loading="lazy">
+
+    <hr>
+    <a class="back" href="../../projects/">← 所有作品</a>
+  </main>
+
+  <footer></footer>
+  <script src="../../assets/js/reveal.js"></script>
+</body>
+</html>

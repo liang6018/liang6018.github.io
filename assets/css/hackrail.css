@@ -1,0 +1,41 @@
+/* 即知即行案例頁專用的區塊 */
+    .journey { list-style: none; padding: 0; margin: 20px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; counter-reset: j; }
+    .journey li { position: relative; padding: 12px 10px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 15px; font-weight: 500; }
+    .journey li.ours { background: var(--accent-soft); color: var(--accent); }
+    .journey li small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .journey-label { display: grid; grid-template-columns: 3fr 1fr; gap: 6px; font-size: 13px; margin: 0 0 20px; }
+    .journey-label span { border-top: 2px solid var(--line); padding-top: 6px; text-align: center; color: var(--muted); }
+    .journey-label span.ours { border-color: var(--accent); color: var(--accent); font-weight: 500; }
+    .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
+    .moments div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+    .moments b { display: block; font-family: var(--serif); font-size: 20px; color: var(--accent); }
+    .moments span { font-size: 13px; color: var(--muted); }
+    .moments p { margin: 6px 0 0; font-size: 15px; }
+    .article .quote { font-size: 18px; font-weight: 500; text-align: center; margin: 24px 0; border: 0; padding: 0; }
+    .steps { list-style: none; margin: 16px 0 0; padding: 0; border-left: 2px solid var(--line); }
+    .steps > li { position: relative; padding: 0 0 26px 24px; }
+    .steps > li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .steps .when { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .steps h3 { margin: 2px 0 6px; }
+    .steps p { margin: 0 0 8px; }
+    .steps .change { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 20px; }
+    .compare div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+    .compare .new { border-color: var(--accent); }
+    .compare b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+    .compare .new b { color: var(--accent); }
+    .article table.review td span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .article table.review td:first-child { width: 36%; }
+    .shots { display: grid; grid-template-columns: 1fr 1.3fr; gap: 14px; align-items: start; margin: 12px 0 20px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; display: block; }
+    .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .shots .tag { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 6px; background: var(--surface-2); color: var(--muted); margin-bottom: 6px; }
+    .shots .tag.new { background: var(--accent-soft); color: var(--accent); }
+    .article img.phone { display: block; width: 100%; max-width: 300px; margin: 12px auto 20px; border-radius: 24px; }
+    @media (max-width: 640px) {
+      .moments { grid-template-columns: 1fr; }
+      .journey li { font-size: 13px; padding: 10px 4px; }
+      .compare, .shots { grid-template-columns: 1fr; }
+    }
+  

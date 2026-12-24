@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>寶寶副駕 BabyPilot｜陳昱良</title>
+  <meta name="description" content="2026 AI 座艙感知與視覺化 Hackathon 創意組佳作：不會讓駕駛分心的 AI 後座照護員。">
+  <link rel="canonical" href="https://liang6018.github.io/blog/babypilot/">
+
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="寶寶副駕 BabyPilot｜陳昱良">
+  <meta property="og:description" content="2026 AI 座艙感知與視覺化 Hackathon 創意組佳作：不會讓駕駛分心的 AI 後座照護員。">
+  <meta property="og:url" content="https://liang6018.github.io/blog/babypilot/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/babypilot.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="../../">回首頁</a></noscript></header>
+  <script src="../../assets/js/layout.js"></script>
+
+  <main id="main" class="article">
+    <a class="back" href="../../projects/">← 所有作品</a>
+    <h1>寶寶副駕 BabyPilot</h1>
+    <div class="meta">2026 資策會 4SA × 友達 AI 座艙感知與視覺化 Hackathon</div>
+    <span class="medal">創意組 佳作</span>
+    <p class="lead">晚上九點，媽媽一個人開車回家，後座的寶寶突然大哭。她看不到寶寶，也不能回頭。</p>
+    <img class="cover" src="../../images/projects/babypilot/problem.jpg" alt="問題情境：獨自開車時，看不到也照顧不到後座寶寶">
+    <!-- 我負責（待補）：<p class="mine"><strong>我負責</strong>……</p> -->
+
+    <h2>想法：把資訊送到對的螢幕</h2>
+    <p>如果讓駕駛直接看寶寶的影像，看影像本身就會分心。我們反過來想：先判斷車上有誰、車子在動還是停，再決定<strong>這件事該讓誰知道、出現在哪一塊螢幕</strong>。</p>
+
+    <h2>五個情境</h2>
+    <p>從上車到下車，點選情境看車上五塊螢幕怎麼變化。</p>
+    <div class="tabs" role="tablist" aria-label="使用情境">
+      <button type="button" role="tab" aria-selected="false" aria-controls="scene-1" tabindex="-1">上車檢查</button>
+      <button type="button" role="tab" aria-selected="true" aria-controls="scene-2">獨自開車</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="scene-3" tabindex="-1">雙親同行</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="scene-4" tabindex="-1">長途熟睡</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="scene-5" tabindex="-1">停車遺留</button>
+    </div>
+    <figure class="scene" id="scene-1" role="tabpanel">
+      <img src="../../images/projects/babypilot/scene-1.jpg" alt="上車檢查情境的車內螢幕介面：出發前先檢查汽座">
+      <figcaption><strong>出發前先檢查汽座。</strong>AI 發現胸扣偏低，後座螢幕直接教家長怎麼調整，車窗也先開始遮光。</figcaption>
+    </figure>
+    <figure class="scene on" id="scene-2" role="tabpanel">
+      <img src="../../images/projects/babypilot/scene-2.jpg" alt="獨自開車情境的車內螢幕介面：寶寶哭了，先安撫">
+      <figcaption><strong>寶寶哭了，先安撫。</strong>車上只有駕駛，所以儀表只亮燈號、不播影像。AI 播放白噪音，並在寶寶旁的車窗播影片安撫。</figcaption>
+    </figure>
+    <figure class="scene" id="scene-3" role="tabpanel">
+      <img src="../../images/projects/babypilot/scene-3.jpg" alt="雙親同行情境的車內螢幕介面：後座有家長，就交給後座">
+      <figcaption><strong>後座有家長，就交給後座。</strong>偵測到後座有大人，寶寶的影像和可能原因改送到後座螢幕，駕駛專心開車。</figcaption>
+    </figure>
+    <figure class="scene" id="scene-4" role="tabpanel">
+      <img src="../../images/projects/babypilot/scene-4.jpg" alt="長途熟睡情境的車內螢幕介面：快一小時，提醒休息">
+      <figcaption><strong>快一小時，提醒休息。</strong>接近建議的休息時間，中控提示前方服務區，全車一起安靜。</figcaption>
+    </figure>
+    <figure class="scene" id="scene-5" role="tabpanel">
+      <img src="../../images/projects/babypilot/scene-5.jpg" alt="停車遺留情境的車內螢幕介面：熄火時，先提醒帶寶寶下車">
+      <figcaption><strong>熄火時，先提醒帶寶寶下車。</strong>熄火後仍偵測到呼吸，車內三塊螢幕同時提醒，車窗也對外示警。</figcaption>
+    </figure>
+
+    <h2>AI 怎麼判斷</h2>
+    <ul class="flow">
+      <li><b>感知</b><span>用雷達、車內攝影機、麥克風和溫度感測，掌握呼吸、姿勢、哭聲與座椅狀態。</span></li>
+      <li><b>判斷</b><span>推估寶寶可能的需求，以機率呈現，再對照車上有誰、車況如何。</span></li>
+      <li><b>行動</b><span>能自動處理的不打擾駕駛；需要停車才語音提醒；緊急時對外求救。</span></li>
+    </ul>
+
+    <h2>三個設計原則</h2>
+    <ul>
+      <li><p><strong>駕駛只看燈號，不看影像。</strong>行駛中的儀表只給一個顏色和一句話。</p></li>
+      <li><p><strong>斷網也能保護寶寶。</strong>偵測和警示都在車內運算，連上網路才加值。</p></li>
+      <li><p><strong>影像和聲音不上傳。</strong>後座是很私人的空間，資料留在車上處理。</p></li>
+    </ul>
+
+    <h2>頒獎與獎狀</h2>
+    <div class="certs-row">
+      <img src="../../images/awards/2026-auo-cockpit.jpg" alt="AI 座艙 Hackathon 頒獎合照" loading="lazy">
+      <img src="../../images/awards/cert-2026-auo.jpg" alt="AI 座艙 Hackathon 創意組佳作獎狀" loading="lazy">
+    </div>
+    <p class="note">本作品為概念提案，介面為示意，感測元件與模型尚未實作。</p>
+
+    <hr>
+    <a class="back" href="../../projects/">← 所有作品</a>
+  </main>
+
+  <footer></footer>
+  <script src="../../assets/js/reveal.js"></script>
+  <script src="../../assets/js/tabs.js"></script>
+</body>
+</html>

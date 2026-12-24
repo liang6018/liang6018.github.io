@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技能與專長｜陳昱良</title>
+  <meta name="description" content="每一項技能都連到用過它的作品：需求訪談、商業分析、資料分析、知識圖譜、生成式 AI、網頁開發與活動企劃。">
+  <link rel="canonical" href="https://liang6018.github.io/skills/">
+
+  <!-- 分享到 LINE、LinkedIn 時的預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="技能與專長｜陳昱良">
+  <meta property="og:description" content="每一項技能都連到用過它的作品：需求訪談、商業分析、資料分析、知識圖譜、生成式 AI、網頁開發與活動企劃。">
+  <meta property="og:url" content="https://liang6018.github.io/skills/">
+  <meta property="og:image" content="https://liang6018.github.io/images/og/skills.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/skills.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <!-- 選單由 assets/js/layout.js 產生 -->
+  <header class="nav"><noscript><a href="../">回首頁</a></noscript></header>
+  <script src="../assets/js/layout.js"></script>
+
+  <main id="main" class="wrap">
+    <div class="page">
+      <header class="page-head">
+        <h1>技能與專長</h1>
+        <p>每一項技能，都連到真的用過它的作品。點一個技能看看。</p>
+      </header>
+
+      <!-- data-to 填右邊作品的 id（去掉 w-），連線會自動畫出來 -->
+      <div class="map">
+        <svg aria-hidden="true"></svg>
+        <ul class="skills">
+          <li>
+            <button type="button" aria-pressed="false" data-to="hackrail uni"
+              data-note="到現場訪談、整理使用者的卡點，再決定哪些功能要留下來。"
+              data-tools="用過：實地訪談、人物誌、顧客旅程圖、KJ 法">需求訪談與收斂</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="uni systex"
+              data-note="用高商打下的會計底子，看懂成本、收益來源和商業模式。"
+              data-tools="用過：商業模式分析、BCG 矩陣、會計與財務分析">商業與財務分析</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="systex hackrail"
+              data-note="先確認資料能不能信，再談分析。11 萬筆資料裡的錯字、重複和異常值都要先處理。"
+              data-tools="用過：Python、Pandas、NumPy、Matplotlib、SQL / SQLite">資料清理與分析</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="systex hackrail"
+              data-note="把分散在不同表格的資料連成關係，回答單一表格答不出來的問題。"
+              data-tools="用過：Neo4j、Gemini Data、GraphRAG">知識圖譜與 RAG</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="board hackrail baby"
+              data-note="讓 AI 只根據手上真實的資料回答，也關注能在本機運作、資料不外流的做法。"
+              data-tools="用過：AI Agent、本地端 LLM、Ollama、Qwen3">生成式 AI 應用</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="board hackrail uni"
+              data-note="快速做出可以點、可以試的版本，讓討論有東西可以指。"
+              data-tools="用過：HTML / CSS / JavaScript、Supabase、Netlify、Git / GitHub、Bolt.new">網頁與原型開發</button>
+          </li>
+          <li>
+            <button type="button" aria-pressed="false" data-to="club ys"
+              data-note="從企劃書、場地、分工一路做到現場主持和結案。"
+              data-tools="用過：企劃書、預算表、滿意度問卷、舞台主持、典禮司儀">活動企劃與主持</button>
+          </li>
+        </ul>
+        <ul class="works">
+          <li><a id="w-hackrail" href="../blog/hackrail/">即知即行<small>HackRail 鐵客松</small></a></li>
+          <li><a id="w-uni" href="../blog/uni-president/">輔具循環租賃平台<small>統一超商商業競賽</small></a></li>
+          <li><a id="w-systex" href="../blog/systex/">直飛航線與旅客偏好<small>精誠 GRAPH RAG 競賽</small></a></li>
+          <li><a id="w-baby" href="../blog/babypilot/">寶寶副駕<small>AI 座艙 Hackathon</small></a></li>
+          <li><a id="w-board" href="../blog/boardgame/">桌遊櫃<small>個人作品</small></a></li>
+          <li><a id="w-club" href="../club/">系學會與校園活動<small>會長任內 9 場活動</small></a></li>
+          <li><a id="w-ys" href="../blog/game/">YS 策略高手<small>實境解謎設計</small></a></li>
+        </ul>
+      </div>
+      <div class="map-note" aria-live="polite">
+        <strong></strong>
+        <p></p>
+        <span class="tools"></span>
+      </div>
+
+      <section class="block">
+        <h2 class="h2">工具箱</h2>
+        <dl class="toolbox">
+          <dt>AI</dt>
+          <dd>AI Agent、RAG / GraphRAG、本地端 LLM、Ollama、Qwen3、Gemini Data</dd>
+          <dt>資料</dt>
+          <dd>Python、Pandas、NumPy、Matplotlib、SQL / SQLite、Neo4j</dd>
+          <dt>網頁</dt>
+          <dd>HTML / CSS / JavaScript、Supabase、Netlify、Git / GitHub、Bolt.new、Java</dd>
+          <dt>企劃</dt>
+          <dd>企劃書、預算表、安全規劃、滿意度問卷、結案報告</dd>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2 class="h2">11 張證照</h2>
+        <div class="certs">
+          <div class="reveal">
+            <h3>中華民國技術士證</h3>
+            <ul>
+              <li><span>電腦軟體應用</span><em>乙級</em><em>丙級</em></li>
+              <li><span>會計資訊</span><em>丙級</em></li>
+              <li><span>會計人工</span><em>丙級</em></li>
+              <li><span>門市服務</span><em>丙級</em></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3>中華商業教育學會</h3>
+            <ul>
+              <li><span>商業管理能力</span><em>二級</em><em>三級</em></li>
+              <li><span>會計能力測驗</span><em>一級</em><em>二級</em></li>
+              <li><span>英語能力測驗</span><em>四級</em></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3>TQC</h3>
+            <ul>
+              <li><span>電腦會計 IFRS</span><em>專業級</em></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer></footer>
+  <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/skills.js"></script>
+</body>
+</html>

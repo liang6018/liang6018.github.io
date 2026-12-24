@@ -1,0 +1,248 @@
+/* ========== 文章與案例頁 ========== */
+.article {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+}
+.article .back {
+  font-size: 15px;
+}
+.article h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(30px, 4.8vw, 44px);
+  line-height: 1.38;
+  margin: 20px 0 8px;
+}
+.article .meta {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.article h2 {
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.45;
+  margin: 60px 0 12px;
+}
+.article h3 {
+  font-size: 19px;
+  margin: 30px 0 8px;
+}
+.article img {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.article figure {
+  margin: 20px 0;
+}
+.article figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.article .cover {
+  width: 100%;
+  margin-bottom: 24px;
+}
+.article .cover.poster {
+  max-width: 480px;
+  margin-inline: auto;
+}
+.article .qr {
+  width: 180px;
+}
+.article table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+  font-size: 15px;
+}
+.article th,
+.article td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 12px 11px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.article th {
+  border-bottom-color: var(--text);
+}
+.article tr.ours td {
+  color: var(--accent);
+  font-weight: 500;
+}
+.article hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 40px 0;
+}
+.article .lead {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.7;
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 18px;
+  margin: 24px 0 30px;
+}
+.article .facts {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 8px 16px;
+  margin: 0 0 26px;
+}
+.article .facts dt {
+  color: var(--muted);
+}
+.article .facts dd {
+  margin: 0;
+}
+.note {
+  color: var(--muted);
+  font-size: 15px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+.tabs button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  color: var(--text);
+  font: 500 15px/1.5 var(--font);
+  cursor: pointer;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.js .scene {
+  display: none;
+}
+.js .scene.on {
+  display: block;
+  animation: rise 0.5s var(--ease);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.flow {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.flow li {
+  border-top: 2px solid var(--accent);
+  padding-top: 12px;
+}
+.flow b {
+  font-size: 18px;
+}
+.flow span {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+}
+.diagram {
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+  font-family: var(--font);
+}
+.diagram text {
+  fill: var(--text);
+  font-size: 16px;
+  text-anchor: middle;
+}
+.diagram .s {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.diagram .n {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.diagram .n.k {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram .e {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.diagram .d {
+  fill: var(--seal);
+}
+.certs-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.guide {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.guide li {
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+.guide h3 {
+  margin-top: 0;
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.phones figure {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .flow,
+  .certs-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .diagram.scroll {
+    min-width: 560px;
+  }
+  .xscroll {
+    overflow-x: auto;
+  }
+  .phones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.diagram .big {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.article .certificate {
+  width: 100%;
+  max-width: 360px;
+}
+
+.mine {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
