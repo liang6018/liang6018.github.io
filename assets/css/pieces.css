@@ -141,6 +141,13 @@ footer .strip {
   background: light-dark(#152648, #0a111d);
   color: #dce7f7;
 }
+footer .strip a {
+  color: inherit;
+}
+footer .links {
+  display: flex;
+  gap: 20px;
+}
 
 @media (max-width: 820px) {
   .page-head {

@@ -39,7 +39,7 @@
     </div>`;
 
   const FOOTER = `
-    <div class="strip"><div class="wrap"><span>© 2026 陳昱良</span><span>台灣高雄</span></div></div>`;
+    <div class="strip"><div class="wrap"><span>© 2026 陳昱良</span><span class="links"><a href="https://www.instagram.com/ai_lazylab/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/liang6018" target="_blank" rel="noopener">GitHub</a></span></div></div>`;
 
   root.classList.add("js");
   document.querySelector("header.nav").innerHTML = HEADER;

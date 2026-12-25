@@ -1,64 +1,46 @@
 /* ========== 技能 ========== */
+/* 三組技能沿著中間的波浪左右交錯 */
 .craft {
+  position: relative;
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 64px;
-  align-items: start;
-  padding-block: 28px;
+  grid-template-columns: 1fr 1fr;
+  gap: 190px;
+  align-items: center;
+  padding-block: 36px;
 }
-.craft:nth-of-type(even) {
-  grid-template-columns: 1fr 420px;
-}
-.craft:nth-of-type(even) .craft-art {
+.craft:nth-of-type(even) .craft-title {
   order: 2;
 }
-.craft-art {
-  position: sticky;
-  top: 96px;
-  overflow: hidden;
-  padding: 32px 36px;
-  border-radius: var(--radius);
-  background: var(--slab);
+.craft-title .pieces {
+  width: min(100%, 360px);
+  margin-inline: auto;
 }
 .craft h2 {
-  margin: 0 0 4px;
+  margin: 16px 0 0;
   font-family: var(--serif);
   font-size: clamp(28px, 3.6vw, 40px);
   font-weight: 900;
   line-height: 1.35;
-}
-.craft .intro {
-  margin: 0 0 20px;
-  color: var(--muted);
-  font-size: 17px;
+  text-align: center;
 }
 .craft ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.craft li {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+.craft li + li {
+  margin-top: 26px;
 }
 .craft h3 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 19px;
 }
-.craft li p {
-  margin: 0;
-}
-/* 用過的作品：左邊作品名，右邊實際做了什麼 */
-.craft .proof {
-  display: grid;
-  grid-template-columns: 9.2em 1fr;
-  gap: 8px 18px;
-  margin: 12px 0 0;
-  font-size: 15px;
-}
-.craft .proof dd {
+.craft p {
   margin: 0;
   color: var(--muted);
+}
+.craft li a {
+  font-size: 15px;
 }
 .toolbox {
   display: grid;
@@ -110,27 +92,24 @@
   font-size: 15px;
 }
 @media (max-width: 820px) {
-  .craft,
-  .craft:nth-of-type(even) {
+  .craft {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
+    padding: 24px 0 24px 48px;
   }
-  .craft-art,
-  .craft:nth-of-type(even) .craft-art {
-    position: relative;
-    top: 0;
+  .craft:nth-of-type(even) .craft-title {
     order: 0;
+  }
+  .craft-title .pieces {
+    width: 230px;
+    margin-inline: 0;
+  }
+  .craft h2 {
+    text-align: left;
   }
   .certs {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .craft .proof {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .craft .proof dd {
-    margin-bottom: 10px;
   }
   .toolbox {
     grid-template-columns: 6em 1fr;

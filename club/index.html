@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/pieces.css">
+  <link rel="stylesheet" href="../assets/css/trail.css">
   <link rel="stylesheet" href="../assets/css/club.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -59,117 +60,120 @@
         </div>
       </section>
 
-      <!-- 由早到晚排列。新增經歷：複製一段 <article class="event"> 貼在最後面 -->
-      <article class="event">
-        <span class="when">2025.09</span>
-        <div class="reveal">
-          <h2>資管系小型迎新</h2>
-          <span class="job">主持人</span>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/02-small-orientation.jpg" alt="資管系小型迎新主持" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="event">
-        <span class="when">2025.10</span>
-        <div class="reveal">
-          <h2>三系聯合迎新「資是想要設設德」</h2>
-          <span class="job">活動負責人</span>
-          <p>資管、工設、應德三個系合辦的兩天一夜營隊，分成活動、文宣、公關、總務、器材、醫務與機動 7 個小組。我負責撰寫企劃書，並和扇平山莊接洽場地、住宿與餐飲。</p>
-          <a href="https://www.instagram.com/nkust_zsd_camp" target="_blank" rel="noopener">活動 IG：nkust_zsd_camp</a>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新晚會" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="event">
-        <span class="when">2025.12</span>
-        <div class="reveal">
-          <h2>制服趴</h2>
-          <span class="job">共同籌辦</span>
-          <p>12 個系學會合辦，現場約 500 人。我代表資管系參與 4 次籌備會議和 2 次驗收，和其他系對齊流程、遊戲與主持，也參與討論企業贊助。遊戲用手環搭配任務卡，讓不同系的人自然組隊。</p>
-          <a href="https://www.instagram.com/nkust_114uniform" target="_blank" rel="noopener">活動 IG：nkust_114uniform</a>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/04-uniform-party.jpg" alt="制服趴 12 個系學會合辦現場" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="event">
-        <span class="when">2025.12</span>
-        <div class="reveal">
-          <h2>聖誕節活動「白色約定」</h2>
-          <span class="job">主持人</span>
-          <p>資管與財管兩系合辦。</p>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/05-christmas-host.jpg" alt="主持聖誕節活動「白色約定」" loading="lazy"></div>
-        </div>
-      </article>
-
-      <article class="event">
-        <span class="when">2026.02</span>
-        <div class="reveal">
-          <h2>高雄市立圖書館「世界母語日」</h2>
-          <span class="job">活動負責人、猜謎區主持人</span>
-          <p>資管與應德系學會自主發起的志工活動。我帶 12 位幹部在市圖總館連續服務 3 天，負責設計謎題、主持猜謎，現場還有台語解籤。</p>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/06-mother-language-day.jpg" alt="在世界母語日舞台上主持猜謎" loading="lazy"></div>
-          <div class="duo">
-            <div class="photo"><img src="../images/club/06-mother-language-host.jpg" alt="與搭檔一起主持" loading="lazy"></div>
-            <div class="photo"><img src="../images/club/06-mother-language-riddle.jpg" alt="猜謎區與民眾互動" loading="lazy"></div>
+      <!-- 時間軸，由早到晚。新增經歷：複製一段 <article class="event"> 貼在最後面，左右會自動交錯 -->
+      <div class="trail">
+        <div class="trail-line"></div>
+        <article class="event">
+          <span class="when">2025.09</span>
+          <div class="txt reveal">
+            <h2>資管系小型迎新</h2>
+            <span class="job">主持人</span>
           </div>
-        </div>
-      </article>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/02-small-orientation.jpg" alt="資管系小型迎新主持" loading="lazy"></div>
+          </div>
+        </article>
 
-      <article class="event">
-        <span class="when">2026.03</span>
-        <div class="reveal">
-          <h2>聯合系烤「今天是烤肉的很日資」</h2>
-          <span class="job">主持人</span>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/07-bbq-host.jpg" alt="主持聯合系烤" loading="lazy"></div>
-        </div>
-      </article>
+        <article class="event" id="camp">
+          <span class="when">2025.10</span>
+          <div class="txt reveal">
+            <h2>三系聯合迎新「資是想要設設德」</h2>
+            <span class="job">活動負責人</span>
+            <p>資管、工設、應德三個系合辦的兩天一夜營隊，分成活動、文宣、公關、總務、器材、醫務與機動 7 個小組。我負責撰寫企劃書，並和扇平山莊接洽場地、住宿與餐飲。</p>
+            <a href="https://www.instagram.com/nkust_zsd_camp" target="_blank" rel="noopener">活動 IG：nkust_zsd_camp</a>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/03-sanxi-orientation.jpg" alt="三系聯合迎新晚會" loading="lazy"></div>
+          </div>
+        </article>
 
-      <article class="event">
-        <span class="when">2026.04</span>
-        <div class="reveal">
-          <h2>高雄市立圖書館「世界閱讀日」</h2>
-          <span class="job">活動負責人</span>
-          <p>帶系學會志工支援市圖總館活動，服務青年與親子家庭。我負責服務台，說明活動規則，協助紙本集點的禮品兌換。這場活動獲得社團評鑑單項獎「年度最佳特色活動展現」。</p>
-          <button class="linkish" type="button" data-cert="../images/club/cert-feature.jpg" data-alt="社團評鑑單項獎：年度最佳特色活動展現 獎狀">看獎狀</button>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/08-reading-day.jpg" alt="世界閱讀日志工合照" loading="lazy"></div>
-        </div>
-      </article>
+        <article class="event" id="uniform">
+          <span class="when">2025.12</span>
+          <div class="txt reveal">
+            <h2>制服趴</h2>
+            <span class="job">共同籌辦</span>
+            <p>12 個系學會合辦，現場約 500 人。我代表資管系參與 4 次籌備會議和 2 次驗收，和其他系對齊流程、遊戲與主持，也參與討論企業贊助。遊戲用手環搭配任務卡，讓不同系的人自然組隊。</p>
+            <a href="https://www.instagram.com/nkust_114uniform" target="_blank" rel="noopener">活動 IG：nkust_114uniform</a>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/04-uniform-party.jpg" alt="制服趴 12 個系學會合辦現場" loading="lazy"></div>
+          </div>
+        </article>
 
-      <article class="event">
-        <span class="when">2026.05</span>
-        <div class="reveal">
-          <h2>資管週運動競賽「Coding暫停．遊戲開始」</h2>
-          <span class="job">副招</span>
-        </div>
-        <div>
-          <div class="photo wipe"><img src="../images/club/09-mis-week.jpg" alt="資管週排球賽合照" loading="lazy"></div>
-        </div>
-      </article>
+        <article class="event">
+          <span class="when">2025.12</span>
+          <div class="txt reveal">
+            <h2>聖誕節活動「白色約定」</h2>
+            <span class="job">主持人</span>
+            <p>資管與財管兩系合辦。</p>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/05-christmas-host.jpg" alt="主持聖誕節活動「白色約定」" loading="lazy"></div>
+          </div>
+        </article>
 
-      <article class="event">
-        <span class="when">2026.06</span>
-        <div class="reveal">
-          <h2>資管系畢業典禮</h2>
-          <span class="job">司儀</span>
-        </div>
-        <div>
-          <div class="photo wipe face"><img src="../images/club/10-graduation.jpg" alt="擔任資管系畢業典禮司儀" loading="lazy"></div>
-        </div>
-      </article>
+        <article class="event">
+          <span class="when">2026.02</span>
+          <div class="txt reveal">
+            <h2>高雄市立圖書館「世界母語日」</h2>
+            <span class="job">活動負責人、猜謎區主持人</span>
+            <p>資管與應德系學會自主發起的志工活動。我帶 12 位幹部在市圖總館連續服務 3 天，負責設計謎題、主持猜謎，現場還有台語解籤。</p>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/06-mother-language-day.jpg" alt="在世界母語日舞台上主持猜謎" loading="lazy"></div>
+            <div class="duo">
+              <div class="photo"><img src="../images/club/06-mother-language-host.jpg" alt="與搭檔一起主持" loading="lazy"></div>
+              <div class="photo"><img src="../images/club/06-mother-language-riddle.jpg" alt="猜謎區與民眾互動" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="event">
+          <span class="when">2026.03</span>
+          <div class="txt reveal">
+            <h2>聯合系烤「今天是烤肉的很日資」</h2>
+            <span class="job">主持人</span>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/07-bbq-host.jpg" alt="主持聯合系烤" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="event">
+          <span class="when">2026.04</span>
+          <div class="txt reveal">
+            <h2>高雄市立圖書館「世界閱讀日」</h2>
+            <span class="job">活動負責人</span>
+            <p>帶系學會志工支援市圖總館活動，服務青年與親子家庭。我負責服務台，說明活動規則，協助紙本集點的禮品兌換。這場活動獲得社團評鑑單項獎「年度最佳特色活動展現」。</p>
+            <button class="linkish" type="button" data-cert="../images/club/cert-feature.jpg" data-alt="社團評鑑單項獎：年度最佳特色活動展現 獎狀">看獎狀</button>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/08-reading-day.jpg" alt="世界閱讀日志工合照" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="event">
+          <span class="when">2026.05</span>
+          <div class="txt reveal">
+            <h2>資管週運動競賽「Coding暫停．遊戲開始」</h2>
+            <span class="job">副招</span>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/09-mis-week.jpg" alt="資管週排球賽合照" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="event">
+          <span class="when">2026.06</span>
+          <div class="txt reveal">
+            <h2>資管系畢業典禮</h2>
+            <span class="job">司儀</span>
+          </div>
+          <div class="pics">
+            <div class="photo wipe"><img src="../images/club/10-graduation.jpg" alt="擔任資管系畢業典禮司儀" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
 
       <dialog class="light" aria-label="獎狀">
         <img src="data:," alt="">
@@ -182,5 +186,6 @@
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/pieces.js"></script>
   <script src="../assets/js/certificate.js"></script>
+  <script src="../assets/js/trail.js"></script>
 </body>
 </html>

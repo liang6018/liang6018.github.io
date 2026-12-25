@@ -13,6 +13,7 @@ https://liang6018.github.io/
 | `blog/` | 每件作品的詳細頁 |
 | `assets/css/base.css` | 全站共用樣式，顏色和字體在最上面 |
 | `assets/css/pieces.css` | 會動的色紙：顏色與動態，也包含分頁橫幅 |
+| `assets/css/trail.css`、`assets/js/trail.js` | 中間往下畫的線：技能頁的波浪、社團頁的時間軸 |
 | `assets/js/pieces.js` | 色紙拼出的圖案，每張色紙的位置和大小都在 `SCENES` |
 | `assets/css/其他.css` | 各分頁自己的樣式，檔名和分頁相同；作品詳細頁共用 `article.css` |
 | `assets/js/layout.js` | 選單和頁尾，全站共用這一份 |
@@ -35,7 +36,9 @@ https://liang6018.github.io/
 
 **新增社團經歷**：在 `club/index.html` 複製一段 `<article class="event">` 貼到最後面。
 
-**新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。左邊放作品連結，右邊寫做了什麼。
+**新增技能**：在 `skills/index.html` 找到那一組，複製一段 `<li>`，改名稱、說明和作品連結。
+
+**改信箱或社群連結**：信箱在 `contact/index.html`；Instagram、GitHub 卡片在 `about/` 和 `contact/`，頁尾的在 `assets/js/layout.js`。
 
 **換首頁照片**：換掉 `images/me-stage.webp`（去背、加白邊的圖）。
 

@@ -1,0 +1,98 @@
+/* ========== 作品：AI 摸魚研究室 ========== */
+.intro {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.intro video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  background: #13233f;
+}
+.intro .facts {
+  margin-block: 22px 10px;
+}
+.intro .btns {
+  margin-top: 22px;
+}
+.hits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 20px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.hits a {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: center;
+  height: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--slab);
+  color: var(--text);
+  transition: translate 0.35s var(--ease);
+}
+.hits a:hover {
+  text-decoration: none;
+  translate: 0 -4px;
+}
+.hits img {
+  display: block;
+  border: 0;
+}
+.hits h3 {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.hits p {
+  margin: 0;
+  font-size: 15px;
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 14px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.covers img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 0;
+  transition: translate 0.35s var(--ease);
+}
+.covers a:hover {
+  text-decoration: none;
+}
+.covers a:hover img {
+  translate: 0 -5px;
+}
+@media (max-width: 640px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .intro video {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+  .hits {
+    grid-template-columns: 1fr;
+  }
+  .hits a {
+    grid-template-columns: 120px 1fr;
+  }
+  .covers {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+  }
+}

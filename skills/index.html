@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/pieces.css">
+  <link rel="stylesheet" href="../assets/css/trail.css">
   <link rel="stylesheet" href="../assets/css/skills.css">
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "";</script>
 </head>
@@ -40,130 +41,89 @@
         <p>從釐清問題、動手實作，到帶領團隊。</p>
       </header>
 
-      <!-- 三組技能，各配一張插畫。新增技能：複製一段 <li> -->
-      <section class="craft">
-        <div class="craft-art grain reveal">
+      <!-- 三組技能沿著中間的波浪左右交錯。新增技能：複製一段 <li> -->
+      <div class="trail">
+        <svg class="trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0C50 8 100 8 100 16.700S0 41 0 50S100 74 100 83.300S50 92 50 100"/>
+          <path d="M50 0C50 8 100 8 100 16.700S0 41 0 50S100 74 100 83.300S50 92 50 100"/>
+        </svg>
+        <section class="craft">
+          <div class="craft-title">
     <div class="pieces" data-scene="notes" aria-hidden="true"></div>
-        </div>
-        <div class="reveal">
-          <h2>釐清問題</h2>
-          <p class="intro">到現場、看數字，找出真正要解決的問題。</p>
-          <ul>
-            <li>
-              <h3>需求訪談與收斂</h3>
-              <p>先去現場走一趟，問使用的人，也問管場地的人，再把功能刪到只剩真正需要的。</p>
-              <dl class="proof">
-                <dt><a href="../blog/hackrail/">即知即行</a></dt>
-                <dd>訪談小港和桃園兩座機場，把 4 個模組收斂成「轉盤旁的一個 QR」。</dd>
-                <dt><a href="../blog/uni-president/">輔具循環租賃平台</a></dt>
-                <dd>用人物誌和顧客旅程圖，拆出家庭從找輔具到用完閒置的 4 個卡點。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>商業與財務分析</h3>
-              <p>高商打下的會計底子，讓我看點子時也會問：成本在哪、錢從哪裡來。</p>
-              <dl class="proof">
-                <dt><a href="../blog/uni-president/">輔具循環租賃平台</a></dt>
-                <dd>為企業整理出物流、倉儲、平台三種收益來源，並規劃分三階段推動。</dd>
-                <dt><a href="../blog/systex/">直飛航線與旅客偏好</a></dt>
-                <dd>用 BCG 矩陣分類品牌，決定哪些該加碼、保留或撤出。</dd>
-              </dl>
-            </li>
+            <h2>釐清問題</h2>
+          </div>
+          <ul class="reveal">
+              <li>
+                <h3>需求訪談與收斂</h3>
+                <p>訪談兩座機場，把 4 個模組收斂成一個 QR。</p>
+                <a href="../blog/hackrail/">即知即行</a>
+              </li>
+              <li>
+                <h3>商業與財務分析</h3>
+                <p>用高商的會計底子，看懂成本和收益來源。</p>
+                <a href="../blog/uni-president/">輔具循環租賃平台</a>
+              </li>
           </ul>
-        </div>
-      </section>
+        </section>
 
-      <section class="craft">
-        <div class="craft-art grain reveal">
+        <section class="craft">
+          <div class="craft-title">
     <div class="pieces" data-scene="service" aria-hidden="true"></div>
-        </div>
-        <div class="reveal">
-          <h2>動手實作</h2>
-          <p class="intro">用資料和 AI，把想法變成可以試的東西。</p>
-          <ul>
-            <li>
-              <h3>資料清理與分析</h3>
-              <p>先確認資料能不能信，再談分析。</p>
-              <dl class="proof">
-                <dt><a href="../blog/systex/">直飛航線與旅客偏好</a></dt>
-                <dd>檢查 112,231 筆零售資料，修正 6,744 筆月份錯字，也合併重複的品牌名稱。</dd>
-                <dt><a href="../blog/hackrail/">即知即行</a></dt>
-                <dd>整理旅客評論，找出最常見的困擾：深夜落地，不知道還有什麼車能搭。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>知識圖譜與 RAG</h3>
-              <p>把分散的資料連成關係，回答單一表格答不出來的問題。</p>
-              <dl class="proof">
-                <dt><a href="../blog/systex/">直飛航線與旅客偏好</a></dt>
-                <dd>用國籍和城市接起零售與航線資料，問一句話就能找出設櫃缺口。</dd>
-                <dt><a href="../blog/hackrail/">即知即行</a></dt>
-                <dd>構想階段用知識圖譜串連航班、捷運、客運和景點，推算旅客的下一步。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>生成式 AI 應用</h3>
-              <p>先想清楚 AI 可以回答什麼、不該回答什麼，再接進產品。</p>
-              <dl class="proof">
-                <dt><a href="../blog/boardgame/">桌遊櫃</a></dt>
-                <dd>把回答限制在家裡的 85 款桌遊，不會推薦拿不出來的遊戲。</dd>
-                <dt><a href="../blog/babypilot/">寶寶副駕</a></dt>
-                <dd>設計 AI 先判斷車上有誰、車況如何，再決定資訊送到哪一塊螢幕。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>網頁與原型開發</h3>
-              <p>快速做出可以點、可以試的版本，讓討論有東西可以指。</p>
-              <dl class="proof">
-                <dt><a href="../blog/boardgame/">桌遊櫃</a></dt>
-                <dd>獨立完成查詢、登入收藏和 3D 實體櫃，朋友打開連結就能用。</dd>
-                <dt><a href="../blog/hackrail/">即知即行</a></dt>
-                <dd>原型接上桃捷即時列車和車廂擁擠度，在決選現場示範。</dd>
-              </dl>
-            </li>
+            <h2>動手實作</h2>
+          </div>
+          <ul class="reveal">
+              <li>
+                <h3>資料清理與分析</h3>
+                <p>檢查 11 萬筆零售資料，先確認能不能信。</p>
+                <a href="../blog/systex/">直飛航線與旅客偏好</a>
+              </li>
+              <li>
+                <h3>知識圖譜與 RAG</h3>
+                <p>把零售和航線資料連起來，找出設櫃缺口。</p>
+                <a href="../blog/systex/">直飛航線與旅客偏好</a>
+              </li>
+              <li>
+                <h3>生成式 AI 應用</h3>
+                <p>讓 AI 只推薦家裡真的有的桌遊。</p>
+                <a href="../blog/boardgame/">桌遊櫃</a>
+              </li>
+              <li>
+                <h3>網頁與原型開發</h3>
+                <p>原型接上即時列車資料，在決選現場示範。</p>
+                <a href="../blog/hackrail/">即知即行</a>
+              </li>
+          <li>
+            <h3>內容企劃與影音</h3>
+            <p>把 AI 技巧做成短影片，第一支 27 小時就有 40 萬次觀看。</p>
+            <a href="../blog/ai-lazylab/">AI 摸魚研究室</a>
+          </li>
           </ul>
-        </div>
-      </section>
+        </section>
 
-      <section class="craft">
-        <div class="craft-art grain reveal">
+        <section class="craft">
+          <div class="craft-title">
     <div class="pieces" data-scene="event" aria-hidden="true"></div>
-        </div>
-        <div class="reveal">
-          <h2>帶領團隊</h2>
-          <p class="intro">從企劃書、分工，到站上台主持。</p>
-          <ul>
-            <li>
-              <h3>活動企劃</h3>
-              <p>從一份企劃書開始，把場地、住宿、預算和流程一項一項落實。</p>
-              <dl class="proof">
-                <dt><a href="../club/">三系聯合迎新</a></dt>
-                <dd>撰寫兩天一夜三系迎新的企劃書，接洽場地、住宿與餐飲。</dd>
-                <dt><a href="../blog/game/">實境解謎</a></dt>
-                <dd>依照遊戲文本設計一關的劇情和 2 道謎題。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>跨單位協調</h3>
-              <p>讓不同系、不同單位的人照同一份流程走。</p>
-              <dl class="proof">
-                <dt><a href="../club/">制服趴</a></dt>
-                <dd>12 個系學會合辦、約 500 人，代表資管系參與 4 次籌備會議和 2 次驗收。</dd>
-                <dt><a href="../club/">世界母語日</a></dt>
-                <dd>帶 12 位幹部到高雄市立圖書館，連續服務 3 天。</dd>
-              </dl>
-            </li>
-            <li>
-              <h3>主持與表達</h3>
-              <p>從系上活動到典禮司儀，習慣拿著麥克風面對人群。</p>
-              <dl class="proof">
-                <dt><a href="../club/">社團活動</a></dt>
-                <dd>主持小型迎新、聖誕節活動和聯合系烤，並擔任系畢業典禮司儀。</dd>
-              </dl>
-            </li>
+            <h2>帶領團隊</h2>
+          </div>
+          <ul class="reveal">
+              <li>
+                <h3>活動企劃</h3>
+                <p>撰寫兩天一夜迎新的企劃書，接洽場地與食宿。</p>
+                <a href="../club/#camp">三系聯合迎新</a>
+              </li>
+              <li>
+                <h3>跨單位協調</h3>
+                <p>和 12 個系學會對齊流程，辦成約 500 人的活動。</p>
+                <a href="../club/#uniform">制服趴</a>
+              </li>
+              <li>
+                <h3>主持與表達</h3>
+                <p>主持迎新和聖誕節活動，也擔任畢業典禮司儀。</p>
+                <a href="../club/">社團幹部經歷</a>
+              </li>
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="block">
         <h2 class="h2">工具箱</h2>
@@ -213,5 +173,6 @@
   <footer></footer>
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/pieces.js"></script>
+  <script src="../assets/js/trail.js"></script>
 </body>
 </html>

@@ -25,18 +25,38 @@
   margin: 0;
   color: var(--muted);
 }
+/* 時間軸：日期在中間，照片和文字左右交錯 */
 .event {
+  position: relative;
   display: grid;
-  grid-template-columns: 7em 1fr 1.05fr;
-  gap: 32px;
-  padding-block: 40px;
-  border-top: 1px solid var(--line);
-  align-items: start;
+  grid-template-columns: 1fr 112px 1fr;
+  gap: 30px;
+  align-items: center;
+  padding-block: 34px;
+  scroll-margin-top: 70px;
 }
 .event .when {
-  font-family: var(--serif);
-  font-size: 20px;
+  order: 2;
+  padding: 5px 0;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+.event .txt {
+  order: 3;
+}
+.event .pics {
+  order: 1;
+}
+.event:nth-of-type(even) .txt {
+  order: 1;
+  justify-self: end;
+}
+.event:nth-of-type(even) .pics {
+  order: 3;
 }
 .event h2 {
   font-family: var(--serif);
@@ -55,9 +75,6 @@
 .event .photo {
   aspect-ratio: 3 / 2;
 }
-.event .photo.face img {
-  object-position: 50% 18%;
-}
 .event .duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -65,15 +82,28 @@
   margin-top: 10px;
 }
 @media (max-width: 820px) {
-  .term,
+  .term {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
   .event {
     grid-template-columns: 1fr;
     gap: 14px;
+    padding: 22px 0 22px 34px;
   }
-  .event {
-    padding-block: 30px;
+  .event .when {
+    order: 0;
+    width: 92px;
+    margin-left: -34px;
   }
-  .term {
-    margin-bottom: 44px;
+  .event .txt,
+  .event:nth-of-type(even) .txt {
+    order: 1;
+    justify-self: start;
+  }
+  .event .pics,
+  .event:nth-of-type(even) .pics {
+    order: 2;
   }
 }
